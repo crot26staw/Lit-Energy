@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lit Energy</title>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <div class="header-inner">
+        <div class="header-navigation">
+          <button class="menu-toggle" type="button" aria-label="Меню" aria-controls="site-menu" aria-expanded="false" data-menu-toggle>
+            <img src="./src/assets/header/menu-icon.svg" alt="" width="40" height="15" />
+          </button>
+          <nav class="category-links" aria-label="Категории">
+            <a href="https://litenergy.ru/drinks">Энергетики</a>
+            <a href="https://litenergy.ru/lemonades">Лимонады</a>
+            <a href="https://litenergy.ru/chips">Чипсы</a>
+          </nav>
+        </div>
+
+        <a class="site-logo" href="#top" aria-label="Lit Energy — главная">
+          <img class="logo-light" src="./src/assets/header/logo-light.svg" alt="" width="194" height="60" />
+          <img class="logo-dark" src="./src/assets/header/logo-dark.svg" alt="" width="194" height="60" />
+        </a>
+
+        <div class="header-actions">
+          <a class="header-social" href="https://t.me/lit_energy" aria-label="Lit Energy в Telegram">
+            <img src="./src/assets/header/telegram.svg" alt="" width="60" height="60" />
+          </a>
+          <button class="header-social" type="button" aria-label="Lit Energy во ВКонтакте" disabled>
+            <img src="./src/assets/header/vk.svg" alt="" width="60" height="60" />
+          </button>
+          <a class="partner-link" href="https://litenergy.ru/partners">Стать партнером</a>
+        </div>
+
+        <nav class="site-menu" id="site-menu" aria-label="Меню сайта" hidden>
+          <a href="#products">Продукция</a>
+          <a href="https://litenergy.ru/drinks">Энергетики</a>
+          <a href="https://litenergy.ru/lemonades">Лимонады</a>
+          <a href="https://litenergy.ru/chips">Чипсы</a>
+          <a href="#app">Приложение</a>
+          <a href="https://t.me/lit_energy">Telegram</a>
+          <a href="https://litenergy.ru/partners">Стать партнером</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <h1 class="visually-hidden">Lit Energy</h1>
+      <section class="hero" aria-label="Акции и новинки Lit Energy" aria-roledescription="карусель" data-carousel>
+        <div class="hero-slides" id="hero-slides">
+          <article class="hero-slide loyalty" aria-label="Новый формат лояльности" data-slide>
+            <div class="loyalty-light" aria-hidden="true"><img src="./src/assets/hero/loyalty-upper-light.svg" alt="" /></div>
+            <img class="loyalty-side-light" src="./src/assets/hero/loyalty-side-light.svg" alt="" />
+            <div class="loyalty-portrait"><img src="./src/assets/hero/loyalty-portrait.png" alt="" fetchpriority="high" /></div>
+            <div class="hero-shade" aria-hidden="true"></div>
+            <h2 class="hero-title loyalty-title"><span>Новый формат</span><span>лояльности</span></h2>
+            <img class="loyalty-sticker" src="./src/assets/hero/mobile-app-sticker.svg" alt="Мобильное приложение" width="328" height="88" />
+            <a class="hero-button loyalty-button" href="https://t.me/litpromo_bot?start=start">Забрать призы</a>
+            <ol class="loyalty-steps">
+              <li><img src="./src/assets/hero/loyalty-buy.png" alt="Покупай продукцию Lit Energy" width="1512" height="418" /></li>
+              <li><img src="./src/assets/hero/loyalty-tasks.png" alt="Выполняй задания" width="1512" height="418" /></li>
+              <li><img src="./src/assets/hero/loyalty-prizes.png" alt="Обменяй баллы на ценные призы" width="1512" height="418" /></li>
+            </ol>
+          </article>
+
+          <article class="hero-slide gta" aria-label="Дарим GTA VI за покупку Пина Колады" data-slide hidden>
+            <img class="hero-background gta-background" src="./src/assets/hero/gta-background.png" alt="" loading="lazy" />
+            <div class="hero-shade" aria-hidden="true"></div>
+            <img class="gta-panel" src="./src/assets/hero/gta-panel.svg" alt="" width="1426" height="1426" />
+            <img class="gta-exclusive" src="./src/assets/hero/gta-samokat-sticker.svg" alt="Эксклюзивно в Самокате" width="350" height="45" />
+            <h2 class="hero-title gta-title">
+              <span class="gta-gift">Дарим</span><span class="gta-game">GTA VI x100</span>
+              <span class="gta-purchase">За<br />покупку</span><span class="visually-hidden">Пина Колады</span>
+            </h2>
+            <img class="gta-ggsel" src="./src/assets/hero/gta-ggsel.svg" alt="ggsel" width="204" height="67" />
+            <img class="gta-pina" src="./src/assets/hero/gta-pina.svg" alt="" width="261" height="153" />
+            <img class="gta-colada" src="./src/assets/hero/gta-colada.svg" alt="" width="328" height="149" />
+            <div class="gta-actions">
+              <a class="hero-button gta-buy" href="https://samokat.ru/product/0a3c1a41-d385-11f1-9ee2-be3af2b6059f">К покупкам</a>
+              <a class="hero-button gta-rules" href="https://disk.yandex.ru/i/uMMbzu_hiCgRSQ">Правила акции</a>
+            </div>
+            <ol class="gta-steps">
+              <li><img src="./src/assets/hero/gta-steps.png" alt="Купи Пина Коладу в Самокате" width="1442" height="292" loading="lazy" /></li>
+              <li><img src="./src/assets/hero/gta-steps.png" alt="Регистрируй чеки в Play Lit" width="1442" height="292" loading="lazy" /></li>
+              <li><img src="./src/assets/hero/gta-steps.png" alt="Получи шанс на выигрыш GTA VI" width="1442" height="292" loading="lazy" /></li>
+            </ol>
+          </article>
+
+          <article class="hero-slide jeland" aria-label="Розыгрыш Jeland J6 и тренировки за лимонад" data-slide hidden>
+            <img class="hero-background jeland-background" src="./src/assets/hero/jeland-background.png" alt="" loading="lazy" />
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="hero-shade-top" aria-hidden="true"></div>
+            <div class="jeland-partners" role="img" aria-label="Lit Energy и Шанхай Дрэгонс">
+              <img class="jeland-brand" src="./src/assets/hero/jeland-lit-energy.svg" alt="" />
+              <img class="jeland-cross" src="./src/assets/hero/jeland-cross.svg" alt="" />
+              <img class="jeland-shanghai" src="./src/assets/hero/jeland-shanghai.svg" alt="" />
+              <img class="jeland-dragon" src="./src/assets/hero/jeland-dragon.svg" alt="" />
+              <img class="jeland-team" src="./src/assets/hero/jeland-team.svg" alt="" />
+            </div>
+            <div class="jeland-copy">
+              <div class="jeland-exclusive">Эксклюзивно в <img src="./src/assets/hero/samokat.svg" alt="Самокате" width="256" height="41" /></div>
+              <h2 class="hero-title"><a href="https://litenergy.ru/lit_shadragons">Розыгрыш&nbsp; Jeland J6&nbsp; и<br />тренировки за лимонад</a></h2>
+            </div>
+          </article>
+
+          <article class="hero-slide ggsel" aria-label="Залетай за призами" data-slide hidden>
+            <img class="hero-background ggsel-background" src="./src/assets/hero/ggsel-background.png" alt="" loading="lazy" />
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="ggsel-copy">
+              <div class="ggsel-partners">
+                <img src="./src/assets/hero/ggsel.svg" alt="ggsel" width="270" height="70" />
+                <img src="./src/assets/hero/ggsel-cross.svg" alt="" width="23" height="23" />
+                <img src="./src/assets/hero/ggsel-collab.svg" alt="" width="38" height="51" />
+                <img src="./src/assets/hero/play-lit.svg" alt="Play Lit" width="177" height="50" />
+              </div>
+              <h2 class="hero-title"><a href="#app">Залетай за призами</a></h2>
+            </div>
+          </article>
+
+          <article class="hero-slide tycoon" aria-label="Lit Energy Lemonade Tycoon" data-slide hidden>
+            <img class="hero-background tycoon-background" src="./src/assets/hero/tycoon-background.png" alt="" loading="lazy" />
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="tycoon-shade" aria-hidden="true"></div>
+            <h2 class="hero-title tycoon-title"><a href="https://www.roblox.com/games/134664097643026">Залетай&nbsp; в Lit Energy<br />Lemonade Tycoon</a></h2>
+          </article>
+
+          <article class="hero-slide pickles" aria-label="Новый вкус — малосольные огурчики" data-slide hidden>
+            <img class="hero-background pickles-background" src="./src/assets/hero/pickles-background.png" alt="" loading="lazy" />
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="pickles-copy">
+              <p class="flavor-label">Новый вкус</p>
+              <h2 class="hero-title"><a href="https://litenergy.ru/chips"><span>Малосольные</span><span>огурчики</span></a></h2>
+            </div>
+            <div class="retailer-badge">
+              <span>Эксклюзивно<br />в Пятерочке</span>
+              <img src="./src/assets/hero/pyaterochka.png" alt="" width="399" height="400" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="hero-slide garlic" aria-label="Новый вкус — молодой чеснок с укропом" data-slide hidden>
+            <img class="hero-background garlic-background" src="./src/assets/hero/garlic-background.png" alt="" loading="lazy" />
+            <div class="garlic-copy">
+              <p class="flavor-label">Новый вкус</p>
+              <h2 class="hero-title">Молодой чеснок<br />с укропом</h2>
+              <p class="garlic-subtitle">Исполняем мечту за покупку</p>
+              <a class="hero-button garlic-button" href="https://litenergy.ru/chips">Подробнее</a>
+            </div>
+            <div class="retailer-badge">
+              <span>Эксклюзивно<br />в Пятерочке</span>
+              <img src="./src/assets/hero/pyaterochka.png" alt="" width="399" height="400" loading="lazy" />
+            </div>
+          </article>
+        </div>
+
+        <a class="hero-app" href="#app">
+          <div class="hero-app-art">
+            <div class="hero-app-light" aria-hidden="true"><img src="./src/assets/hero/app-preview-light.svg" alt="" /></div>
+            <img class="hero-app-phone" src="./src/assets/app/phone.png" alt="" />
+          </div>
+          <span>Розыгрыши и игры<br />уже в приложении</span>
+        </a>
+
+        <div class="hero-arrows">
+          <button type="button" aria-label="Предыдущий слайд" aria-controls="hero-slides" data-previous><img src="./src/assets/hero/previous.svg" alt="" width="60" height="60" /></button>
+          <button type="button" aria-label="Следующий слайд" aria-controls="hero-slides" data-next><img src="./src/assets/hero/next.svg" alt="" width="60" height="60" /></button>
+        </div>
+
+        <div class="hero-pagination" aria-label="Выбор слайда">
+          <button type="button" aria-label="Новый формат лояльности" aria-controls="hero-slides" aria-current="true" data-slide-index="0"></button>
+          <button type="button" aria-label="Розыгрыш GTA VI" aria-controls="hero-slides" data-slide-index="1"></button>
+          <button type="button" aria-label="Розыгрыш Jeland J6" aria-controls="hero-slides" data-slide-index="2"></button>
+          <button type="button" aria-label="Залетай за призами" aria-controls="hero-slides" data-slide-index="3"></button>
+          <button type="button" aria-label="Lit Energy Lemonade Tycoon" aria-controls="hero-slides" data-slide-index="4"></button>
+          <button type="button" aria-label="Малосольные огурчики" aria-controls="hero-slides" data-slide-index="5"></button>
+          <button type="button" aria-label="Молодой чеснок с укропом" aria-controls="hero-slides" data-slide-index="6"></button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-carousel-status></p>
+      </section>
+      <section class="products" id="products" aria-labelledby="products-title">
+        <h2 class="section-title" id="products-title">Продукция Lit Energy</h2>
+        <ul class="product-list">
+          <li>
+            <a class="product-card" href="https://litenergy.ru/chips">
+              <img src="./src/assets/products/chips.png" alt="" width="1142" height="1377" loading="lazy" />
+              <span class="product-card-label"><span class="product-name">Чипсы</span><span class="product-count">8 вкусов</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="product-card" href="https://litenergy.ru/drinks">
+              <img src="./src/assets/products/energy.png" alt="" width="1142" height="1377" loading="lazy" />
+              <span class="product-card-label"><span class="product-name">Энергетики</span><span class="product-count">11 вкусов</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="product-card" href="https://litenergy.ru/lemonades">
+              <img src="./src/assets/products/lemonades.png" alt="" width="1142" height="1377" loading="lazy" />
+              <span class="product-card-label"><span class="product-name">Лимонады</span><span class="product-count">7 вкусов</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section class="app-section" id="app" aria-labelledby="app-title">
+        <h2 class="section-title" id="app-title">Зацени приложение</h2>
+        <div class="app-lower-background" aria-hidden="true"></div>
+
+        <div class="app-phone">
+          <img src="./src/assets/app/phone.png" alt="Экран приложения Lit Energy с профилем, наградами и кешбеком" width="4096" height="3072" loading="lazy" />
+        </div>
+
+        <div class="app-features">
+          <ul class="feature-column">
+            <li class="feature-card">
+              <h3>Больше призов<br />и розыгрышей</h3>
+              <img src="./src/assets/app/medal.svg" alt="" width="45" height="45" />
+              <p>Участвуй в розыгрышах в мобильном приложении. Выигрывай призы и получай подарки — не упусти свой шанс на победу!</p>
+            </li>
+            <li class="feature-card">
+              <h3>Мини-игры</h3>
+              <img src="./src/assets/app/games.svg" alt="" width="45" height="45" />
+              <p>Участвуй в розыгрышах в мобильном приложении. Играй в увлекательные мини-игры, выполняй испытания и зарабатывай очки.</p>
+            </li>
+            <li class="feature-card">
+              <h3>Кейсы с наградами</h3>
+              <img src="./src/assets/app/gift.svg" alt="" width="45" height="45" />
+              <p>Открывай кейсы с уникальными наградами и получай приятные бонусы. Испытай удачу — внутри тебя могут ждать по-настоящему ценные призы!</p>
+            </li>
+          </ul>
+
+          <ul class="feature-column">
+            <li class="feature-card">
+              <h3>Повышенный<br />кешбек</h3>
+              <img src="./src/assets/app/cashback.svg" alt="" width="45" height="45" />
+              <p>Заходи в приложение каждый день, выполняй простые задания и получай награды. Не пропускай активности, чтобы забирать ещё больше бонусов!</p>
+            </li>
+            <li class="feature-card">
+              <h3>Ежедневные<br />задания</h3>
+              <img src="./src/assets/app/tasks.svg" alt="" width="45" height="45" />
+              <p>Заходи в приложение каждый день, выполняй простые задания и получай награды. Не пропускай активности, чтобы забирать ещё больше бонусов!</p>
+            </li>
+            <li class="feature-card">
+              <h3>Магазин с призами</h3>
+              <img src="./src/assets/app/shop.svg" alt="" width="45" height="45" />
+              <p>Копи заработанные очки и обменивай их на крутые призы в магазине. Выбирай понравившиеся награды и забирай то, что заслужил!</p>
+            </li>
+          </ul>
+        </div>
+
+        <div class="app-download">
+          <img class="app-qr" src="./src/assets/app/qr.png" alt="QR-код приложения Lit Energy" width="189" height="189" loading="lazy" />
+          <div class="app-download-copy">
+            <p>Переходи в приложение<br />и забирай 200 бонусов</p>
+            <a class="app-download-button" href="https://t.me/litpromo_bot?start=start">Перейти в приложение</a>
+          </div>
+        </div>
+      </section>
+      <section class="brand-history" id="brand-history" aria-labelledby="brand-history-title">
+        <div class="brand-history-media">
+          <img src="./src/assets/history/ground.png" alt="Миша Литвин с банкой Lit Energy на фоне автомобилей" width="2752" height="1536" loading="lazy" />
+        </div>
+
+        <div class="brand-history-copy">
+          <h2 id="brand-history-title" class="brand-history-title"><span>Все началось</span> <span>на земле</span></h2>
+          <p>55 000 магазинов. 17 000 000 банок в месяц.</p>
+        </div>
+
+        <p class="brand-history-counter">
+          <span class="visually-hidden">Высота 0 метров</span>
+          <span class="brand-history-reading" aria-hidden="true"><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>0</span><span>m</span></span>
+        </p>
+
+        <ol class="brand-history-ruler" aria-label="Шкала высоты">
+          <li><span>400 км</span></li>
+          <li><span>8 км</span></li>
+          <li><span>2 км</span></li>
+          <li><span>0 км</span></li>
+        </ol>
+      </section>
+      <section class="people" id="our-people" aria-labelledby="people-title" data-people-carousel>
+        <div class="people-background" aria-hidden="true"><img src="./src/assets/community/background.png" alt="" loading="lazy" /></div>
+        <h2 class="section-title people-title" id="people-title">Наши <span class="section-accent">родные</span></h2>
+        <div class="people-stage" id="people-stage">
+          <article class="people-slide" id="person-litvin" data-person="litvin" aria-labelledby="name-litvin">
+            <div class="people-portrait-frame">
+              <div class="people-portrait people-portrait--litvin" style="--portrait-top: 145">
+                <img src="./src/assets/community/people/litvin.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile people-profile--note">
+              <h3 id="name-litvin">Миша Литвин</h3>
+              <p class="people-description">Основатель Lit Energy, блогер и человек, который превратил<br />свои идеи в бренд</p>
+              <dl class="people-stats">
+                <div><dt>подписчиков в instagram*</dt><dd>15 500 000</dd></div>
+                <div><dt>подписчиков в youtube</dt><dd>13 000 000</dd></div>
+              </dl>
+              <div class="people-actions">
+                <a class="section-action" href="https://youtube.com/@litvin_misha_11" aria-label="Подписаться — Миша Литвин">Подписаться</a>
+                <p class="people-note">*принадлежит компании Meta, признанной экстремистской и запрещённой на территории РФ</p>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-ravshan" data-person="ravshan" aria-labelledby="name-ravshan" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait people-portrait--ravshan" style="--portrait-top: 100">
+                <img src="./src/assets/community/people/ravshan.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-ravshan">Равшан<br />Джулпаев</h3>
+              <p class="people-description">Один из самых известных русскоязычных стримеров. Более 1 млн подписчиков и сотни тысяч зрителей на прямых трансляциях.</p>
+              <dl class="people-stats">
+                <div><dt>подписчиков на twitch</dt><dd>1 200 000</dd></div>
+              </dl>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.twitch.tv/ravshann" aria-label="Подписаться — Равшан Джулпаев">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-bulkin" data-person="bulkin" aria-labelledby="name-bulkin" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait people-portrait--bulkin" style="--portrait-top: 100">
+                <img src="./src/assets/community/people/bulkin.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-bulkin">Александр «BULKIN» Шабанов</h3>
+              <p class="people-description">Один из крупнейших авторов прямых трансляций в России. Более 5 млн подписчиков и 2,9 млрд просмотров</p>
+              <dl class="people-stats">
+                <div><dt>подписчиков в youtube</dt><dd>5 000 000</dd></div>
+                <div><dt>подписчиков на twitch</dt><dd>800 000</dd></div>
+              </dl>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.youtube.com/channel/UCtWY35eYO7jI9LnCRJxBGRQ" aria-label="Подписаться — Александр «BULKIN» Шабанов">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-steel" data-person="steel" aria-labelledby="name-steel" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait" style="--portrait-top: -142">
+                <img src="./src/assets/community/people/steel.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile people-profile--note">
+              <h3 id="name-steel">Самвел «Steel» Оганжонян</h3>
+              <p class="people-description">Автор прямых трансляций и крупных проектов об автомобилях и путешествиях. Более 790 тысяч подписчиков.</p>
+              <dl class="people-stats">
+                <div><dt>подписчиков в instagram*</dt><dd>400 000</dd></div>
+                <div><dt>подписчиков на twitch</dt><dd>800 000</dd></div>
+              </dl>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.twitch.tv/steel" aria-label="Подписаться — Самвел «Steel» Оганжонян">Подписаться</a>
+                <p class="people-note">*принадлежит компании Meta, признанной экстремистской и запрещённой на территории РФ</p>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-svanidze" data-person="svanidze" aria-labelledby="name-svanidze" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait" style="--portrait-top: -78">
+                <img src="./src/assets/community/people/svanidze.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-svanidze">Торнике<br />Сванидзе</h3>
+              <p class="people-description">Непобеждённый боец ММА и действующий чемпион BRAVE Combat Federation. Двукратный чемпион мира.</p>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.instagram.com/toka_svanidze/" aria-label="Подписаться — Торнике Сванидзе">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-oev" data-person="oev" aria-labelledby="name-oev" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait" style="--portrait-top: -78">
+                <img src="./src/assets/community/people/oev.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-oev">Амирхан Оев</h3>
+              <p class="people-description">Профессиональный боец ММА и кулачных боёв, мастер спорта по грэпплингу. Яркий спортсмен с агрессивной манерой ведения поединков.</p>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.instagram.com/oev.amirhan/" aria-label="Подписаться — Амирхан Оев">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-ziyaev" data-person="ziyaev" aria-labelledby="name-ziyaev" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait" style="--portrait-top: -30">
+                <img src="./src/assets/community/people/ziyaev.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-ziyaev">Искандер Зияев</h3>
+              <p class="people-description">Чемпион IBA Bare Knuckle и первый чемпион Top Dog FC. Профессиональный боец с опытом в боксе, кикбоксинге и кулачных боях.</p>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.instagram.com/iskandar_ziyaev/" aria-label="Подписаться — Искандер Зияев">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-nabiev" data-person="nabiev" aria-labelledby="name-nabiev" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait" style="--portrait-top: -78">
+                <img src="./src/assets/community/people/nabiev.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-nabiev">Наби Набиев</h3>
+              <p class="people-description">Бывший чемпион Hardcore MMA и самый молодой обладатель титула в истории лиги. Трёхкратный чемпион Дагестана по боксу.</p>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.instagram.com/nabi_nabievmma/" aria-label="Подписаться — Наби Набиев">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-badaev" data-person="badaev" aria-labelledby="name-badaev" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait" style="--portrait-top: -30">
+                <img src="./src/assets/community/people/badaev.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-badaev">Асланбек Бадаев</h3>
+              <p class="people-description">Профессиональный боец ММА с рекордом 5–1. Все пять побед одержал досрочно.</p>
+              <div class="people-actions">
+                <a class="section-action" href="https://t.me/aslanbek_badaev" aria-label="Подписаться — Асланбек Бадаев">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-giryaev" data-person="giryaev" aria-labelledby="name-giryaev" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait" style="--portrait-top: -78">
+                <img src="./src/assets/community/people/giryaev.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-giryaev">Рашид Гиряев</h3>
+              <p class="people-description">Боец ММА, журналист и спортивный аналитик. Более десяти лет работает в сфере единоборств.</p>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.instagram.com/giryev_rashid/" aria-label="Подписаться — Рашид Гиряев">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-mokaev" data-person="mokaev" aria-labelledby="name-mokaev" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait" style="--portrait-top: 11">
+                <img src="./src/assets/community/people/mokaev.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-mokaev">Мухаммад<br />Мокаев</h3>
+              <p class="people-description">Непобеждённый боец ММА, двукратный чемпион мира и чемпион Европы. Бывший участник UFC и действующий чемпион BRAVE Combat Federation.</p>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.instagram.com/mokaev_muhammad/" aria-label="Подписаться — Мухаммад Мокаев">Подписаться</a>
+              </div>
+            </div>
+          </article>
+          <article class="people-slide" id="person-amagaev" data-person="amagaev" aria-labelledby="name-amagaev" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait people-portrait--amagaev" style="--portrait-top: -78">
+                <img src="./src/assets/community/people/amagaev.png" alt="" loading="lazy" />
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-amagaev">Магомед<br />Амагаев</h3>
+              <p class="people-description">Действующий чемпион Hardcore FC и самый молодой чемпион в истории организации. Трёхкратный чемпион России по грэпплингу.</p>
+              <div class="people-actions">
+                <a class="section-action" href="https://www.instagram.com/magomed_amagaev/" aria-label="Подписаться — Магомед Амагаев">Подписаться</a>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="people-choices" role="group" aria-label="Выбрать героя">
+          <button type="button" data-person-choice="litvin" aria-label="Миша Литвин" aria-controls="person-litvin" aria-pressed="true"><img src="./src/assets/community/thumbs/litvin.webp" alt="" loading="lazy" style="--thumb-left: -.35%; --thumb-top: 10.11%; --thumb-width: 100.71%; --thumb-height: 134.28%" /></button>
+          <button type="button" data-person-choice="ravshan" aria-label="Равшан Джулпаев" aria-controls="person-ravshan" aria-pressed="false"><img src="./src/assets/community/thumbs/ravshan.webp" alt="" loading="lazy" style="--thumb-left: -64%; --thumb-top: -11.63%; --thumb-width: 228%; --thumb-height: 228%" /></button>
+          <button type="button" data-person-choice="bulkin" aria-label="Александр «BULKIN» Шабанов" aria-controls="person-bulkin" aria-pressed="false"><img src="./src/assets/community/thumbs/bulkin.webp" alt="" loading="lazy" style="--thumb-left: 0%; --thumb-top: -68.01%; --thumb-width: 168%; --thumb-height: 251.84%" /></button>
+          <button type="button" data-person-choice="steel" aria-label="Самвел «Steel» Оганжонян" aria-controls="person-steel" aria-pressed="false"><img src="./src/assets/community/thumbs/steel.webp" alt="" loading="lazy" style="--thumb-left: -76%; --thumb-top: -13.96%; --thumb-width: 252%; --thumb-height: 252%" /></button>
+          <button type="button" data-person-choice="svanidze" aria-label="Торнике Сванидзе" aria-controls="person-svanidze" aria-pressed="false"><img src="./src/assets/community/thumbs/svanidze.webp" alt="" loading="lazy" style="--thumb-left: -68%; --thumb-top: -6.56%; --thumb-width: 236%; --thumb-height: 236%" /></button>
+          <button type="button" data-person-choice="oev" aria-label="Амирхан Оев" aria-controls="person-oev" aria-pressed="false"><img src="./src/assets/community/thumbs/oev.webp" alt="" loading="lazy" style="--thumb-left: -60.5%; --thumb-top: -4.11%; --thumb-width: 221%; --thumb-height: 221%" /></button>
+          <button type="button" data-person-choice="ziyaev" aria-label="Искандер Зияев" aria-controls="person-ziyaev" aria-pressed="false"><img src="./src/assets/community/thumbs/ziyaev.webp" alt="" loading="lazy" style="--thumb-left: -76.71%; --thumb-top: -10.22%; --thumb-width: 253.42%; --thumb-height: 253.42%" /></button>
+          <button type="button" data-person-choice="nabiev" aria-label="Наби Набиев" aria-controls="person-nabiev" aria-pressed="false"><img src="./src/assets/community/thumbs/nabiev.webp" alt="" loading="lazy" style="--thumb-left: -70.26%; --thumb-top: -10.08%; --thumb-width: 240.52%; --thumb-height: 240.52%" /></button>
+          <button type="button" data-person-choice="badaev" aria-label="Асланбек Бадаев" aria-controls="person-badaev" aria-pressed="false"><img src="./src/assets/community/thumbs/badaev.webp" alt="" loading="lazy" style="--thumb-left: -65%; --thumb-top: -3.33%; --thumb-width: 230%; --thumb-height: 230%" /></button>
+          <button type="button" data-person-choice="giryaev" aria-label="Рашид Гиряев" aria-controls="person-giryaev" aria-pressed="false"><img src="./src/assets/community/thumbs/giryaev.webp" alt="" loading="lazy" style="--thumb-left: -67.43%; --thumb-top: -7.76%; --thumb-width: 234.86%; --thumb-height: 234.86%" /></button>
+          <button type="button" data-person-choice="mokaev" aria-label="Мухаммад Мокаев" aria-controls="person-mokaev" aria-pressed="false"><img src="./src/assets/community/thumbs/mokaev.webp" alt="" loading="lazy" style="--thumb-left: -78.31%; --thumb-top: -8.22%; --thumb-width: 256.61%; --thumb-height: 256.61%" /></button>
+          <button type="button" data-person-choice="amagaev" aria-label="Магомед Амагаев" aria-controls="person-amagaev" aria-pressed="false"><img src="./src/assets/community/thumbs/amagaev.webp" alt="" loading="lazy" style="--thumb-left: -90.33%; --thumb-top: -10.61%; --thumb-width: 272%; --thumb-height: 272%" /></button>
+        </div>
+        <div class="section-slider-controls people-controls">
+          <button type="button" aria-label="Предыдущий герой" aria-controls="people-stage" data-section-previous><img src="./src/assets/community/previous.svg" alt="" width="60" height="60" /></button>
+          <button type="button" aria-label="Следующий герой" aria-controls="people-stage" data-section-next><img src="./src/assets/community/next.svg" alt="" width="60" height="60" /></button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-section-status></p>
+      </section>
+      <section class="good-deeds" id="good-deeds" aria-labelledby="good-deeds-title" aria-roledescription="карусель" data-deeds-carousel>
+        <h2 class="section-title" id="good-deeds-title">Энергия <span class="section-accent">добрых дел</span></h2>
+        <ul class="deeds-track" id="deeds-track">
+          <li class="deed-card" style="--slot: -1">
+            <img src="./src/assets/community/dreams.png" alt="" loading="lazy" />
+            <div class="deed-copy"><h3>Исполняем мечты</h3><p>Каждый месяц выбираем и реализуем мечту участника Охоты</p></div>
+          </li>
+          <li class="deed-card is-featured">
+            <img src="./src/assets/community/flood-relief.png" alt="" loading="lazy" />
+            <div class="deed-copy"><h3>Помогаем пострадавшим</h3><p>2 млн ₽ пострадавшим после наводнения в Дагестане</p></div>
+          </li>
+          <li class="deed-card" style="--slot: 1">
+            <img src="./src/assets/community/veterans.png" alt="" loading="lazy" />
+            <div class="deed-copy"><h3>Помогаем ветеранам</h3><p>22,2 млн ₽ на оборудование для дома-интерната в Нижнем Новгороде</p></div>
+          </li>
+        </ul>
+        <div class="section-slider-controls">
+          <button type="button" aria-label="Предыдущее доброе дело" aria-controls="deeds-track" data-section-previous><img src="./src/assets/community/previous.svg" alt="" width="60" height="60" /></button>
+          <button type="button" aria-label="Следующее доброе дело" aria-controls="deeds-track" data-section-next><img src="./src/assets/community/next.svg" alt="" width="60" height="60" /></button>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-section-status></p>
+      </section>
+      <section class="join-team" id="join" aria-labelledby="join-title">
+        <h2 class="section-title" id="join-title">Стань частью <span class="section-accent">Lit Energy</span></h2>
+        <img class="join-wordmark" src="./src/assets/community/team-wordmark.svg" alt="" width="1910" height="628" />
+        <div class="join-photo"><img src="./src/assets/community/team.png" alt="Команда Lit Energy" loading="lazy" /></div>
+        <ul class="join-options">
+          <li>
+            <h3>Дистрибуция и закупки</h3>
+            <a class="section-action" href="https://litenergy.ru/partners" aria-label="Присоединиться к нам — дистрибуция и закупки">Присоединиться к нам</a>
+          </li>
+          <li>
+            <h3>Маркетинг и блогеры</h3>
+            <a class="section-action" href="https://litenergy.ru/partners#Marketing" aria-label="Присоединиться к нам — маркетинг и блогеры">Присоединиться к нам</a>
+          </li>
+          <li>
+            <h3>Внутренние вакансии</h3>
+            <a class="section-action" href="mailto:help@litenergy.com?subject=%D0%92%D0%B0%D0%BA%D0%B0%D0%BD%D1%81%D0%B8%D0%B8%20Lit%20Energy" aria-label="Присоединиться к нам — внутренние вакансии">Присоединиться к нам</a>
+          </li>
+        </ul>
+      </section>
+      <section class="retail-map" id="retail-map" aria-labelledby="retail-title">
+        <div class="retail-backdrop" aria-hidden="true"><img src="./src/assets/retail/background.png" alt="" loading="lazy" /></div>
+        <img class="retail-globe" src="./src/assets/retail/globe.png" alt="Глобус с бирюзовыми отметками точек продаж" width="2560" height="1440" loading="lazy" />
+        <div class="retail-copy">
+          <h2 class="section-title" id="retail-title">55 000+ точек<br /><span class="section-accent">и это не предел</span></h2>
+          <div class="retail-action">
+            <p>Не видишь свой город?</p>
+            <a class="section-action" href="https://litenergy.ru/partners">Стать партнером</a>
+          </div>
+        </div>
+        <div class="retail-networks" tabindex="0" role="group" aria-label="Торговые сети">
+          <ul>
+            <li class="retailer retailer--full retailer--perekrestok"><img src="./src/assets/retail/perekrestok.svg" alt="Перекрёсток" width="303" height="80" /></li>
+            <li class="retailer retailer--samokat"><span><img src="./src/assets/retail/samokat.png" alt="Самокат" loading="lazy" /></span></li>
+            <li class="retailer retailer--magnit"><span><img src="./src/assets/retail/magnit.png" alt="Магнит" loading="lazy" /></span></li>
+            <li class="retailer retailer--dixy"><span><img src="./src/assets/retail/dixy.png" alt="Дикси" loading="lazy" /></span></li>
+            <li class="retailer retailer--lavka"><span><img src="./src/assets/retail/yandex-lavka.png" alt="Яндекс Лавка" loading="lazy" /></span></li>
+            <li class="retailer retailer--full retailer--five"><img src="./src/assets/retail/pyaterochka.svg" alt="Пятёрочка" width="274" height="80" /></li>
+            <li class="retailer retailer--full retailer--perekrestok retailer--repeat" aria-hidden="true"><img src="./src/assets/retail/perekrestok.svg" alt="" width="303" height="80" /></li>
+          </ul>
+        </div>
+      </section>
+      <section class="records" id="records" aria-labelledby="records-title" aria-roledescription="карусель" data-records-carousel>
+        <h2 class="section-title" id="records-title">Наши <span class="section-accent">рекорды</span></h2>
+        <div class="records-stage" id="records-stage">
+          <div class="records-text">
+            <article class="record-copy" data-record-copy><h3>Футбол в небе</h3><p>Первый в истории матч на платформе в 1700 метрах над землей. Мировой рекорд.</p></article>
+            <article class="record-copy" data-record-copy aria-hidden="true"><h3>На вершине</h3><p>Флаг Lit Energy на вершине горы.</p></article>
+          </div>
+          <div class="records-photos">
+            <figure class="record-photo"><img src="./src/assets/records/football.png" alt="Футбольное поле на платформе в небе" loading="lazy" /></figure>
+            <figure class="record-photo record-photo--mountains" style="--slot: 1"><img src="./src/assets/records/mountains.png" alt="" loading="lazy" /><img src="./src/assets/records/climber.png" alt="Альпинист с флагом Lit Energy на вершине" loading="lazy" /></figure>
+          </div>
+          <div class="section-slider-controls records-controls">
+            <button type="button" aria-label="Предыдущий рекорд" aria-controls="records-stage" data-section-previous><img src="./src/assets/community/previous.svg" alt="" width="60" height="60" /></button>
+            <button type="button" aria-label="Следующий рекорд" aria-controls="records-stage" data-section-next><img src="./src/assets/community/next.svg" alt="" width="60" height="60" /></button>
+          </div>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-section-status></p>
+      </section>
+    </main>
+    <footer class="flight-footer" id="footer-game" data-phase="idle" aria-labelledby="flight-title" tabindex="-1">
+      <h2 class="visually-hidden" id="flight-title">Игра «Полёт Литвина»</h2>
+      <p class="visually-hidden" id="flight-rules">Пролетай между трубами. За каждую пройденную пару даётся очко. Клик, касание, пробел или стрелка вверх поднимают Литвина. Escape завершает попытку.</p>
+      <div class="flight-background" aria-hidden="true">
+        <img src="./src/assets/game/interior.png" alt="" loading="lazy" />
+        <img class="flight-sky" src="./src/assets/game/sky.png" alt="" loading="lazy" />
+      </div>
+      <div class="flight-stage">
+        <canvas aria-hidden="true"></canvas>
+        <button class="flight-input" type="button" aria-label="Взлететь" aria-describedby="flight-rules" hidden></button>
+        <div class="flight-hud">
+          <div class="flight-tools">
+            <span class="flight-hint"><span class="flight-click-hint">Кликай, чтобы лететь</span><span class="flight-touch-hint">Коснись, чтобы лететь</span></span>
+            <button class="flight-reset" type="button" aria-label="Начать полёт заново" disabled></button>
+          </div>
+          <div class="flight-score"><span>Счёт</span><strong data-flight-score>0</strong></div>
+        </div>
+      </div>
+      <div class="flight-veil" aria-hidden="true"></div>
+      <div class="flight-signature">
+        <div class="flight-brand">
+          <div class="flight-legal">
+            <a href="https://disk.yandex.ru/d/U2XdpcVuZuB-3g">Публичная оферта</a>
+            <a href="https://litenergy.ru/privacypolicy">Политика конфиденциальности</a>
+          </div>
+          <img src="./src/assets/game/wordmark.svg" alt="Lit Energy" width="496" height="163" />
+        </div>
+        <div class="flight-contacts">
+          <address>
+            <a href="tel:+79362683326">+7 (936) 268 33 26</a>
+            <a href="mailto:help@litenergy.ru">help@litenergy.ru</a>
+            <a href="https://litenergy.ru/partners">Стать партнёром</a>
+          </address>
+          <span>От Литвина</span>
+        </div>
+      </div>
+      <div class="flight-launch">
+        <button class="flight-start" type="button" aria-describedby="flight-rules">Начать игру</button>
+        <div class="flight-count" aria-hidden="true" hidden><span>3</span></div>
+      </div>
+      <dialog class="flight-result" aria-labelledby="flight-result-title">
+        <button class="flight-close" type="button" aria-label="Закрыть результат"></button>
+        <h3 id="flight-result-title">Ваш рекорд:<strong data-flight-best>0</strong></h3>
+        <button class="flight-replay" type="button"><img src="./src/assets/game/replay.svg" alt="" width="28" height="28" />Начать заново</button>
+        <p class="flight-last" hidden></p>
+        <p class="flight-invite">Продолжите играть<br />в приложении</p>
+        <img class="flight-phone" src="./src/assets/game/phone.png" alt="" width="346" height="317" loading="lazy" />
+        <a class="flight-app" href="https://t.me/litpromo_bot?start=start">Перейти в приложение</a>
+      </dialog>
+      <p class="visually-hidden" role="status" data-flight-status></p>
+    </footer>
+  </body>
+</html>

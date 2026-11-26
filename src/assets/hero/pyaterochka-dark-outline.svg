@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="279.265" height="125.669" viewBox="0 0 279.265 125.669" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-37.2818" y="-37.2818" width="353.828" height="200.232"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(18.64px);clip-path:url(#bgblur_0_0_44_clip_path);height:100%;width:100%"></div></foreignObject><g id="Subtract" data-figma-bg-blur-radius="37.2818">
+<path d="M279.265 96.3457L252.734 125.669H0V0H0.00195312V29.3232L26.0664 0H279.265V96.3457Z" fill="white" fill-opacity="0.01"/>
+<mask id="stroke0_0_44" fill="white">
+<path d="M279.265 96.3457L252.734 125.669H0V0H0.00195312V29.3232L26.0664 0H279.265V96.3457Z"/>
+</mask>
+<path d="M279.265 96.3457L252.734 125.669H0V0H0.00195312V29.3232L26.0664 0H279.265V96.3457Z" stroke-width="2.79264" stroke="white" mask="url(#stroke0_0_44)"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_44_clip_path" transform="translate(37.2818 37.2818)"><path d="M279.265 96.3457L252.734 125.669H0V0H0.00195312V29.3232L26.0664 0H279.265V96.3457Z"/>
+</clipPath></defs>
+</svg>
