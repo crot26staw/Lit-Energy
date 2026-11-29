@@ -19,10 +19,12 @@ const status = footer.querySelector('[data-flight-status]');
 const pilot = new Image();
 const pipe = new Image();
 const bestKey = 'lit-energy.flight.best';
-const playerX = 0.2266;
+const portraitLayout = window.matchMedia('(max-width: 1023px) and (orientation: portrait)');
+let playerX = 0.2266;
 const gravity = 1.12;
 const lift = -0.43;
-const speed = 0.167;
+const desktopScrollSpeed = 0.167;
+const secondsBetweenPortraitPipes = 1.6;
 
 let phase = 'idle';
 let round = 0;
@@ -34,8 +36,11 @@ let pipes = [];
 let width = 0;
 let height = 0;
 let spriteUnit = 0;
+let pipeUnit = 0;
 let gapHeight = 0;
 let spacing = 0;
+let scrollSpeed = desktopScrollSpeed;
+let flightTempo = 1;
 let countdown = 0;
 let visible = false;
 let frame = 0;
@@ -75,15 +80,32 @@ function resize() {
   canvas.width = Math.round(width * density);
   canvas.height = Math.round(height * density);
   ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
-  spriteUnit = Math.min(height / 1072, width / 1540);
-  gapHeight = 0.26 * height + 154 * spriteUnit;
-  spacing = Math.max(0.267, Math.min(0.53, 0.47 * height / width));
+  const compact = portraitLayout.matches;
+  if (compact) {
+    const phone = width <= 600;
+    const unit = width / (phone ? 360 : 768);
+    playerX = .5;
+    spriteUnit = Math.min((phone ? 144 : 300) * unit / 270, height / 900);
+    pipeUnit = (phone ? 92 : 160) * unit / 192;
+    gapHeight = Math.max(height * .39, 290 * spriteUnit);
+    spacing = phone ? 252 / 360 : 500 / 768;
+    scrollSpeed = spacing / secondsBetweenPortraitPipes;
+    flightTempo = 1.2;
+  } else {
+    playerX = .2266;
+    spriteUnit = Math.min(height / 1072, width / 1540);
+    pipeUnit = spriteUnit;
+    gapHeight = .26 * height + 154 * spriteUnit;
+    spacing = Math.max(.267, Math.min(.53, .47 * height / width));
+    scrollSpeed = desktopScrollSpeed;
+    flightTempo = 1;
+  }
   paint();
 }
 
 // Anchor the open end at the gap. Extend the straight shaft on tall phone screens.
 function drawPipe(x, lip, upper) {
-  const w = 192 * spriteUnit;
+  const w = 192 * pipeUnit;
   const h = w * pipe.naturalHeight / pipe.naturalWidth;
   const length = upper ? lip : height - lip;
   ctx.save();
@@ -123,7 +145,8 @@ function showCountdown() {
   const label = countdown >= 3 ? 'Старт' : String(3 - Math.floor(countdown));
   if (countText.textContent !== label) countText.textContent = label;
   counter.classList.toggle('is-go', countdown >= 3);
-  counter.style.setProperty('--progress', Math.min(100, countdown / 3 * 100) + '%');
+  const elapsed = Math.min(1, countdown / 3);
+  counter.style.setProperty('--progress', (portraitLayout.matches ? 1 - elapsed : elapsed) * 100 + '%');
 }
 
 async function begin() {
@@ -135,7 +158,7 @@ async function begin() {
   countdown = 0;
   pipes = [];
   scoreText.textContent = '0';
-  footer.dataset.scene = round % 2 ? 'interior' : 'sky';
+  footer.dataset.scene = !portraitLayout.matches && round % 2 ? 'interior' : 'sky';
   changePhase('countdown');
   showCountdown();
   paint();
@@ -186,9 +209,11 @@ function addPipe() {
 }
 
 function launch() {
+  const compact = portraitLayout.matches;
+  const firstX = compact ? (width <= 600 ? 48 / 360 : 85 / 768) : .45;
   pipes = [
-    { x: 0.45, gap: 0.50, passed: false },
-    { x: 0.45 + spacing, gap: 0.409, passed: false },
+    { x: firstX, gap: 0.50, passed: compact },
+    { x: firstX + spacing, gap: 0.409, passed: false },
   ];
   while (pipes[pipes.length - 1].x < 1) addPipe();
   changePhase('playing');
@@ -200,8 +225,8 @@ function launch() {
 function hitsPipes(cx, cy, radius) {
   if (cy - radius <= 0 || cy + radius >= height) return true;
   return pipes.some(obstacle => {
-    const left = obstacle.x * width + 19 * spriteUnit;
-    const right = obstacle.x * width + 173 * spriteUnit;
+    const left = obstacle.x * width + 19 * pipeUnit;
+    const right = obstacle.x * width + 173 * pipeUnit;
     const dx = Math.max(left - cx, cx - right, 0);
     if (dx >= radius) return false;
     const dy = Math.max(gapHeight / 2 - Math.abs(cy - obstacle.gap * height), 0);
@@ -210,9 +235,11 @@ function hitsPipes(cx, cy, radius) {
 }
 
 function advance(dt) {
-  velocity += gravity * dt;
-  y += velocity * dt;
-  for (const obstacle of pipes) obstacle.x -= speed * dt;
+  // A quicker portrait flap follows the same arc in less time.
+  const flightDt = dt * flightTempo;
+  velocity += gravity * flightDt;
+  y += velocity * flightDt;
+  for (const obstacle of pipes) obstacle.x -= scrollSpeed * dt;
 
   const cx = playerX * width;
   const cy = y * height;
@@ -222,18 +249,18 @@ function advance(dt) {
     return;
   }
   for (const obstacle of pipes) {
-    if (!obstacle.passed && obstacle.x * width + 173 * spriteUnit < cx - 81 * spriteUnit) {
+    if (!obstacle.passed && obstacle.x * width + 173 * pipeUnit < cx - 81 * spriteUnit) {
       obstacle.passed = true;
       scoreText.textContent = String(++score);
     }
   }
-  if (pipes[0].x * width < -192 * spriteUnit) pipes.shift();
+  if (pipes[0].x * width < -192 * pipeUnit) pipes.shift();
   if (pipes[pipes.length - 1].x < 1) addPipe();
 }
 
 function tick(time) {
   frame = 0;
-  const dt = Math.min((time - (lastTime ?? time)) / 1000, 0.08);
+  const dt = Math.min((time - (lastTime ?? time)) / 1000, 0.25);
   lastTime = time;
   if (phase === 'countdown') {
     countdown += dt;

@@ -1,11 +1,12 @@
 import './styles.css';
+import './inner-page.css';
 import './homepage-sections.css';
+import './home-responsive.css';
 import './section-carousels.js';
 import './footer-game.js';
+import './site-menu.js';
 
 const header = document.querySelector('[data-header]');
-const menuToggle = header.querySelector('[data-menu-toggle]');
-const menu = document.getElementById(menuToggle.getAttribute('aria-controls'));
 const carousel = document.querySelector('[data-carousel]');
 const brandHistory = document.getElementById('brand-history');
 const retailMap = document.getElementById('retail-map');
@@ -15,11 +16,17 @@ const slides = [...carousel.querySelectorAll('[data-slide]')];
 const indicators = [...carousel.querySelectorAll('[data-slide-index]')];
 const status = carousel.querySelector('[data-carousel-status]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const compactViewport = window.matchMedia('(max-width: 767px)');
+
 const autoplayDelay = 4000;
 const slideImages = new WeakMap();
-let currentSlide = 0;
-let requestedSlide = { index: 0 };
+const compactLayout = window.matchMedia('(max-width: 1023px)');
+let currentSlide = compactLayout.matches ? slides.findIndex(slide => slide.classList.contains('pickles')) : 0;
+slides.forEach((slide, index) => {
+  slide.hidden = index !== currentSlide;
+  if (slide.hidden) indicators[index].removeAttribute('aria-current');
+  else indicators[index].setAttribute('aria-current', 'true');
+});
+let requestedSlide = { index: currentSlide };
 let finishTransition;
 let carouselVisible = false;
 let autoplayTimer;
@@ -143,24 +150,47 @@ carousel.addEventListener('keydown', (event) => {
   }
 });
 
-function setMenuOpen(open) {
-  menu.hidden = !open;
-  menuToggle.setAttribute('aria-expanded', String(open));
+const networks = retailMap.querySelector('.retail-networks');
+const retailerTiles = [...networks.querySelectorAll('li:not(.retailer--repeat)')];
+const secondRow = document.createElement('ul');
+secondRow.className = 'retail-networks-second-row';
+secondRow.setAttribute('aria-hidden', 'true');
+const firstTile = retailerTiles.findIndex(tile => tile.classList.contains('retailer--lavka'));
+for (const tile of [...retailerTiles.slice(firstTile), ...retailerTiles.slice(0, firstTile)]) {
+  secondRow.append(tile.cloneNode(true));
 }
+networks.append(secondRow);
 
-menuToggle.addEventListener('click', () => setMenuOpen(menu.hidden));
-menu.addEventListener('click', (event) => {
-  if (event.target.closest('a')) setMenuOpen(false);
-});
-document.addEventListener('click', (event) => {
-  if (!menu.hidden && !menu.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
-});
-document.addEventListener('keydown', (event) => {
-  if (!menu.hidden && event.key === 'Escape') {
-    setMenuOpen(false);
-    menuToggle.focus();
-  }
-});
+const features = document.querySelector('.app-features');
+const mobileLayout = window.matchMedia('(max-width: 600px)');
+
+function positionFeatures() {
+  const dailyTasks = features.querySelector('.feature-column:nth-child(2) li:nth-child(2)');
+  features.scrollLeft = mobileLayout.matches
+    ? dailyTasks.offsetLeft - (features.clientWidth - dailyTasks.offsetWidth) / 2
+    : 0;
+}
+// Position the strip when it enters view, once its cards have their final width.
+const initialFeaturesLayout = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  positionFeatures();
+  initialFeaturesLayout.disconnect();
+}, { rootMargin: '80px' });
+initialFeaturesLayout.observe(features);
+mobileLayout.addEventListener('change', positionFeatures);
+
+let swipeStart;
+carousel.addEventListener('touchstart', event => {
+  swipeStart = event.touches.length === 1 ? event.touches[0] : undefined;
+}, { passive: true });
+carousel.addEventListener('touchend', event => {
+  if (!swipeStart) return;
+  const dx = event.changedTouches[0].clientX - swipeStart.clientX;
+  const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+  swipeStart = undefined;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) stepSlide(dx < 0 ? 1 : -1);
+}, { passive: true });
+carousel.addEventListener('touchcancel', () => { swipeStart = undefined; });
 
 function updateHeaderTheme() {
   const headerMidpoint = header.offsetHeight / 2;
@@ -171,7 +201,7 @@ function updateHeaderTheme() {
 
   const globe = retailGlobe.getBoundingClientRect();
   // The globe reaches the centered logo at different points in the two crops.
-  const globeEdge = globe.top + globe.height * (compactViewport.matches ? .321 : .199);
+  const globeEdge = globe.top + globe.height * (compactLayout.matches ? .34 : .199);
   const overDarkMap = retailMap.getBoundingClientRect().top <= headerMidpoint && headerMidpoint < globeEdge;
   header.classList.toggle('is-on-light', heroBottom <= headerMidpoint && !overHistory && !overDarkMap);
 }

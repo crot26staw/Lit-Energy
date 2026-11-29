@@ -4,7 +4,7 @@
 .people-profile h3,
 .people-stats dd,
 .deed-copy h3,
-.join-options h3,
+.home-page .inner-team-links h3,
 .record-copy h3 {
   font-family: var(--display);
   font-style: italic;
@@ -330,61 +330,66 @@
 }
 .good-deeds > .section-slider-controls { margin-top: calc(20 * var(--u)); }
 
-.join-team {
-  --section-action-background: url("./assets/community/join-button.svg");
-  height: calc(1040 * var(--u));
-}
+@media (min-width: 1024px) {
+  .home-page .inner-team {
+    --section-action-background: url("./assets/community/join-button.svg");
+    height: calc(1040 * var(--u));
+  }
 
-.join-wordmark {
-  position: absolute;
-  top: calc(167 * var(--u));
-  left: 0;
-  width: calc(1910 * var(--u));
-  height: auto;
-  z-index: -2;
-}
+  .home-page .inner-team-wordmark {
+    position: absolute;
+    top: calc(167 * var(--u));
+    left: 0;
+    width: calc(1910 * var(--u));
+    height: auto;
+    z-index: -2;
+  }
 
-.join-photo {
-  position: absolute;
-  inset: calc(87 * var(--u)) 0 auto;
-  width: calc(1765 * var(--u));
-  height: calc(973 * var(--u));
-  margin-inline: auto;
-  overflow: hidden;
-  z-index: -1;
-}
+  .home-page .inner-team-photo {
+    transform: none;
+    position: absolute;
+    inset: calc(87 * var(--u)) 0 auto;
+    width: calc(1765 * var(--u));
+    height: calc(973 * var(--u));
+    margin-inline: auto;
+    overflow: hidden;
+    z-index: -1;
+  }
 
-.join-photo img {
-  position: absolute;
-  top: -4.98%;
-  width: 100%;
-  height: 181.4%;
-}
+  .home-page .inner-team-photo img {
+    position: absolute;
+    top: -4.98%;
+    width: 100%;
+    height: 181.4%;
+  }
 
-.join-options {
-  position: absolute;
-  inset: auto 0 calc(40 * var(--u));
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: calc(1376 * var(--u));
-  padding: 0;
-  gap: calc(16 * var(--u));
-  margin-inline: auto;
-  list-style: none;
-}
+  .home-page .inner-team-links {
+    position: absolute;
+    inset: auto 0 calc(40 * var(--u));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: calc(1376 * var(--u));
+    padding: 0;
+    gap: calc(16 * var(--u));
+    margin-inline: auto;
+    list-style: none;
+  }
 
-.join-options > li {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: space-between;
-  height: calc(205 * var(--u));
-  padding: calc(36 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u));
-  background: url("./assets/community/join-card.svg") center / 100% 100% no-repeat;
-  text-align: center;
-}
+  .home-page .inner-team-links > li {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    height: calc(205 * var(--u));
+    padding: calc(36 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u));
+    background: url("./assets/community/join-card.svg") center / 100% 100% no-repeat;
+    text-align: center;
+  }
 
-.join-options h3 { font-size: calc(40 * var(--u)); line-height: .83; letter-spacing: .01em; }
+  .home-page .inner-team-links h3 { font-size: calc(40 * var(--u)); line-height: .83; letter-spacing: .01em; }
+
+  .home-page .inner-team-links a { display: grid; place-items: center; height: calc(60 * var(--u)); background: var(--section-action-background) center / 100% 100% no-repeat; font: italic 700 calc(24 * var(--u))/1.2 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+}
 
 .retail-map {
   --section-action-background: url("./assets/retail/partner-button.svg");
@@ -623,13 +628,6 @@
   .deed-copy h3 { font-size: clamp(30px, 7vw, 44px); }
   .deed-copy p { margin-top: 10px; font-size: 15px; }
   .good-deeds > .section-slider-controls { margin-top: 16px; }
-
-  .join-team { height: auto; padding: 72px 16px 46px; }
-  .join-wordmark { top: 134px; width: 100%; }
-  .join-photo { position: relative; inset: auto; width: calc(100% + 32px); height: clamp(220px, 61vw, 410px); margin: 14px -16px 0; }
-  .join-options { position: relative; inset: auto; grid-template-columns: 1fr; width: 100%; gap: 10px; }
-  .join-options > li { height: auto; gap: 16px; padding: 16px; }
-  .join-options h3 { font-size: 28px; }
 
   .retail-map { height: max(640px, 90svh); }
   .retail-globe { top: auto; bottom: 0; right: -61%; width: 180%; height: auto; }

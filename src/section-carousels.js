@@ -2,7 +2,7 @@ function bindControls(section, step) {
   section.querySelector('[data-section-previous]').addEventListener('click', () => step(-1));
   section.querySelector('[data-section-next]').addEventListener('click', () => step(1));
   section.addEventListener('keydown', (event) => {
-    if (!event.target.closest('button') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!event.target.closest('button, .deeds-track, .records-photos') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       step(event.key === 'ArrowLeft' ? -1 : 1);
@@ -137,7 +137,14 @@ bindLoop(deedTrack, 5, index => deedTrack.children[index].querySelector('h3').te
 
 const records = document.querySelector('[data-records-carousel]');
 const recordCopies = [...records.querySelectorAll('[data-record-copy]')];
-bindLoop(records.querySelector('.records-photos'), 3, index => {
+const recordPhotos = records.querySelector('.records-photos');
+[...recordPhotos.children].forEach((photo, index) => {
+  const caption = document.createElement('figcaption');
+  caption.className = 'record-copy';
+  caption.append(...[...recordCopies[index].children].map(element => element.cloneNode(true)));
+  photo.append(caption);
+});
+bindLoop(recordPhotos, 3, index => {
   recordCopies.forEach((copy, i) => copy.setAttribute('aria-hidden', String(i !== index)));
   return recordCopies[index].querySelector('h3').textContent;
 });
