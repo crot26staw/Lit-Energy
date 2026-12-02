@@ -133,11 +133,11 @@
     margin: var(--section-gap) 0 0; height: calc(740 * var(--h)); align-items: start; grid-template-rows: 100%;
   }
   .deed-card, .deed-card.is-featured {
+    --deed-cut: calc(32 * var(--h));
     --side-scale: .8; width: calc(600 * var(--h)); height: calc(624 * var(--h)); min-height: 0;
   }
   .deed-card.is-featured { height: 100%; }
   .deed-card > img { height: calc(360 * var(--h)); aspect-ratio: auto; }
-  .deed-card::before, .deed-card::after { width: calc(32 * var(--h)); height: calc(32 * var(--h)); }
   .deed-copy { width: auto; padding: calc(36 * var(--h)) calc(40 * var(--h)) 0; }
   .deed-copy h3 { font-size: calc(72 * var(--h)); line-height: 1; }
   .deed-copy p { margin: calc(28 * var(--h)) auto 0; font-size: calc(20 * var(--h)); max-width: 72%; }
@@ -151,6 +151,7 @@
   .retail-action .section-action { min-height: 0; height: calc(60 * var(--h)); font-size: calc(24 * var(--h)); }
   .retail-networks { --u: var(--h); bottom: var(--gutter); }
   .records {
+    --record-cut: calc(24 * var(--h));
     --record-width: calc(600 * var(--h)); --record-photo-height: calc(390 * var(--h)); --record-gap: calc(32 * var(--h));
     padding: var(--section-gap) 0; height: calc(909 * var(--h));
   }
@@ -158,10 +159,7 @@
   .records-stage::before, .records-stage::after, .records-text { display: none; }
   .records-photos { position: static; --photo-gap: var(--record-gap); margin: 0; justify-items: center; }
   .record-photo { width: var(--record-width); height: auto; aspect-ratio: auto; }
-  .record-photo > img { height: var(--record-photo-height); }
-  .record-photo::after { height: var(--record-photo-height); background: none; }
-  .record-photo > img:first-child { clip-path: polygon(4% 0,100% 0,100% 94%,96% 100%,0 100%,0 6%); }
-  .record-photo--mountains > img + img { clip-path: inset(0); }
+  .record-photo-frame { height: var(--record-photo-height); }
   .record-photo figcaption { display: block; margin-top: var(--record-gap); max-width: calc(501 * var(--h)); }
   .record-photo figcaption h3 { font-size: calc(48 * var(--h)); line-height: .83; }
   .record-photo figcaption p { margin-top: calc(20 * var(--h)); font-size: calc(20 * var(--h)); }
@@ -261,15 +259,14 @@
   .people-actions .section-action { background-image: url("./assets/catalog/join-mobile.svg"); height: calc(48 * var(--h)); font-size: calc(18 * var(--h)); }
   .people-note { font-size: calc(12 * var(--h)); }
   .people-choices {
-    display: flex; inset: calc(524 * var(--h)) 0 auto var(--gutter); height: calc(60 * var(--h));
-    padding-right: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    display: flex; inset: calc(524 * var(--h)) 0 auto; height: calc(60 * var(--h));
+    padding-inline: var(--gutter); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
   }
   .people-choices button { flex: 0 0 calc(60 * var(--h)); }
   .deeds-track { --step: calc(292 * var(--h)); height: calc(324 * var(--h)); }
-  .deed-card, .deed-card.is-featured { --side-scale: .866667; width: calc(300 * var(--h)); height: calc(324 * var(--h)); }
+  .deed-card, .deed-card.is-featured { --deed-cut: var(--gutter); --side-scale: .866667; width: calc(300 * var(--h)); height: calc(324 * var(--h)); }
   .deed-card:not(.is-featured) { --scale: var(--side-scale); }
   .deed-card > img { height: calc(180 * var(--h)); }
-  .deed-card::before, .deed-card::after { width: var(--gutter); height: var(--gutter); }
   .deed-copy { padding: var(--gutter) var(--gutter) 0; }
   .deed-copy h3 { font-size: calc(24 * var(--h)); line-height: .83; }
   .deed-copy p { font-size: calc(14 * var(--h)); margin-top: calc(12 * var(--h)); max-width: 84%; }
@@ -281,8 +278,12 @@
   .retail-action .section-action { height: calc(48 * var(--h)); font-size: calc(18 * var(--h)); background-image: url("./assets/catalog/join-mobile.svg"); }
   .retail-globe { width: calc(600 * var(--h)); height: calc(337.5 * var(--h)); }
   .retail-networks { --u: calc(.45 * var(--h)); --retail-gap: calc(4 * var(--h)); }
+  .retail-networks .retailer { background-size: 100% 100%; }
+  /* The 274-unit Pyaterochka SVG has 11 transparent units after the white tile. */
+  .retail-networks .retailer--five { width: calc(263 * var(--u)); overflow: clip; }
   .retail-networks-second-row { margin-top: var(--retail-gap); }
   .records {
+    --record-cut: calc(12 * var(--h));
     --record-width: calc(302 * var(--h)); --record-photo-height: calc(198 * var(--h)); --record-gap: var(--gutter);
     height: calc(511 * var(--h));
   }
@@ -298,10 +299,6 @@
 @media (max-width: 1023px) {
   .people-actions .profile-social-link { display: none; }
   .people-actions .profile-app-link { display: grid; }
-  .record-photo--mountains > img + img {
-    /* Keep the enlarged climber inside its photo even when the caption follows. */
-    height: var(--record-photo-height);
-  }
   .gta-steps { bottom: calc(40 * var(--h)); }
   .gta-actions { bottom: calc(100 * var(--h)); }
   .gta-pina, .gta-colada { bottom: calc(163 * var(--h)); }

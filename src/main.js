@@ -182,22 +182,9 @@ new IntersectionObserver(([entry]) => {
 }).observe(networks);
 
 const features = document.querySelector('.app-features');
-const mobileLayout = window.matchMedia('(max-width: 600px)');
-
-function positionFeatures() {
-  const dailyTasks = features.querySelector('.feature-column:nth-child(2) li:nth-child(2)');
-  features.scrollLeft = mobileLayout.matches
-    ? dailyTasks.offsetLeft - (features.clientWidth - dailyTasks.offsetWidth) / 2
-    : 0;
-}
-// Position the strip when it enters view, once its cards have their final width.
-const initialFeaturesLayout = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return;
-  positionFeatures();
-  initialFeaturesLayout.disconnect();
-}, { rootMargin: '80px' });
-initialFeaturesLayout.observe(features);
-mobileLayout.addEventListener('change', positionFeatures);
+window.matchMedia('(max-width: 600px)').addEventListener('change', () => {
+  features.scrollLeft = 0;
+});
 
 let swipeStart;
 carousel.addEventListener('touchstart', event => {
