@@ -164,9 +164,6 @@
   .record-photo figcaption h3 { font-size: calc(48 * var(--h)); line-height: .83; }
   .record-photo figcaption p { margin-top: calc(20 * var(--h)); font-size: calc(20 * var(--h)); }
 }
-@media (min-width: 601px) {
-  .retail-networks .retail-networks-second-row { display: none; }
-}
 @media (min-width: 601px) and (max-width: 1023px) {
   .people-choices { reading-flow: grid-rows; }
   .people-choices button:nth-child(2) { grid-area: 2 / 2; }

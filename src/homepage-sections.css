@@ -438,6 +438,10 @@
 .retail-networks-row ul:nth-child(2) { translate: 100% 0; }
 .retail-networks-row ul:nth-child(3) { translate: 200% 0; }
 
+@media (min-width: 601px) {
+  .retail-networks .retail-networks-second-row { display: none; }
+}
+
 @keyframes retail-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-100%); }

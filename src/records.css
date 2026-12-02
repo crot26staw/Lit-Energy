@@ -5,17 +5,21 @@
 .records-hero {
   position: relative;
   isolation: isolate;
-  height: calc(1072 * var(--record-unit));
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: #3b6380;
 }
 
 .records-hero img {
   position: absolute;
-  top: -15.73%;
-  left: -16.98%;
-  width: 128.02%;
-  height: 175.07%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 61% 9%;
+  transform: scale(1.28);
+  transform-origin: 61% 40%;
 }
 
 .records-hero h1,
@@ -84,33 +88,9 @@
   background: white;
 }
 
-.records-card::before,
-.records-card-media::before,
-.records-card-media::after {
-  position: absolute;
-  z-index: 1;
-  content: "";
-  background: center / contain no-repeat;
-  pointer-events: none;
-}
-
-.records-card::before {
-  inset: 0 auto auto 0;
-  width: calc(44 * var(--record-unit));
-  height: calc(44 * var(--record-unit));
-  background-image: url("./assets/records-page/corner-desktop.svg");
-}
-
 .records-card-media {
   position: relative;
   overflow: hidden;
-}
-
-.records-card-media::before {
-  inset: 0 auto auto 0;
-  width: calc(40 * var(--record-unit));
-  height: calc(40 * var(--record-unit));
-  background-image: url("./assets/records-page/frame-desktop.svg");
 }
 
 .records-card-photo,
@@ -179,6 +159,12 @@
 }
 
 @media (min-width: 1024px) {
+  .records-card { --cut: calc(44 * var(--record-unit)); }
+  .records-card-media { --cut: calc(40 * var(--record-unit)); }
+  .records-card, .records-card-media {
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%, 0 var(--cut));
+  }
+
   .records-page .inner-team { height: calc(1056 * var(--record-unit)); }
   .records-page .inner-team-wordmark { top: calc(183 * var(--record-unit)); }
   .records-page .inner-team-photo {
@@ -191,40 +177,6 @@
     inset: 0;
     background: url("./assets/records-page/team-overlay.webp") center / 100% 100% no-repeat;
   }
-
-  .records-page .inner-team-links {
-    position: absolute;
-    inset: auto 0 calc(40 * var(--record-unit));
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: calc(16 * var(--record-unit));
-    width: calc(1376 * var(--record-unit));
-    margin: 0 auto;
-    padding: 0;
-    list-style: none;
-    font: italic 700 calc(40 * var(--record-unit))/.83 var(--display);
-    text-align: center;
-    text-transform: uppercase;
-  }
-  .records-page .inner-team-links li {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: calc(205 * var(--record-unit));
-    padding: calc(36 * var(--record-unit)) calc(20 * var(--record-unit)) calc(20 * var(--record-unit));
-    background: url("./assets/community/join-card.svg") center / contain no-repeat;
-  }
-  .records-page .inner-team-links h3 { font: inherit; letter-spacing: .01em; }
-  .records-page .inner-team-links a {
-    display: grid;
-    place-items: center;
-    height: calc(60 * var(--record-unit));
-    background: url("./assets/community/join-button.svg") center / contain no-repeat;
-    font-size: calc(24 * var(--record-unit));
-    line-height: 1.2;
-    letter-spacing: .04em;
-  }
-  .records-page .inner-team-links a:hover { filter: brightness(.94); }
 }
 
 @media (max-width: 1023px) {
@@ -232,15 +184,10 @@
     --record-unit: min(.130208333333vw, 1.175px);
   }
 
-  .records-hero {
-    height: calc(1024 * var(--record-unit));
-  }
-
   .records-hero img {
-    top: -9.77%;
-    left: -57.7%;
-    width: 207.19%;
-    height: 119.53%;
+    object-position: 54% top;
+    transform: scale(1.1953);
+    transform-origin: 54% 50%;
   }
 
   .records-hero h1 {
@@ -273,7 +220,6 @@
     padding: 0;
   }
 
-  .records-card::before,
   .records-card-copy .records-card-badge,
   .records-title--desktop,
   .records-watch-long {
@@ -292,24 +238,9 @@
   }
 
   .records-card-media {
+    --cut: calc(24 * var(--record-unit));
     height: calc(456 * var(--record-unit));
-  }
-
-  .records-card-media::before,
-  .records-card-media::after {
-    width: calc(24 * var(--record-unit));
-    height: calc(24 * var(--record-unit));
-  }
-
-  .records-card-media::before {
-    background-image: url("./assets/records-page/corner-top-tablet.svg");
-  }
-
-  .records-card-media::after {
-    right: 0;
-    bottom: 0;
-    transform: rotate(180deg);
-    background-image: url("./assets/records-page/corner-bottom-tablet.svg");
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
   }
 
   .records-card--balloon .records-card-photo {
@@ -361,16 +292,9 @@
     --record-unit: clamp(.888889px, .277777777778vw, 1.22px);
   }
 
-  .records-hero {
-    height: calc(720 * var(--record-unit));
-  }
-
   .records-hero img {
-    top: 0;
-    left: 50%;
-    width: auto;
-    height: 100%;
-    transform: translateX(-51.57%);
+    object-position: 53% top;
+    transform: none;
   }
 
   .records-hero::before {
@@ -424,21 +348,8 @@
   }
 
   .records-card-media {
+    --cut: calc(12 * var(--record-unit));
     height: calc(198 * var(--record-unit));
-  }
-
-  .records-card-media::before,
-  .records-card-media::after {
-    width: calc(12 * var(--record-unit));
-    height: calc(12 * var(--record-unit));
-  }
-
-  .records-card-media::before {
-    background-image: url("./assets/records-page/corner-top-mobile.svg");
-  }
-
-  .records-card-media::after {
-    background-image: url("./assets/records-page/corner-bottom-mobile.svg");
   }
 
   .records-card--football .records-card-photo img {

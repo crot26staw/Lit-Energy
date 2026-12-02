@@ -5,6 +5,7 @@ import './home-responsive.css';
 import './section-carousels.js';
 import './footer-game.js';
 import './site-menu.js';
+import './retail-networks.js';
 
 const header = document.querySelector('[data-header]');
 const carousel = document.querySelector('[data-carousel]');
@@ -157,29 +158,6 @@ carousel.addEventListener('keydown', (event) => {
     stepSlide(event.key === 'ArrowLeft' ? -1 : 1);
   }
 });
-
-const networks = retailMap.querySelector('.retail-networks');
-const firstRow = networks.querySelector('.retail-networks-row');
-const secondRow = firstRow.cloneNode(true);
-secondRow.classList.add('retail-networks-second-row');
-secondRow.setAttribute('aria-hidden', 'true');
-const secondList = secondRow.querySelector('ul');
-const lavka = secondList.querySelector('.retailer--lavka');
-while (lavka && secondList.firstElementChild !== lavka) {
-  secondList.append(secondList.firstElementChild);
-}
-networks.append(secondRow);
-
-for (const row of [firstRow, secondRow]) {
-  const list = row.querySelector('ul');
-  const repeat = list.cloneNode(true);
-  repeat.setAttribute('aria-hidden', 'true');
-  // A full cycle is slightly narrower than the desktop viewport.
-  row.append(repeat, repeat.cloneNode(true));
-}
-new IntersectionObserver(([entry]) => {
-  networks.classList.toggle('is-visible', entry.isIntersecting);
-}).observe(networks);
 
 const features = document.querySelector('.app-features');
 window.matchMedia('(max-width: 600px)').addEventListener('change', () => {

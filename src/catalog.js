@@ -1,5 +1,6 @@
 import './inner-page.js';
 import './catalog.css';
+import './retail-networks.js';
 
 const picker = document.querySelector('.catalog-picker');
 const list = picker.querySelector('.catalog-picker-list');
@@ -75,12 +76,3 @@ function updateScrollIndicator() {
 
 list.addEventListener('scroll', updateScrollIndicator, { passive: true });
 new ResizeObserver(updateScrollIndicator).observe(list);
-
-const retailers = document.querySelector('.catalog-retailer-list');
-const lowerRow = retailers.cloneNode(false);
-lowerRow.classList.add('catalog-retailer-list--second');
-lowerRow.setAttribute('aria-hidden', 'true');
-for (const brand of ['lavka', 'five', 'perekrestok', 'samokat', 'magnit', 'dixy']) {
-  lowerRow.append(retailers.querySelector(`.retailer--${brand}`).cloneNode(true));
-}
-retailers.after(lowerRow);
