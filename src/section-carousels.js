@@ -17,20 +17,39 @@ function wrap(index, count) {
 const people = document.querySelector('[data-people-carousel]');
 const choices = [...people.querySelectorAll('[data-person-choice]')];
 const profiles = choices.map(choice => document.getElementById(choice.getAttribute('aria-controls')));
+const portraits = profiles.map(profile => profile.querySelector('.people-portrait img'));
 const peopleStatus = people.querySelector('[data-section-status]');
 let activeProfile = 0;
-let requestedProfile = 0;
 
-async function selectProfile(index) {
-  requestedProfile = wrap(index, profiles.length);
-  const next = requestedProfile;
-  if (next === activeProfile) return;
-
-  const portrait = profiles[next].querySelector('img');
+function showPortrait(index) {
+  const portrait = portraits[index];
   portrait.loading = 'eager';
-  await portrait.decode().catch(() => {});
-  if (next !== requestedProfile || next === activeProfile) return;
+  if (portrait.hidden || (portrait.complete && portrait.naturalWidth)) return;
 
+  // The thumbnail uses the same photograph, so it can fill the portrait's crop immediately.
+  const preview = new Image();
+  preview.alt = '';
+  preview.src = choices[index].querySelector('img').src;
+  portrait.closest('.people-portrait').append(preview);
+  portrait.hidden = true;
+
+  async function revealFullSize() {
+    try {
+      await portrait.decode();
+    } catch {
+      return; // Keep the preview if the request fails or the picture source changes.
+    }
+    portrait.hidden = false;
+    preview.remove();
+    portrait.removeEventListener('load', revealFullSize);
+  }
+  portrait.addEventListener('load', revealFullSize);
+}
+
+function selectProfile(index) {
+  const next = wrap(index, profiles.length);
+  if (next === activeProfile) return;
+  showPortrait(next);
   profiles[activeProfile].hidden = true;
   choices[activeProfile].setAttribute('aria-pressed', 'false');
   activeProfile = next;
@@ -40,9 +59,12 @@ async function selectProfile(index) {
 }
 
 for (const [index, choice] of choices.entries()) {
+  const preload = () => { portraits[index].loading = 'eager'; };
+  choice.addEventListener('pointerenter', preload, { once: true });
+  choice.addEventListener('focus', preload, { once: true });
   choice.addEventListener('click', () => selectProfile(index));
 }
-bindControls(people, direction => selectProfile(requestedProfile + direction));
+bindControls(people, direction => selectProfile(activeProfile + direction));
 
 function bindDrag(track, step) {
   let start;

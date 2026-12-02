@@ -18,6 +18,12 @@ const status = carousel.querySelector('[data-carousel-status]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 const autoplayDelay = 4000;
+const progressFill = document.createElement('span');
+progressFill.className = 'hero-progress';
+const autoplayProgress = new Animation(new KeyframeEffect(progressFill, [
+  { transform: 'scaleX(0)' },
+  { transform: 'scaleX(1)' },
+], autoplayDelay), document.timeline);
 const slideImages = new WeakMap();
 const compactLayout = window.matchMedia('(max-width: 1023px)');
 let currentSlide = compactLayout.matches ? slides.findIndex(slide => slide.classList.contains('pickles')) : 0;
@@ -26,10 +32,10 @@ slides.forEach((slide, index) => {
   if (slide.hidden) indicators[index].removeAttribute('aria-current');
   else indicators[index].setAttribute('aria-current', 'true');
 });
+indicators[currentSlide].append(progressFill);
 let requestedSlide = { index: currentSlide };
 let finishTransition;
 let carouselVisible = false;
-let autoplayTimer;
 
 function loadSlideImages(slide, preload = false) {
   if (!slideImages.has(slide)) {
@@ -49,19 +55,20 @@ function canAutoplay() {
   return carouselVisible && !document.hidden && !reducedMotion.matches && !carousel.querySelector(':focus-visible');
 }
 
+autoplayProgress.onfinish = () => {
+  if (canAutoplay() && requestedSlide.index === currentSlide) showSlide(currentSlide + 1, true);
+};
+
 function scheduleAutoplay() {
-  window.clearTimeout(autoplayTimer);
+  autoplayProgress.cancel();
   if (!canAutoplay()) {
     if (requestedSlide.automatic) requestedSlide = { index: currentSlide };
     return;
   }
   if (requestedSlide.index !== currentSlide) return;
 
-  const nextIndex = currentSlide + 1;
-  loadSlideImages(slides[nextIndex % slides.length], true);
-  autoplayTimer = window.setTimeout(() => {
-    if (canAutoplay()) showSlide(nextIndex, true);
-  }, autoplayDelay);
+  loadSlideImages(slides[(currentSlide + 1) % slides.length], true);
+  autoplayProgress.play();
 }
 
 async function showSlide(index, automatic = false) {
@@ -90,6 +97,7 @@ async function showSlide(index, automatic = false) {
   requestedSlide = { index: currentSlide };
   incoming.hidden = false;
   indicators[currentSlide].setAttribute('aria-current', 'true');
+  indicators[currentSlide].append(progressFill);
   if (!automatic) {
     status.textContent = `Слайд ${currentSlide + 1} из ${slides.length}. ${incoming.getAttribute('aria-label')}`;
   }
@@ -151,15 +159,27 @@ carousel.addEventListener('keydown', (event) => {
 });
 
 const networks = retailMap.querySelector('.retail-networks');
-const retailerTiles = [...networks.querySelectorAll('li:not(.retailer--repeat)')];
-const secondRow = document.createElement('ul');
-secondRow.className = 'retail-networks-second-row';
+const firstRow = networks.querySelector('.retail-networks-row');
+const secondRow = firstRow.cloneNode(true);
+secondRow.classList.add('retail-networks-second-row');
 secondRow.setAttribute('aria-hidden', 'true');
-const firstTile = retailerTiles.findIndex(tile => tile.classList.contains('retailer--lavka'));
-for (const tile of [...retailerTiles.slice(firstTile), ...retailerTiles.slice(0, firstTile)]) {
-  secondRow.append(tile.cloneNode(true));
+const secondList = secondRow.querySelector('ul');
+const lavka = secondList.querySelector('.retailer--lavka');
+while (lavka && secondList.firstElementChild !== lavka) {
+  secondList.append(secondList.firstElementChild);
 }
 networks.append(secondRow);
+
+for (const row of [firstRow, secondRow]) {
+  const list = row.querySelector('ul');
+  const repeat = list.cloneNode(true);
+  repeat.setAttribute('aria-hidden', 'true');
+  // A full cycle is slightly narrower than the desktop viewport.
+  row.append(repeat, repeat.cloneNode(true));
+}
+new IntersectionObserver(([entry]) => {
+  networks.classList.toggle('is-visible', entry.isIntersecting);
+}).observe(networks);
 
 const features = document.querySelector('.app-features');
 const mobileLayout = window.matchMedia('(max-width: 600px)');

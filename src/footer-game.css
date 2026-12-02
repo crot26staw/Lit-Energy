@@ -107,39 +107,28 @@
 .flight-signature a:hover { text-decoration: underline; }
 
 .flight-launch { display: grid; place-items: center; pointer-events: none; }
-.flight-start, .flight-count {
+.flight-start {
+  --ring: url("./assets/game/ring.svg");
   position: relative;
   display: grid;
   place-items: center;
   width: clamp(160px, calc(550 * var(--g)), 52vh);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: url("./assets/game/ring.svg") center / contain no-repeat;
   font-size: max(32px, calc(82 * var(--g)));
   letter-spacing: .01em;
+  pointer-events: auto;
 }
-.flight-start { pointer-events: auto; }
 .flight-start::after {
   content: "";
   position: absolute;
-  left: 74.9%;
-  top: 43%;
-  width: 85.97%;
-  height: 50.09%;
-  background: url("./assets/game/ring-arc.svg") center / contain no-repeat;
-  transform: translate(-50%, -50%) rotate(-90deg);
+  inset: 0;
+  background: conic-gradient(var(--turquoise) var(--progress, 0%), white 0);
+  mask: var(--ring) center / contain no-repeat;
   pointer-events: none;
 }
-.flight-start:hover { background-color: rgb(255 255 255 / 10%); }
-.flight-count::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background: conic-gradient(var(--turquoise) var(--progress, 0%), transparent 0);
-  mask: url("./assets/game/ring.svg") center / contain no-repeat;
-}
-.flight-count.is-go { background: none; font-size: max(54px, calc(140 * var(--g))); }
-.flight-count.is-go::after { display: none; }
+.flight-start:enabled:hover { background-color: rgb(255 255 255 / 10%); }
+.flight-start:disabled { cursor: default; opacity: 1; }
 
 .flight-result {
   --p: var(--panel-unit);
@@ -213,10 +202,7 @@
   .flight-signature, .flight-launch { z-index: 2; }
   .flight-result { z-index: 3; }
   .flight-launch { inset: 0; }
-  .flight-start, .flight-count { width: min(calc(704 * var(--g)), 67svh); font-size: calc(104 * var(--g)); background-image: url("./assets/game/ring-tablet.svg"); }
-  .flight-count.is-go { font-size: calc(104 * var(--g)); }
-  .flight-count::after { mask-image: url("./assets/game/ring-tablet.svg"); }
-  .flight-start::after { display: none; }
+  .flight-start { --ring: url("./assets/game/ring-tablet.svg"); width: min(calc(704 * var(--g)), 67svh); font-size: calc(104 * var(--g)); }
   .flight-score {
     width: calc(151 * var(--g)); height: calc(140 * var(--g));
     background: url("./assets/game/label-tablet.svg") 75% top / 92% 31% no-repeat,
@@ -243,7 +229,7 @@
 }
 @media (max-width: 600px) and (orientation: portrait) {
   .flight-footer { --g: calc(100vw / 360); --edge: calc(16 * var(--g)); --panel-unit: min(var(--g), .145svh); height: min(100svh, calc(720 * var(--g))); }
-  .flight-start, .flight-count { width: min(calc(328 * var(--g)), 62svh); font-size: calc(60 * var(--g)); background-image: url("./assets/game/ring-mobile.svg"); }
+  .flight-start { --ring: url("./assets/game/ring-mobile.svg"); width: min(calc(328 * var(--g)), 62svh); font-size: calc(60 * var(--g)); }
   .flight-hint { width: calc(152 * var(--g)); height: calc(48 * var(--g)); background-image: url("./assets/game/hint-mobile.svg"); font-size: calc(18 * var(--g)); }
   .flight-reset { width: calc(48 * var(--g)); height: calc(48 * var(--g)); background-image: url("./assets/game/reset-mobile.svg"); }
   .flight-score {
@@ -260,8 +246,6 @@
   .flight-result { width: calc(328 * var(--p)); height: calc(540 * var(--p)); top: calc(50% - 40 * var(--p)); }
   .flight-result h3 { top: 6%; font-size: calc(60 * var(--p)); }
   .flight-result h3 strong { display: block; margin: 0; }
-  .flight-count.is-go { font-size: calc(60 * var(--g)); }
-  .flight-count::after { mask-image: url("./assets/game/ring-mobile.svg"); }
   .flight-close { right: -3%; top: -1.85%; width: calc(48 * var(--p)); }
   .flight-replay { top: 28.5%; font-size: calc(24 * var(--p)); }
   .flight-invite { top: 45.7%; font-size: calc(38 * var(--p)); letter-spacing: .01em; line-height: 1; }

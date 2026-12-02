@@ -2,7 +2,6 @@
   .home-page {
     --h: var(--layout-unit);
     --gutter: calc(32 * var(--h));
-    --section-gap: calc(100 * var(--h));
     --title-size: calc(104 * var(--h));
   }
   .home-page .section-title { font-size: var(--title-size); line-height: .9; text-wrap: initial; }
@@ -151,7 +150,6 @@
   .retail-action p { font-weight: 400; font-size: calc(20 * var(--h)); }
   .retail-action .section-action { min-height: 0; height: calc(60 * var(--h)); font-size: calc(24 * var(--h)); }
   .retail-networks { --u: var(--h); bottom: var(--gutter); }
-  .retail-networks ul { padding-inline: var(--gutter); }
   .records {
     --record-width: calc(600 * var(--h)); --record-photo-height: calc(390 * var(--h)); --record-gap: calc(32 * var(--h));
     padding: var(--section-gap) 0; height: calc(909 * var(--h));
@@ -189,7 +187,6 @@
 @media (max-width: 600px) {
   .home-page {
     --gutter: calc(16 * var(--h));
-    --section-gap: calc(60 * var(--h));
     --title-size: calc(60 * var(--h));
   }
   .hero { height: max(135vw, min(100svh, calc(720 * var(--h)))); }
@@ -204,7 +201,7 @@
   .pickles-copy h2 span + span { font-size: calc(82 * var(--h)); line-height: calc(68 * var(--h)); }
   .pickles .retailer-badge { --u: calc(.5565 * var(--h)); --badge-art: url("./assets/hero/retailer-mobile.svg"); top: calc(102 * var(--h)); }
   .products { padding: var(--section-gap) calc(4 * var(--h)) 0; }
-  .products .section-title span, .app-section .section-title span { display: block; }
+  .products .section-title > span, .app-section .section-title span { display: block; }
   .product-list { gap: calc(4 * var(--h)); }
   .product-card { aspect-ratio: 352 / 432; }
   .product-list li:nth-child(1) img { height: 100.48%; }
@@ -283,10 +280,8 @@
   .retail-action p { font-weight: 500; font-size: calc(18 * var(--h)); }
   .retail-action .section-action { height: calc(48 * var(--h)); font-size: calc(18 * var(--h)); background-image: url("./assets/catalog/join-mobile.svg"); }
   .retail-globe { width: calc(600 * var(--h)); height: calc(337.5 * var(--h)); }
-  .retail-networks { --u: calc(.45 * var(--h)); }
-  .retail-networks ul { gap: calc(4 * var(--h)); }
-  .retail-networks .retailer--repeat { display: none; }
-  .retail-networks .retail-networks-second-row { margin-top: calc(4 * var(--h)); }
+  .retail-networks { --u: calc(.45 * var(--h)); --retail-gap: calc(4 * var(--h)); }
+  .retail-networks-second-row { margin-top: var(--retail-gap); }
   .records {
     --record-width: calc(302 * var(--h)); --record-photo-height: calc(198 * var(--h)); --record-gap: var(--gutter);
     height: calc(511 * var(--h));

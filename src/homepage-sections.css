@@ -192,7 +192,7 @@
 
 .people-choices {
   position: absolute;
-  bottom: calc(40 * var(--u));
+  top: calc(407 * var(--u));
   left: calc(40 * var(--u));
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -240,8 +240,7 @@
 }
 
 .good-deeds {
-  height: calc(1335 * var(--u));
-  padding-top: calc(200 * var(--u));
+  padding-block: var(--section-gap);
 }
 
 .deeds-track, .records-photos {
@@ -274,7 +273,7 @@
   justify-items: center;
   align-items: start;
   padding: 0;
-  margin-top: calc(80 * var(--u));
+  margin-top: var(--section-gap);
   list-style: none;
 }
 
@@ -333,12 +332,10 @@
 @media (min-width: 1024px) {
   .home-page .inner-team {
     --section-action-background: url("./assets/community/join-button.svg");
-    height: calc(1040 * var(--u));
   }
 
   .home-page .inner-team-wordmark {
     position: absolute;
-    top: calc(167 * var(--u));
     left: 0;
     width: calc(1910 * var(--u));
     height: auto;
@@ -348,7 +345,7 @@
   .home-page .inner-team-photo {
     transform: none;
     position: absolute;
-    inset: calc(87 * var(--u)) 0 auto;
+    inset-inline: 0;
     width: calc(1765 * var(--u));
     height: calc(973 * var(--u));
     margin-inline: auto;
@@ -393,7 +390,7 @@
 
 .retail-map {
   --section-action-background: url("./assets/retail/partner-button.svg");
-  height: calc(1194 * var(--u));
+  height: calc(1078 * var(--u));
   scroll-margin-top: 0;
   background: #43515b;
   color: var(--white);
@@ -425,6 +422,7 @@
 .retail-action p { font-size: calc(20 * var(--u)); line-height: 1.2; font-weight: 500; letter-spacing: .01em; }
 
 .retail-networks {
+  --retail-gap: calc(12 * var(--u));
   position: absolute;
   inset: auto 0 calc(40 * var(--u));
   overflow-x: auto;
@@ -433,12 +431,33 @@
 
 .retail-networks:focus-visible { outline-offset: -3px; }
 
-.retail-networks ul {
-  display: flex;
+.retail-networks-row {
+  display: grid;
+  grid-template-columns: max-content;
   width: max-content;
-  gap: calc(12 * var(--u));
-  padding: 0 calc(40 * var(--u));
+  min-width: 100%;
+  overflow: clip;
+}
+
+.retail-networks-row ul {
+  grid-area: 1 / 1;
+  display: flex;
+  gap: var(--retail-gap);
+  padding: 0 var(--retail-gap) 0 0;
   list-style: none;
+}
+
+.retail-networks-row ul:nth-child(2) { translate: 100% 0; }
+.retail-networks-row ul:nth-child(3) { translate: 200% 0; }
+
+@keyframes retail-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .retail-networks-row ul { animation: retail-marquee 36s linear infinite paused; }
+  .retail-networks.is-visible:not(:focus-within) ul { animation-play-state: running; }
 }
 
 .retailer {
@@ -515,11 +534,11 @@
   height: var(--logo-scale-y);
 }
 
-.records { padding: calc(200 * var(--u)) calc(40 * var(--u)) calc(201 * var(--u)); }
+.records { padding: var(--section-gap) calc(40 * var(--u)); }
 .records-stage {
   position: relative;
   height: calc(620 * var(--u));
-  margin-top: calc(100 * var(--u));
+  margin-top: var(--section-gap);
 }
 
 .records-stage::before, .records-stage::after {
@@ -636,7 +655,6 @@
   .retail-action { width: 190px; gap: 12px; margin-top: 30px; }
   .retail-action p { font-size: 15px; }
   .retail-networks { bottom: 24px; --u: .55px; }
-  .retail-networks ul { padding-inline: 16px; }
 
   .records { padding: 62px 16px 58px; }
   .records-stage { display: flex; flex-direction: column; height: auto; gap: 18px; margin-top: 24px; padding: 14px 0; }

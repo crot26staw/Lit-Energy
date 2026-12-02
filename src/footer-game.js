@@ -9,8 +9,6 @@ const ctx = canvas.getContext('2d');
 const startButton = footer.querySelector('.flight-start');
 const flyButton = stage.querySelector('.flight-input');
 const resetButton = stage.querySelector('.flight-reset');
-const counter = footer.querySelector('.flight-count');
-const countText = counter.querySelector('span');
 const scoreText = footer.querySelector('[data-flight-score]');
 const result = footer.querySelector('.flight-result');
 const replayButton = result.querySelector('.flight-replay');
@@ -25,6 +23,7 @@ const gravity = 1.12;
 const lift = -0.43;
 const desktopScrollSpeed = 0.167;
 const secondsBetweenPortraitPipes = 1.6;
+const countdownSeconds = 3;
 
 let phase = 'idle';
 let round = 0;
@@ -65,8 +64,9 @@ function loadArtwork() {
 function changePhase(next) {
   phase = next;
   footer.dataset.phase = next;
-  startButton.hidden = next !== 'idle';
-  counter.hidden = next !== 'countdown';
+  startButton.hidden = next !== 'idle' && next !== 'countdown';
+  startButton.disabled = next !== 'idle';
+  startButton.style.removeProperty('--progress');
   flyButton.hidden = next !== 'playing';
   resetButton.disabled = next !== 'playing';
   if (next !== 'result' && result.open) result.close();
@@ -141,14 +141,6 @@ function schedule() {
   }
 }
 
-function showCountdown() {
-  const label = countdown >= 3 ? 'Старт' : String(3 - Math.floor(countdown));
-  if (countText.textContent !== label) countText.textContent = label;
-  counter.classList.toggle('is-go', countdown >= 3);
-  const elapsed = Math.min(1, countdown / 3);
-  counter.style.setProperty('--progress', (portraitLayout.matches ? 1 - elapsed : elapsed) * 100 + '%');
-}
-
 async function begin() {
   const attempt = ++round;
   stopClock();
@@ -160,9 +152,8 @@ async function begin() {
   scoreText.textContent = '0';
   footer.dataset.scene = !portraitLayout.matches && round % 2 ? 'interior' : 'sky';
   changePhase('countdown');
-  showCountdown();
   paint();
-  // Keep keyboard input in the footer while its starting button is hidden.
+  // Keep keyboard input in the footer during the countdown.
   footer.focus({ preventScroll: true });
   status.textContent = 'Приготовьтесь к полёту.';
   try {
@@ -263,9 +254,12 @@ function tick(time) {
   const dt = Math.min((time - (lastTime ?? time)) / 1000, 0.25);
   lastTime = time;
   if (phase === 'countdown') {
-    countdown += dt;
-    showCountdown();
-    if (countdown >= 3.45) launch();
+    if (countdown >= countdownSeconds) {
+      launch();
+    } else {
+      countdown = Math.min(countdown + dt, countdownSeconds);
+      startButton.style.setProperty('--progress', countdown / countdownSeconds * 100 + '%');
+    }
   } else if (phase === 'playing') {
     // Limit each simulation step so a slow frame cannot skip a collision.
     const steps = Math.max(1, Math.ceil(dt * 120));

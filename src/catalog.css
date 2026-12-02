@@ -264,8 +264,8 @@
 
 .catalog-related {
   display: grid;
-  gap: calc(80 * var(--catalog-unit));
-  margin: calc(200 * var(--catalog-unit)) calc(4 * var(--catalog-unit));
+  gap: var(--section-gap);
+  margin: var(--section-gap) calc(4 * var(--catalog-unit));
 }
 
 .catalog-related h2 {
@@ -427,8 +427,7 @@
   .catalog-retailer--repeat { display: none; }
 
   .catalog-related {
-    gap: calc(100 * var(--catalog-unit));
-    margin: calc(100 * var(--catalog-unit)) calc(8 * var(--catalog-unit));
+    margin-inline: calc(8 * var(--catalog-unit));
   }
   .catalog-related h2 { height: calc(171 * var(--catalog-unit)); font-size: calc(104 * var(--catalog-unit)); line-height: .9; }
   .catalog-related h2 span { display: block; }
@@ -541,8 +540,7 @@
   .catalog-retailer-list--second .retailer--perekrestok img { content: url("./assets/catalog/perekrestok-outline.svg"); }
 
   .catalog-related {
-    gap: calc(60 * var(--catalog-unit));
-    margin: calc(60 * var(--catalog-unit)) calc(4 * var(--catalog-unit));
+    margin-inline: calc(4 * var(--catalog-unit));
   }
   .catalog-related h2 {
     height: calc(99 * var(--catalog-unit));
