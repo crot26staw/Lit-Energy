@@ -1,14 +1,16 @@
 import './inner-page.js';
 import './catalog.css';
 import './retail-networks.js';
+import { createSlideTransition } from './slide-transition.js';
 
 const picker = document.querySelector('.catalog-picker');
 const list = picker.querySelector('.catalog-picker-list');
 const buttons = [...list.querySelectorAll('[data-flavor]')];
-const heroCan = document.querySelector('.catalog-can img');
-const compactCan = document.querySelector('.catalog-can source');
-const compactClassic = compactCan.srcset;
-const classicCan = heroCan.getAttribute('src');
+const canStage = document.querySelector('.catalog-can');
+const cans = new Map([['1', canStage.querySelector('picture')]]);
+const switchCan = createSlideTransition();
+let activeFlavor = '1';
+let requestedFlavor = activeFlavor;
 const title = document.getElementById('catalog-title');
 const benefits = document.querySelector('.catalog-benefits');
 const infoTitle = document.querySelector('.catalog-info h2');
@@ -22,6 +24,17 @@ const tabletFlavors = ['1', '2', '1', '3', '4', '1', '3', '4', '1', '3', '4', '5
 const tabletButtons = tabletFlavors.map(flavor =>
   buttons.find(button => button.dataset.flavor === flavor).cloneNode(true)
 );
+
+for (const button of buttons) {
+  const { flavor } = button.dataset;
+  if (cans.has(flavor)) continue;
+  const image = button.querySelector('img').cloneNode();
+  image.className = 'is-thumbnail';
+  image.alt = `Банка Lit Energy «${button.getAttribute('aria-label')}»`;
+  image.hidden = true;
+  canStage.append(image);
+  cans.set(flavor, image);
+}
 
 function updatePickerLayout() {
   const focusedFlavor = list.contains(document.activeElement) && document.activeElement.dataset.flavor;
@@ -40,10 +53,26 @@ function setIngredientsOpen() {
 compact.addEventListener('change', setIngredientsOpen);
 setIngredientsOpen();
 
-function selectFlavor(button) {
+async function selectFlavor(button) {
   const flavor = button.dataset.flavor;
   const isClassic = flavor === '1';
   const name = button.getAttribute('aria-label');
+  requestedFlavor = flavor;
+
+  if (flavor !== activeFlavor) {
+    const incoming = cans.get(flavor);
+    const image = isClassic ? incoming.querySelector('img') : incoming;
+    if (!image.complete || !image.naturalWidth) {
+      try {
+        await image.decode();
+      } catch {
+        return;
+      }
+      if (requestedFlavor !== flavor || activeFlavor === flavor) return;
+    }
+    switchCan(cans.get(activeFlavor), incoming, Number(flavor) > Number(activeFlavor) ? 1 : -1);
+    activeFlavor = flavor;
+  }
 
   picker.classList.add('has-selection');
   for (const option of [...buttons, ...tabletButtons]) {
@@ -52,10 +81,6 @@ function selectFlavor(button) {
 
   title.textContent = name;
   title.classList.toggle('is-flavor', !isClassic);
-  heroCan.src = isClassic ? classicCan : button.querySelector('img').src;
-  compactCan.srcset = isClassic ? compactClassic : heroCan.src;
-  heroCan.alt = `Банка Lit Energy «${name}»`;
-  heroCan.classList.toggle('is-thumbnail', !isClassic);
   infoTitle.textContent = isClassic ? 'Классический заряд' : name;
   ingredients.hidden = !isClassic;
   volume.hidden = !isClassic;

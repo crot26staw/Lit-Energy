@@ -22,6 +22,13 @@
   transform-origin: 61% 40%;
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  .records-hero img {
+    translate: 0 calc(var(--parallax-progress, 0) * var(--parallax-travel, 9%));
+    scale: var(--parallax-scale, 1);
+  }
+}
+
 .records-hero h1,
 .records-intro h2,
 .records-card h3,
@@ -59,10 +66,6 @@
 
 .records-intro h2 {
   --record-font-size: calc(128 * var(--record-unit));
-}
-
-.records-intro h2 span {
-  color: var(--turquoise);
 }
 
 .records-intro p {
@@ -209,7 +212,7 @@
     --record-line-height: .9;
   }
 
-  .records-intro h2 span {
+  .records-intro h2 .title-line {
     display: block;
   }
 
@@ -293,7 +296,11 @@
   }
 
   .records-hero img {
+    /* Leave enough photo above the frame for the full scroll offset. */
+    --parallax-travel: 5%;
+    --parallax-scale: 1.06;
     object-position: 53% top;
+    transform-origin: 53% 90%;
     transform: none;
   }
 

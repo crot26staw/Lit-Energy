@@ -1,0 +1,32 @@
+.fill-text { color: var(--ink); }
+
+/* Keep the final dark letters legible on the map and the history photograph. */
+#retail-title, .brand-history-title {
+  -webkit-text-stroke: .035em rgb(255 255 255 / 90%);
+  paint-order: stroke fill;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-fill-state="waiting"] .fill-text { color: #9aa2ac; }
+
+  [data-fill-state="filling"] .fill-text {
+    --front: calc((var(--fill-position) - var(--run-start)) * 100% / var(--run-length));
+    --band: calc(300% / var(--run-length));
+    /* The inline background continues in reading order across soft wraps. */
+    box-decoration-break: slice;
+    padding-inline: .12em;
+    margin-inline: -.12em;
+    background-image: linear-gradient(90deg,
+      var(--ink) calc(var(--front) - var(--band)),
+      var(--turquoise) calc(var(--front) - var(--band) * .55),
+      var(--turquoise) var(--front),
+      #9aa2ac var(--front));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  #retail-title, .brand-history-title { -webkit-text-stroke: 0; }
+}

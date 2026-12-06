@@ -1,6 +1,8 @@
 import './styles.css';
 import './homepage-sections.css';
 import './site-menu.js';
+import './heading-fill.js';
+import './text-roll.js';
 import './footer-game.js';
 import './inner-page.css';
 

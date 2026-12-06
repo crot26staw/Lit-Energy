@@ -1,3 +1,5 @@
+import { createSlideTransition } from './slide-transition.js';
+
 function bindControls(section, step) {
   section.querySelector('[data-section-previous]').addEventListener('click', () => step(-1));
   section.querySelector('[data-section-next]').addEventListener('click', () => step(1));
@@ -19,6 +21,7 @@ const choices = [...people.querySelectorAll('[data-person-choice]')];
 const profiles = choices.map(choice => document.getElementById(choice.getAttribute('aria-controls')));
 const portraits = profiles.map(profile => profile.querySelector('.people-portrait img'));
 const peopleStatus = people.querySelector('[data-section-status]');
+const switchPortrait = createSlideTransition(profile => profile.querySelector('.people-portrait-motion'));
 let activeProfile = 0;
 
 function showPortrait(index) {
@@ -46,14 +49,14 @@ function showPortrait(index) {
   portrait.addEventListener('load', revealFullSize);
 }
 
-function selectProfile(index) {
+function selectProfile(index, direction) {
   const next = wrap(index, profiles.length);
   if (next === activeProfile) return;
+
   showPortrait(next);
-  profiles[activeProfile].hidden = true;
+  switchPortrait(profiles[activeProfile], profiles[next], direction);
   choices[activeProfile].setAttribute('aria-pressed', 'false');
   activeProfile = next;
-  profiles[activeProfile].hidden = false;
   choices[activeProfile].setAttribute('aria-pressed', 'true');
   peopleStatus.textContent = choices[activeProfile].getAttribute('aria-label');
 }
@@ -62,9 +65,12 @@ for (const [index, choice] of choices.entries()) {
   const preload = () => { portraits[index].loading = 'eager'; };
   choice.addEventListener('pointerenter', preload, { once: true });
   choice.addEventListener('focus', preload, { once: true });
-  choice.addEventListener('click', () => selectProfile(index));
+  choice.addEventListener('click', () => {
+    const forward = wrap(index - activeProfile, profiles.length);
+    selectProfile(index, forward <= profiles.length / 2 ? 1 : -1);
+  });
 }
-bindControls(people, direction => selectProfile(activeProfile + direction));
+bindControls(people, direction => selectProfile(activeProfile + direction, direction));
 
 function bindDrag(track, step) {
   let start;

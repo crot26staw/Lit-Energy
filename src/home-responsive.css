@@ -11,7 +11,7 @@
   .hero-pagination { inset: auto var(--gutter) calc(3 * var(--h)); gap: calc(6 * var(--h)); }
   .hero-pagination button { height: calc(29 * var(--h)); }
   .hero-pagination button::after { height: calc(3 * var(--h)); }
-  .hero-slide.pickles .hero-background { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .hero-slide.pickles .hero-background { --hero-preview: url("./assets/hero/previews/pickles-portrait.webp"); inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .hero-slide.pickles .hero-shade { height: 38.09%; background: linear-gradient(transparent, rgb(0 0 0 / 50%) 79.759%); }
   .pickles-copy { top: auto; left: var(--gutter); bottom: calc(43 * var(--h)); }
   .pickles .flavor-label {
@@ -20,7 +20,7 @@
     background-image: url("./assets/hero/pickles-label-tablet.svg");
   }
   .pickles-copy h2 { position: static; font-size: calc(108 * var(--h)); letter-spacing: .02em; line-height: .9; }
-  .pickles-copy h2 span + span { position: static; font-size: calc(152 * var(--h)); }
+  .pickles-copy h2 a > span + span { position: static; font-size: calc(152 * var(--h)); }
   .pickles .retailer-badge {
     --u: calc(.779 * var(--h));
     --badge-art: url("./assets/hero/retailer-tablet.svg");
@@ -127,7 +127,7 @@
   .people-controls, .good-deeds > .section-slider-controls, .records-controls { display: none; }
 
   .good-deeds { padding: var(--section-gap) 0; height: auto; }
-  .good-deeds .section-title span { display: block; }
+  .good-deeds .section-title .title-line { display: block; }
   .deeds-track {
     --step: calc(564 * var(--h)); --nudge: 0px;
     margin: var(--section-gap) 0 0; height: calc(740 * var(--h)); align-items: start; grid-template-rows: 100%;
@@ -193,10 +193,10 @@
   .pickles-copy { bottom: calc(38 * var(--h)); }
   .pickles .flavor-label { width: calc(179 * var(--h)); height: calc(52 * var(--h)); padding-left: var(--gutter); font-size: calc(42 * var(--h)); background-image: url("./assets/hero/pickles-label-mobile.svg"); }
   .pickles-copy h2 { font-size: calc(60 * var(--h)); line-height: calc(52 * var(--h)); letter-spacing: 0; }
-  .pickles-copy h2 span + span { font-size: calc(82 * var(--h)); line-height: calc(68 * var(--h)); }
+  .pickles-copy h2 a > span + span { font-size: calc(82 * var(--h)); line-height: calc(68 * var(--h)); }
   .pickles .retailer-badge { --u: calc(.5565 * var(--h)); --badge-art: url("./assets/hero/retailer-mobile.svg"); top: calc(102 * var(--h)); }
   .products { padding: var(--section-gap) calc(4 * var(--h)) 0; }
-  .products .section-title > span, .app-section .section-title span { display: block; }
+  .products .title-line, .app-section .title-line { display: block; }
   .product-list { gap: calc(4 * var(--h)); }
   .product-card { aspect-ratio: 352 / 432; }
   .product-list li:nth-child(1) img { height: 100.48%; }
@@ -236,8 +236,9 @@
   .people { height: auto; }
   .people-background { height: calc(999 * var(--h)); }
   .people-title { top: calc(94 * var(--h)); text-align: left; }
-  .people-stage { padding-top: calc(179 * var(--h)); }
+  .people-slide { padding-top: calc(179 * var(--h)); }
   .people-stage, .people-slide, .people-portrait-frame, .people-profile { position: relative; inset: auto; }
+  .people-slide[inert] { position: absolute; inset: 0 0 auto; }
   .people-portrait-frame { height: calc(421 * var(--h)); }
   .people-portrait { --portrait-unit: calc(.4 * var(--h)); }
   .people-portrait--litvin { background-image: url("./assets/community/litvin-base-mobile.webp"); --photo-width: 224.88%; --photo-height: 107.42%; --photo-left: -62.44%; --photo-top: -17.58%; }

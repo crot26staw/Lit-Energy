@@ -59,10 +59,12 @@
           </div>
           <span class="catalog-picker-track" aria-hidden="true"><span></span></span>
         </div>
-        <picture class="catalog-can">
-          <source media="(max-width: 1023px)" srcset="./src/assets/catalog/classic-compact.webp" />
-          <img src="./src/assets/catalog/classic.webp" alt="Банка Lit Energy" width="249" height="680" fetchpriority="high" />
-        </picture>
+        <div class="catalog-can">
+          <picture>
+            <source media="(max-width: 1023px)" srcset="./src/assets/catalog/classic-compact.webp" />
+            <img src="./src/assets/catalog/classic.webp" alt="Банка Lit Energy «Классик»" width="249" height="680" fetchpriority="high" />
+          </picture>
+        </div>
         <div class="catalog-info" aria-live="polite">
           <div class="catalog-info-labels">
             <span class="catalog-volume">450 мл</span>
@@ -70,28 +72,32 @@
           </div>
           <h2>Классический заряд</h2>
           <details>
-            <summary>Состав:<img src="./src/assets/catalog/arrow.svg" alt="" width="13" height="8" /></summary>
+            <summary><span data-roll>Состав:</span><img src="./src/assets/catalog/arrow.svg" alt="" width="13" height="8" /></summary>
             <p>Газированный. Состав: вода подготовленная питьевая; сахар; концентрированный яблочный сок; регуляторы кислотности (Е330, Е331, Е290); таурин; ароматизаторы пищевые; кофеин; красители (Е150d, Е122); витаминный премикс (витамин B6, ниацин, фолиевая кислота, пантотеновая кислота, витамин С); консерванты (Е202, Е211).</p>
           </details>
         </div>
       </section>
 
       <section class="catalog-retailers" aria-labelledby="catalog-retail-title">
-        <h2 id="catalog-retail-title">Найди меня:</h2>
+        <h2 id="catalog-retail-title" data-heading-fill><span><span class="fill-text">Найди меня:</span></span></h2>
         <!-- site-retail-networks -->
       </section>
 
       <section class="catalog-related" id="products" aria-labelledby="catalog-related-title">
-        <h2 id="catalog-related-title">Не останавливайся <span>на одном</span></h2>
+        <h2 id="catalog-related-title" data-heading-fill><span class="fill-text">Не останавливайся</span> <span class="title-line"><span class="fill-text">на одном</span></span></h2>
         <div class="catalog-related-grid">
           <a class="catalog-category catalog-category--chips" href="https://litenergy.ru/chips">
-            <img class="catalog-category-base" src="./src/assets/catalog/chips.webp" alt="" loading="lazy" />
-            <span class="catalog-category-label">Чипсы <small>8 вкусов</small></span>
+            <span class="catalog-category-photo">
+              <img class="catalog-category-base" src="./src/assets/catalog/chips.webp" alt="" loading="lazy" />
+            </span>
+            <span class="catalog-category-label"><span class="product-name"><span>Чипсы</span></span> <small>8 вкусов</small></span>
           </a>
           <a class="catalog-category catalog-category--lemonades" href="https://litenergy.ru/lemonades">
-            <img class="catalog-category-base" src="./src/assets/catalog/lemonades.webp" alt="" loading="lazy" />
-            <img class="catalog-category-layer" src="./src/assets/catalog/lemonades-overlay.webp" alt="" loading="lazy" />
-            <span class="catalog-category-label">Лимонады <small>7 вкусов</small></span>
+            <span class="catalog-category-photo">
+              <img class="catalog-category-base" src="./src/assets/catalog/lemonades.webp" alt="" loading="lazy" />
+              <img class="catalog-category-layer" src="./src/assets/catalog/lemonades-overlay.webp" alt="" loading="lazy" />
+            </span>
+            <span class="catalog-category-label"><span class="product-name"><span>Лимонады</span></span> <small>7 вкусов</small></span>
           </a>
         </div>
       </section>

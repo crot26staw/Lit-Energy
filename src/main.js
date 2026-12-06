@@ -5,10 +5,13 @@ import './home-responsive.css';
 import './section-carousels.js';
 import './footer-game.js';
 import './site-menu.js';
+import './heading-fill.js';
+import './text-roll.js';
 import './retail-networks.js';
 
 const header = document.querySelector('[data-header]');
 const carousel = document.querySelector('[data-carousel]');
+const slideTrack = carousel.querySelector('.hero-slides');
 const brandHistory = document.getElementById('brand-history');
 const retailMap = document.getElementById('retail-map');
 const retailGlobe = retailMap.querySelector('.retail-globe');
@@ -25,7 +28,6 @@ const autoplayProgress = new Animation(new KeyframeEffect(progressFill, [
   { transform: 'scaleX(0)' },
   { transform: 'scaleX(1)' },
 ], autoplayDelay), document.timeline);
-const slideImages = new WeakMap();
 const compactLayout = window.matchMedia('(max-width: 1023px)');
 let currentSlide = compactLayout.matches ? slides.findIndex(slide => slide.classList.contains('pickles')) : 0;
 slides.forEach((slide, index) => {
@@ -34,74 +36,62 @@ slides.forEach((slide, index) => {
   else indicators[index].setAttribute('aria-current', 'true');
 });
 indicators[currentSlide].append(progressFill);
-let requestedSlide = { index: currentSlide };
 let finishTransition;
 let carouselVisible = false;
+let mouseStart;
 
-function loadSlideImages(slide, preload = false) {
-  if (!slideImages.has(slide)) {
-    const imagesReady = Promise.all([...slide.querySelectorAll('img')].map((image) => {
-      if (image.loading === 'lazy') {
-        if (preload) image.fetchPriority = 'low';
-        image.loading = 'eager';
-      }
-      return image.decode().catch(() => {});
-    }));
-    slideImages.set(slide, imagesReady);
+function prepareSlide(index, priority) {
+  const slide = slides[(index + slides.length) % slides.length];
+  for (const image of slide.querySelectorAll('img[loading]')) {
+    if (image.complete && image.naturalWidth) continue;
+    if (image.classList.contains('hero-background') && !image.classList.contains('is-loading')) {
+      image.classList.add('is-loading');
+      image.addEventListener('load', () => image.classList.remove('is-loading'), { once: true });
+    }
+    image.fetchPriority = priority;
+    image.loading = 'eager';
   }
-  return slideImages.get(slide);
+}
+
+function preloadNeighbors() {
+  prepareSlide(currentSlide + 1, 'low');
+  prepareSlide(currentSlide - 1, 'low');
 }
 
 function canAutoplay() {
-  return carouselVisible && !document.hidden && !reducedMotion.matches && !carousel.querySelector(':focus-visible');
+  return carouselVisible && !mouseStart && !document.hidden && !reducedMotion.matches && !carousel.querySelector(':focus-visible');
 }
 
 autoplayProgress.onfinish = () => {
-  if (canAutoplay() && requestedSlide.index === currentSlide) showSlide(currentSlide + 1, true);
+  if (canAutoplay()) showSlide(currentSlide + 1, true);
 };
 
 function scheduleAutoplay() {
   autoplayProgress.cancel();
-  if (!canAutoplay()) {
-    if (requestedSlide.automatic) requestedSlide = { index: currentSlide };
-    return;
-  }
-  if (requestedSlide.index !== currentSlide) return;
-
-  loadSlideImages(slides[(currentSlide + 1) % slides.length], true);
-  autoplayProgress.play();
+  if (canAutoplay()) autoplayProgress.play();
 }
 
-async function showSlide(index, automatic = false) {
+function showSlide(index, automatic = false) {
   const nextSlide = (index + slides.length) % slides.length;
-  if (nextSlide === requestedSlide.index && !requestedSlide.automatic) {
+  if (nextSlide === currentSlide) {
     scheduleAutoplay();
     return;
   }
 
-  const previousIndex = requestedSlide.automatic ? currentSlide : requestedSlide.index;
-  const direction = index > previousIndex ? 1 : -1;
-  const request = { index: nextSlide, automatic };
-  requestedSlide = request;
-  scheduleAutoplay();
-  if (nextSlide === currentSlide) return;
-
+  const direction = index > currentSlide ? 1 : -1;
   const incoming = slides[nextSlide];
-  // Keep the current artwork visible while the selected slide's lazy images load.
-  await loadSlideImages(incoming);
-  if (request !== requestedSlide) return;
-
   finishTransition?.();
+  prepareSlide(nextSlide, 'high');
   const outgoing = slides[currentSlide];
   indicators[currentSlide].removeAttribute('aria-current');
   currentSlide = nextSlide;
-  requestedSlide = { index: currentSlide };
   incoming.hidden = false;
   indicators[currentSlide].setAttribute('aria-current', 'true');
   indicators[currentSlide].append(progressFill);
   if (!automatic) {
     status.textContent = `Слайд ${currentSlide + 1} из ${slides.length}. ${incoming.getAttribute('aria-label')}`;
   }
+  preloadNeighbors();
   scheduleAutoplay();
 
   if (reducedMotion.matches) {
@@ -114,7 +104,7 @@ async function showSlide(index, automatic = false) {
   const animation = incoming.animate([
     { opacity: 0, transform: `translateX(${2.8 * direction}%)` },
     { opacity: 1, transform: 'translateX(0)' },
-  ], { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' });
+  ], { duration: automatic ? 380 : 220, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' });
 
   finishTransition = () => {
     animation.removeEventListener('finish', finishTransition);
@@ -137,12 +127,15 @@ carousel.addEventListener('focusout', () => queueMicrotask(scheduleAutoplay));
 document.addEventListener('visibilitychange', scheduleAutoplay);
 new IntersectionObserver(([entry]) => {
   carouselVisible = entry.isIntersecting;
+  if (carouselVisible) {
+    prepareSlide(currentSlide, 'high');
+    preloadNeighbors();
+  }
   scheduleAutoplay();
 }).observe(carousel);
 
 function stepSlide(direction) {
-  const index = requestedSlide.automatic ? currentSlide : requestedSlide.index;
-  showSlide(index + direction);
+  showSlide(currentSlide + direction);
 }
 
 carousel.querySelector('[data-previous]').addEventListener('click', () => stepSlide(-1));
@@ -159,10 +152,103 @@ carousel.addEventListener('keydown', (event) => {
   }
 });
 
-const features = document.querySelector('.app-features');
+const appSection = document.getElementById('app');
+const appPhone = appSection.querySelector('.app-phone');
+const features = appSection.querySelector('.app-features');
+const featureCards = [...features.querySelectorAll('.feature-card')];
+const featureRevealStart = 2 / 3;
+const featureRevealEnd = 4 / 3;
+let appFrame = 0;
+
+function paintAppSection() {
+  appFrame = 0;
+  const viewportHeight = document.documentElement.clientHeight;
+  const section = appSection.getBoundingClientRect();
+  const sectionProgress = Math.max(0, Math.min(1, (viewportHeight - section.top) / (viewportHeight + section.height)));
+  const strip = features.getBoundingClientRect();
+  const opacity = featureCards.map(element => {
+    const card = element.getBoundingClientRect();
+    const travel = (viewportHeight - card.top) / Math.min(card.height, viewportHeight);
+    const progress = Math.max(0, Math.min(1, (travel - featureRevealStart) / (featureRevealEnd - featureRevealStart)));
+    const vertical = progress * progress * (3 - 2 * progress);
+    const visibleWidth = Math.max(0, Math.min(card.right, strip.right) - Math.max(card.left, strip.left));
+    return vertical * visibleWidth / card.width;
+  });
+  appPhone.style.setProperty('--app-scroll-progress', sectionProgress);
+  featureCards.forEach((card, i) => card.style.setProperty('--feature-opacity', opacity[i]));
+}
+
+function scheduleAppPaint() {
+  if (!appFrame && !reducedMotion.matches) appFrame = requestAnimationFrame(paintAppSection);
+}
+
+new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) window.addEventListener('scroll', scheduleAppPaint, { passive: true });
+  else window.removeEventListener('scroll', scheduleAppPaint);
+  scheduleAppPaint();
+}).observe(appSection);
+features.addEventListener('scroll', scheduleAppPaint, { passive: true });
+window.addEventListener('resize', scheduleAppPaint);
+const appLayout = new ResizeObserver(scheduleAppPaint);
+appLayout.observe(appSection);
+appLayout.observe(features);
+reducedMotion.addEventListener('change', scheduleAppPaint);
+
 window.matchMedia('(max-width: 600px)').addEventListener('change', () => {
   features.scrollLeft = 0;
 });
+
+function swipeDirection(start, end, threshold) {
+  const dx = end.clientX - start.clientX;
+  const dy = end.clientY - start.clientY;
+  if (Math.abs(dx) <= threshold || Math.abs(dx) <= Math.abs(dy)) return 0;
+  return dx < 0 ? 1 : -1;
+}
+
+let ignoreDragClick = false;
+slideTrack.addEventListener('pointerdown', event => {
+  ignoreDragClick = false;
+  if (event.pointerType !== 'mouse' || event.button !== 0) return;
+  mouseStart = event;
+  // Keep ordinary link clicks native. Capture on the persistent track once a drag wins.
+  if (!event.target.closest('a')) slideTrack.setPointerCapture(event.pointerId);
+  scheduleAutoplay();
+});
+slideTrack.addEventListener('dragstart', event => {
+  if (mouseStart) event.preventDefault();
+});
+function advanceMouseDrag(event) {
+  if (ignoreDragClick) return;
+  const direction = swipeDirection(mouseStart, event, 24);
+  if (!direction) return;
+  ignoreDragClick = true;
+  if (event.buttons & 1) slideTrack.setPointerCapture(event.pointerId);
+  stepSlide(direction);
+}
+window.addEventListener('pointermove', event => {
+  if (event.pointerId !== mouseStart?.pointerId) return;
+  if (event.buttons & 1) advanceMouseDrag(event);
+  else endMouseDrag();
+});
+window.addEventListener('pointerup', event => {
+  if (event.pointerId !== mouseStart?.pointerId) return;
+  advanceMouseDrag(event);
+  endMouseDrag();
+});
+slideTrack.addEventListener('click', event => {
+  if (ignoreDragClick && event.detail > 0) event.preventDefault();
+});
+function endMouseDrag() {
+  if (!mouseStart) return;
+  mouseStart = undefined;
+  scheduleAutoplay();
+}
+function cancelPointer(event) {
+  if (event.pointerId === mouseStart?.pointerId) endMouseDrag();
+}
+slideTrack.addEventListener('lostpointercapture', cancelPointer);
+window.addEventListener('pointercancel', cancelPointer);
+window.addEventListener('blur', endMouseDrag);
 
 let swipeStart;
 carousel.addEventListener('touchstart', event => {
@@ -170,10 +256,9 @@ carousel.addEventListener('touchstart', event => {
 }, { passive: true });
 carousel.addEventListener('touchend', event => {
   if (!swipeStart) return;
-  const dx = event.changedTouches[0].clientX - swipeStart.clientX;
-  const dy = event.changedTouches[0].clientY - swipeStart.clientY;
+  const direction = swipeDirection(swipeStart, event.changedTouches[0], 45);
   swipeStart = undefined;
-  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) stepSlide(dx < 0 ? 1 : -1);
+  if (direction) stepSlide(direction);
 }, { passive: true });
 carousel.addEventListener('touchcancel', () => { swipeStart = undefined; });
 

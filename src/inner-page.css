@@ -154,7 +154,7 @@
   :is(.inner-page, .home-page) .menu-toggle { margin: 0; }
   :is(.inner-page, .home-page) .category-links, :is(.inner-page, .home-page) .header-social { display: none; }
   :is(.inner-page, .home-page) .site-header { --u: var(--layout-unit); }
-  .inner-team .section-title > span { display: block; }
+  .inner-team .section-title .title-line { display: block; }
   .inner-team-photo { overflow: hidden; z-index: 1; }
   .inner-team-photo img { position: absolute; }
   .team-desktop-label { display: none; }

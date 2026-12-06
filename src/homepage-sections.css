@@ -87,7 +87,22 @@
 }
 
 .people-stage, .people-slide, .people-portrait-frame { position: absolute; inset: 0; }
+.people-stage { isolation: isolate; }
+.people-slide[inert] { z-index: -1; pointer-events: none; }
+.people-slide[inert] .people-profile { visibility: hidden; }
 .people-portrait-frame { overflow: hidden; pointer-events: none; }
+.people-portrait-motion { position: absolute; inset: 0; transform-origin: 50% 85%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .people-slide.is-arriving .people-profile > * {
+    animation: people-copy-in 360ms ease-out backwards;
+  }
+  .people-slide.is-arriving .people-description { animation-delay: 45ms; }
+  @keyframes people-copy-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
 
 .people-portrait {
   --portrait-unit: var(--u);
@@ -411,6 +426,7 @@
 
 .retail-networks {
   --retail-gap: calc(12 * var(--u));
+  --retail-cycle: 36s;
   position: absolute;
   inset: auto 0 calc(40 * var(--u));
   overflow-x: auto;
@@ -418,6 +434,11 @@
 }
 
 .retail-networks:focus-visible { outline-offset: -3px; }
+
+@media (min-width: 1024px) and (any-pointer: fine) {
+  .retail-networks { cursor: grab; user-select: none; }
+  .retail-networks.is-dragging { cursor: grabbing; }
+}
 
 .retail-networks-row {
   display: grid;
@@ -433,6 +454,8 @@
   gap: var(--retail-gap);
   padding: 0 var(--retail-gap) 0 0;
   list-style: none;
+  animation: retail-marquee var(--retail-cycle) linear infinite paused;
+  animation-delay: calc(-1 * var(--retail-cycle) * var(--retail-drag-offset, 0));
 }
 
 .retail-networks-row ul:nth-child(2) { translate: 100% 0; }
@@ -448,8 +471,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .retail-networks-row ul { animation: retail-marquee 36s linear infinite paused; }
-  .retail-networks.is-visible:not(:focus-within) ul { animation-play-state: running; }
+  .retail-networks.is-visible:not(:focus-within, .is-dragging) ul { animation-play-state: running; }
 }
 
 .retailer {
