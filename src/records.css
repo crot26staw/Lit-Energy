@@ -174,12 +174,6 @@
     left: calc(50% - .5 * var(--record-unit));
     top: calc(103 * var(--record-unit));
   }
-  .records-page .inner-team-photo::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: url("./assets/records-page/team-overlay.webp") center / 100% 100% no-repeat;
-  }
 }
 
 @media (max-width: 1023px) {

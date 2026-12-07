@@ -1,7 +1,8 @@
 .catalog-page {
   --catalog-unit: calc(100vw / 1920);
   --catalog-gutter: calc(40 * var(--catalog-unit));
-  --catalog-retail-height: calc(160 * var(--catalog-unit));
+  --catalog-retail-padding: 30px;
+  --catalog-retail-height: calc(80 * var(--catalog-unit) + 2 * var(--catalog-retail-padding));
 }
 
 .catalog-page .category-links a[aria-current="page"] { color: var(--turquoise); }
@@ -170,11 +171,16 @@
   align-self: end;
   width: calc(445 * var(--catalog-unit));
   min-height: min(var(--panel-height), var(--available-height));
-  max-height: var(--available-height);
-  overflow-y: auto;
   padding: calc(32 * var(--catalog-unit));
   color: var(--ink);
   background: var(--white);
+}
+
+@media (width > 600px) {
+  .catalog-info:has(details[open]:not([hidden])) {
+    max-height: var(--available-height);
+    overflow-y: auto;
+  }
 }
 
 .catalog-info-labels { display: flex; gap: calc(4 * var(--catalog-unit)); }
@@ -230,7 +236,7 @@
   position: relative;
   display: grid;
   align-items: center;
-  height: var(--catalog-retail-height);
+  padding-block: var(--catalog-retail-padding);
 }
 
 .catalog-retailers h2 {
@@ -422,7 +428,7 @@
     line-height: .83;
   }
 
-  .catalog-retailers { height: auto; margin: calc(60 * var(--catalog-unit)) 0 0 var(--catalog-gutter); }
+  .catalog-retailers { margin-left: var(--catalog-gutter); }
   .catalog-retailers h2 {
     position: static;
     display: block;
@@ -530,8 +536,6 @@
     grid-area: 4 / 1;
     margin-top: var(--catalog-gutter);
     min-height: var(--panel-height);
-    max-height: none;
-    overflow: visible;
     padding: calc(20 * var(--catalog-unit));
   }
   .catalog-info:has(details[open]:not([hidden])) { --panel-height: calc(412 * var(--catalog-unit)); }
@@ -544,7 +548,7 @@
   .catalog-info details p { font-size: calc(14 * var(--catalog-unit)); }
 
   .catalog-retailers {
-    margin: calc(32 * var(--catalog-unit)) 0 0;
+    margin-left: 0;
     gap: calc(24 * var(--catalog-unit));
   }
   .catalog-retailers h2 {

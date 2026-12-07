@@ -6,14 +6,14 @@ function currentPose(layer) {
   return { transform, opacity };
 }
 
-function sidePose(direction) {
+function sidePose(direction, offsetPercent = 43) {
   return {
-    transform: `translateX(${direction * 43}%) rotate(${direction * 12}deg) scale(.45)`,
+    transform: `translateX(${direction * offsetPercent}%) rotate(${direction * 12}deg) scale(.45)`,
     opacity: 0,
   };
 }
 
-export function createSlideTransition(getLayer = slide => slide) {
+export function createSlideTransition({ getLayer = slide => slide, exitOffsetPercent } = {}) {
   let finish;
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) finish?.();
@@ -34,7 +34,7 @@ export function createSlideTransition(getLayer = slide => slide) {
 
     outgoing.inert = true;
     incoming.classList.add('is-arriving');
-    const exit = oldLayer.animate([oldPose, sidePose(-direction)], {
+    const exit = oldLayer.animate([oldPose, sidePose(-direction, exitOffsetPercent)], {
       duration: 500, easing: 'cubic-bezier(.45, 0, .7, 1)', fill: 'both',
     });
     const enter = newLayer.animate([newPose, rest], {

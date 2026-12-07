@@ -15,7 +15,6 @@ export default defineConfig({
         return html.replace(/<!-- site-(header|team|game|retail-networks) -->/g, (_, name) => {
           const section = readFileSync(partials.get(name), 'utf8');
           if (!filename.endsWith('/index.html')) return section;
-          if (name === 'team') return section.replace('./src/assets/inner/team.webp', './src/assets/community/team.png');
           return section.replaceAll('./index.html#', '#');
         });
       },

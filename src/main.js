@@ -156,6 +156,7 @@ const appSection = document.getElementById('app');
 const appPhone = appSection.querySelector('.app-phone');
 const features = appSection.querySelector('.app-features');
 const featureCards = [...features.querySelectorAll('.feature-card')];
+const mobileFeatures = window.matchMedia('(max-width: 600px)');
 const featureRevealStart = 2 / 3;
 const featureRevealEnd = 4 / 3;
 let appFrame = 0;
@@ -171,6 +172,7 @@ function paintAppSection() {
     const travel = (viewportHeight - card.top) / Math.min(card.height, viewportHeight);
     const progress = Math.max(0, Math.min(1, (travel - featureRevealStart) / (featureRevealEnd - featureRevealStart)));
     const vertical = progress * progress * (3 - 2 * progress);
+    if (mobileFeatures.matches) return vertical;
     const visibleWidth = Math.max(0, Math.min(card.right, strip.right) - Math.max(card.left, strip.left));
     return vertical * visibleWidth / card.width;
   });
@@ -194,7 +196,7 @@ appLayout.observe(appSection);
 appLayout.observe(features);
 reducedMotion.addEventListener('change', scheduleAppPaint);
 
-window.matchMedia('(max-width: 600px)').addEventListener('change', () => {
+mobileFeatures.addEventListener('change', () => {
   features.scrollLeft = 0;
 });
 

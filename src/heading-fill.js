@@ -21,7 +21,8 @@ function paint() {
   const viewport = document.documentElement.clientHeight;
   const progress = headings.map(({ element }) => {
     const { top, height } = element.getBoundingClientRect();
-    return Math.max(0, Math.min(1, (viewport * .92 - top) / (viewport * .30 + height)));
+    // Fill from the top of the heading crossing 92vh to its bottom crossing 12vh.
+    return Math.max(0, Math.min(1, (viewport * .92 - top) / (viewport * .80 + height)));
   });
   headings.forEach(({ element, length }, i) => {
     const value = progress[i];

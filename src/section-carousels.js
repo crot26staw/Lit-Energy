@@ -21,7 +21,9 @@ const choices = [...people.querySelectorAll('[data-person-choice]')];
 const profiles = choices.map(choice => document.getElementById(choice.getAttribute('aria-controls')));
 const portraits = profiles.map(profile => profile.querySelector('.people-portrait img'));
 const peopleStatus = people.querySelector('[data-section-status]');
-const switchPortrait = createSlideTransition(profile => profile.querySelector('.people-portrait-motion'));
+const switchPortrait = createSlideTransition({
+  getLayer: profile => profile.querySelector('.people-portrait-motion'),
+});
 let activeProfile = 0;
 
 function showPortrait(index) {

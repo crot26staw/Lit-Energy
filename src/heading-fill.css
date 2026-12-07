@@ -1,11 +1,5 @@
 .fill-text { color: var(--ink); }
 
-/* Keep the final dark letters legible on the map and the history photograph. */
-#retail-title, .brand-history-title {
-  -webkit-text-stroke: .035em rgb(255 255 255 / 90%);
-  paint-order: stroke fill;
-}
-
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   [data-fill-state="waiting"] .fill-text { color: #9aa2ac; }
 
@@ -25,8 +19,4 @@
     background-clip: text;
     color: transparent;
   }
-}
-
-@media (forced-colors: active) {
-  #retail-title, .brand-history-title { -webkit-text-stroke: 0; }
 }

@@ -346,21 +346,7 @@
   }
 
   .home-page .inner-team-photo {
-    transform: none;
-    position: absolute;
-    inset-inline: 0;
-    width: calc(1765 * var(--u));
-    height: calc(973 * var(--u));
-    margin-inline: auto;
-    overflow: hidden;
     z-index: -1;
-  }
-
-  .home-page .inner-team-photo img {
-    position: absolute;
-    top: -4.98%;
-    width: 100%;
-    height: 181.4%;
   }
 
   .home-page .inner-team-links {
