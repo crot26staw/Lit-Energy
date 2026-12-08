@@ -3,101 +3,94 @@ import './catalog.css';
 import './retail-networks.js';
 import { createSlideTransition } from './slide-transition.js';
 
-const picker = document.querySelector('.catalog-picker');
+const hero = document.querySelector('.catalog-hero');
+const picker = hero.querySelector('.catalog-picker');
 const list = picker.querySelector('.catalog-picker-list');
 const buttons = [...list.querySelectorAll('[data-flavor]')];
-const canStage = document.querySelector('.catalog-can');
-const cans = new Map([['1', canStage.querySelector('picture')]]);
-const switchCan = createSlideTransition({ exitOffsetPercent: 150 });
-let activeFlavor = '1';
-let requestedFlavor = activeFlavor;
-const title = document.getElementById('catalog-title');
-const benefits = document.querySelector('.catalog-benefits');
-const infoTitle = document.querySelector('.catalog-info h2');
-const ingredients = document.querySelector('.catalog-info details');
-const volume = document.querySelector('.catalog-volume');
+const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+const status = hero.querySelector('[data-flavor-status]');
+const switchProduct = createSlideTransition({ getLayer: panel => panel.querySelector('.catalog-can img') });
+let activeIndex = 0;
+let requestedIndex = 0;
+
 const compact = window.matchMedia('(max-width: 1023px)');
-const tablet = window.matchMedia('(min-width: 601px) and (max-width: 1023px)');
+function updateDetails() {
+  for (const details of hero.querySelectorAll('details')) details.open = !compact.matches;
+}
+compact.addEventListener('change', updateDetails);
+updateDetails();
 
-// The tablet strip repeats the four featured cans before the remaining flavors.
-const tabletFlavors = ['1', '2', '1', '3', '4', '1', '3', '4', '1', '3', '4', '5', '6', '7', '8'];
-const tabletButtons = tabletFlavors.map(flavor =>
-  buttons.find(button => button.dataset.flavor === flavor).cloneNode(true)
-);
-
-for (const button of buttons) {
-  const { flavor } = button.dataset;
-  if (cans.has(flavor)) continue;
-  const image = button.querySelector('img').cloneNode();
-  image.className = 'is-thumbnail';
-  image.alt = `Банка Lit Energy «${button.getAttribute('aria-label')}»`;
-  image.hidden = true;
-  canStage.append(image);
-  cans.set(flavor, image);
+function revealButton(button) {
+  const viewport = list.getBoundingClientRect();
+  const rect = button.getBoundingClientRect();
+  list.scrollBy({
+    left: Math.min(0, rect.left - viewport.left) + Math.max(0, rect.right - viewport.right),
+    top: Math.min(0, rect.top - viewport.top) + Math.max(0, rect.bottom - viewport.bottom),
+  });
 }
 
-function updatePickerLayout() {
-  const focusedFlavor = list.contains(document.activeElement) && document.activeElement.dataset.flavor;
-  list.replaceChildren(...(tablet.matches ? tabletButtons : buttons));
-  list.scrollTo(0, 0);
-  if (focusedFlavor) list.querySelector(`[data-flavor="${focusedFlavor}"]`).focus({ preventScroll: true });
-}
+async function selectFlavor(index) {
+  requestedIndex = index;
+  if (index === activeIndex) return;
 
-tablet.addEventListener('change', updatePickerLayout);
-updatePickerLayout();
-
-function setIngredientsOpen() {
-  ingredients.open = !compact.matches;
-}
-
-compact.addEventListener('change', setIngredientsOpen);
-setIngredientsOpen();
-
-async function selectFlavor(button) {
-  const flavor = button.dataset.flavor;
-  const isClassic = flavor === '1';
+  const next = panels[index];
+  const art = [next.querySelector('.catalog-can img'), next.querySelector('.catalog-backdrop')];
+  const button = buttons[index];
   const name = button.getAttribute('aria-label');
-  requestedFlavor = flavor;
-
-  if (flavor !== activeFlavor) {
-    const incoming = cans.get(flavor);
-    const image = isClassic ? incoming.querySelector('img') : incoming;
-    if (!image.complete || !image.naturalWidth) {
-      try {
-        await image.decode();
-      } catch {
-        return;
-      }
-      if (requestedFlavor !== flavor || activeFlavor === flavor) return;
-    }
-    switchCan(cans.get(activeFlavor), incoming, Number(flavor) > Number(activeFlavor) ? 1 : -1);
-    activeFlavor = flavor;
+  try {
+    await Promise.all(art.map(img => {
+      img.loading = 'eager';
+      return img.decode();
+    }));
+  } catch {
+    if (index === requestedIndex) status.textContent = 'Не удалось загрузить изображение. Выберите вкус ещё раз.';
+    return;
   }
+  if (requestedIndex !== index || activeIndex === index) return;
 
-  picker.classList.add('has-selection');
-  for (const option of [...buttons, ...tabletButtons]) {
-    option.setAttribute('aria-pressed', String(option.dataset.flavor === flavor));
-  }
-
-  title.textContent = name;
-  title.classList.toggle('is-flavor', !isClassic);
-  infoTitle.textContent = isClassic ? 'Классический заряд' : name;
-  ingredients.hidden = !isClassic;
-  volume.hidden = !isClassic;
-  benefits.hidden = !isClassic;
+  switchProduct(panels[activeIndex], next, Math.sign(index - activeIndex));
+  buttons[activeIndex].setAttribute('aria-pressed', 'false');
+  button.setAttribute('aria-pressed', 'true');
+  activeIndex = index;
+  revealButton(button);
+  status.textContent = name + '. ' + next.querySelector('h2').textContent;
+  const url = new URL(location.href);
+  url.searchParams.set('flavor', button.dataset.flavor);
+  history.replaceState(history.state, '', url);
 }
 
-list.addEventListener('click', (event) => {
+list.addEventListener('click', event => {
   const button = event.target.closest('[data-flavor]');
-  if (button) selectFlavor(button);
+  if (button) selectFlavor(buttons.indexOf(button));
+});
+
+list.addEventListener('keydown', event => {
+  const index = buttons.indexOf(event.target);
+  if (index < 0) return;
+  const columns = getComputedStyle(list).gridAutoFlow === 'column' ? 1 : 4;
+  const offsets = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: columns, ArrowUp: -columns };
+  let next;
+  if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = buttons.length - 1;
+  else if (Object.hasOwn(offsets, event.key)) next = Math.max(0, Math.min(buttons.length - 1, index + offsets[event.key]));
+  else return;
+  event.preventDefault();
+  buttons[next].focus({ preventScroll: true });
+  revealButton(buttons[next]);
+  selectFlavor(next);
 });
 
 function updateScrollIndicator() {
-  const available = list.scrollHeight - list.clientHeight;
-  const progress = available > 0 ? Math.max(0, Math.min(1, list.scrollTop / available)) : 0;
+  const overflow = list.scrollHeight - list.clientHeight;
+  const progress = overflow > 0 ? list.scrollTop / overflow : 0;
+  picker.classList.toggle('has-overflow', overflow > 1);
+  picker.classList.toggle('is-at-end', progress > .95);
+  picker.style.setProperty('--track-thumb', (list.clientHeight / list.scrollHeight * 100) + '%');
   picker.style.setProperty('--picker-progress', String(progress));
-  picker.classList.toggle('is-at-end', progress > 0.8);
 }
-
 list.addEventListener('scroll', updateScrollIndicator, { passive: true });
 new ResizeObserver(updateScrollIndicator).observe(list);
+
+const initialFlavor = new URLSearchParams(location.search).get('flavor');
+const initialIndex = buttons.findIndex(button => button.dataset.flavor === initialFlavor);
+if (initialIndex > 0) selectFlavor(initialIndex);

@@ -663,6 +663,14 @@ section[id] { scroll-margin-top: calc(100 * var(--u)); }
 }
 
 .product-card img { width: 100%; height: 100%; object-fit: cover; }
+.product-card--lemonades img {
+  position: absolute;
+  left: -36.49%;
+  top: -8.8%;
+  width: 172.97%;
+  height: 113.6%;
+  object-fit: fill;
+}
 .product-card::after {
   position: absolute;
   content: "";

@@ -33,7 +33,6 @@
   .product-card img { position: absolute; max-width: none; object-fit: fill; }
   .product-list li:nth-child(1) img { left: -1.14%; top: -.25%; width: 102.27%; height: 103.04%; }
   .product-list li:nth-child(2) img { left: -65.79%; top: -9.21%; width: 231.58%; height: 109.21%; }
-  .product-list li:nth-child(3) img { left: -36.49%; top: -8.8%; width: 172.97%; height: 113.6%; }
   .product-card-label { left: var(--gutter); bottom: calc(28 * var(--h)); gap: calc(20 * var(--h)); }
   .product-name { font-size: calc(72 * var(--h)); }
   .product-count { font-size: calc(24 * var(--h)); transform: translateY(calc(-3 * var(--h))); }
@@ -103,6 +102,7 @@
     --photo-width: 251.75%; --photo-height: 100%; --photo-top: -16.65%; --photo-left: -75.87%;
   }
   .people-portrait--litvin img { object-fit: fill; }
+  [data-person="warrior-path"] .people-portrait { inset: 0; width: 100%; transform: none; }
   .people-profile {
     position: absolute; inset: auto auto var(--gutter) var(--gutter);
     width: calc(524 * var(--h)); height: calc(590 * var(--h)); min-height: 0; padding: calc(24 * var(--h)) var(--gutter);
@@ -120,9 +120,10 @@
   .people-note { margin-top: calc(16 * var(--h)); max-width: calc(393 * var(--h)); font-size: calc(14 * var(--h)); }
   .people-choices {
     position: absolute; inset: calc(277 * var(--h)) var(--gutter) auto;
-    display: grid; width: auto; height: calc(232 * var(--h)); margin: 0; gap: calc(4 * var(--h));
-    grid-template: repeat(2, 1fr) / repeat(6, 1fr);
+    display: grid; width: auto; height: auto; margin: 0; gap: calc(4 * var(--h));
+    grid-template: repeat(2, auto) / repeat(7, minmax(0, 1fr));
   }
+  .people-choices button { aspect-ratio: 1; }
   .people-choices button:first-child { grid-area: auto; }
   .people-controls, .good-deeds > .section-slider-controls, .records-controls { display: none; }
 
@@ -165,6 +166,8 @@
   .record-photo figcaption p { margin-top: calc(20 * var(--h)); font-size: calc(20 * var(--h)); }
 }
 @media (min-width: 601px) and (max-width: 1023px) {
+  .people-slide:not([data-person="litvin"]) .people-portrait-frame { height: calc(1240 * var(--h)); }
+  .people-profile:not(:has(.people-actions)) { height: auto; }
   .people-choices { reading-flow: grid-rows; }
   .people-choices button:nth-child(2) { grid-area: 2 / 2; }
   .people-choices button:nth-child(3) { grid-area: 2 / 1; }
@@ -177,6 +180,8 @@
   .people-choices button:nth-child(10) { grid-area: 1 / 2; }
   .people-choices button:nth-child(11) { grid-area: 1 / 5; }
   .people-choices button:nth-child(12) { grid-area: 1 / 6; }
+  .people-choices button:nth-child(13) { grid-area: 1 / 7; }
+  .people-choices button:nth-child(14) { grid-area: 2 / 7; }
 }
 
 @media (max-width: 600px) {

@@ -25,37 +25,23 @@ const switchPortrait = createSlideTransition({
   getLayer: profile => profile.querySelector('.people-portrait-motion'),
 });
 let activeProfile = 0;
+let requestedProfile = 0;
 
-function showPortrait(index) {
-  const portrait = portraits[index];
-  portrait.loading = 'eager';
-  if (portrait.hidden || (portrait.complete && portrait.naturalWidth)) return;
-
-  // The thumbnail uses the same photograph, so it can fill the portrait's crop immediately.
-  const preview = new Image();
-  preview.alt = '';
-  preview.src = choices[index].querySelector('img').src;
-  portrait.closest('.people-portrait').append(preview);
-  portrait.hidden = true;
-
-  async function revealFullSize() {
-    try {
-      await portrait.decode();
-    } catch {
-      return; // Keep the preview if the request fails or the picture source changes.
-    }
-    portrait.hidden = false;
-    preview.remove();
-    portrait.removeEventListener('load', revealFullSize);
-  }
-  portrait.addEventListener('load', revealFullSize);
-}
-
-function selectProfile(index, direction) {
+async function selectProfile(index, direction) {
   const next = wrap(index, profiles.length);
+  requestedProfile = next;
   if (next === activeProfile) return;
 
-  showPortrait(next);
+  const portrait = portraits[next];
+  portrait.loading = 'eager';
+  try {
+    await portrait.decode();
+  } catch {
+    if (requestedProfile === next) requestedProfile = activeProfile;
+    return;
+  }
+  if (next !== requestedProfile || next === activeProfile) return;
+
   switchPortrait(profiles[activeProfile], profiles[next], direction);
   choices[activeProfile].setAttribute('aria-pressed', 'false');
   activeProfile = next;
@@ -72,7 +58,7 @@ for (const [index, choice] of choices.entries()) {
     selectProfile(index, forward <= profiles.length / 2 ? 1 : -1);
   });
 }
-bindControls(people, direction => selectProfile(activeProfile + direction, direction));
+bindControls(people, direction => selectProfile(requestedProfile + direction, direction));
 
 function bindDrag(track, step) {
   let start;

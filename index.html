@@ -94,7 +94,7 @@
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="pickles-copy">
               <p class="flavor-label">Новый вкус</p>
-              <h2 class="hero-title"><a href="https://litenergy.ru/chips"><span data-roll>Малосольные</span><span data-roll>огурчики</span></a></h2>
+              <h2 class="hero-title"><a href="./chips.html?flavor=pickles"><span data-roll>Малосольные</span><span data-roll>огурчики</span></a></h2>
             </div>
             <div class="retailer-badge">
               <span>Эксклюзивно<br />в Пятерочке</span>
@@ -108,7 +108,7 @@
               <p class="flavor-label">Новый вкус</p>
               <h2 class="hero-title">Молодой чеснок<br />с укропом</h2>
               <p class="garlic-subtitle">Исполняем мечту за покупку</p>
-              <a class="hero-button garlic-button" href="https://litenergy.ru/chips" data-roll>Подробнее</a>
+              <a class="hero-button garlic-button" href="./chips.html?flavor=garlic-dill" data-roll>Подробнее</a>
             </div>
             <div class="retailer-badge">
               <span>Эксклюзивно<br />в Пятерочке</span>
@@ -145,8 +145,11 @@
         <h2 class="section-title" id="products-title" data-heading-fill><span class="fill-text">Продукция</span> <span class="title-line"><span class="fill-text">L<span class="brand-i">i</span>t Energy</span></span></h2>
         <ul class="product-list">
           <li>
-            <a class="product-card" href="https://litenergy.ru/chips">
-              <img src="./src/assets/products/chips.png" alt="" width="1142" height="1377" loading="lazy" />
+            <a class="product-card" href="./chips.html">
+              <picture>
+                <source media="(max-width: 1023px)" srcset="./src/assets/catalog/chips.webp" />
+                <img src="./src/assets/products/chips-pickles.webp" alt="" width="768" height="1024" loading="lazy" />
+              </picture>
               <span class="product-card-label">
                 <span class="product-name"><span>Чипсы</span></span>
                 <span class="product-count">8 вкусов</span>
@@ -155,7 +158,10 @@
           </li>
           <li>
             <a class="product-card" href="./catalog.html">
-              <picture><source media="(max-width: 1023px)" srcset="./src/assets/products/energy-compact.webp" /><img src="./src/assets/products/energy.png" alt="" width="1142" height="1377" loading="lazy" /></picture>
+              <picture>
+                <source media="(max-width: 1023px)" srcset="./src/assets/products/energy-compact.webp" />
+                <img src="./src/assets/products/energy-berries.webp" alt="" width="1024" height="1024" loading="lazy" />
+              </picture>
               <span class="product-card-label">
                 <span class="product-name"><span>Энергетики</span></span>
                 <span class="product-count">11 вкусов</span>
@@ -163,8 +169,8 @@
             </a>
           </li>
           <li>
-            <a class="product-card" href="https://litenergy.ru/lemonades">
-              <picture><source media="(max-width: 1023px)" srcset="./src/assets/catalog/lemonades-overlay.webp" /><img src="./src/assets/products/lemonades.png" alt="" width="1142" height="1377" loading="lazy" /></picture>
+            <a class="product-card product-card--lemonades" href="./lemonades.html">
+              <img src="./src/assets/catalog/lemonades-overlay.webp" alt="" width="1414" height="1112" loading="lazy" />
               <span class="product-card-label">
                 <span class="product-name"><span>Лимонады</span></span>
                 <span class="product-count">7 вкусов</span>
@@ -256,8 +262,8 @@
           <article class="people-slide" id="person-litvin" data-person="litvin" aria-labelledby="name-litvin">
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
-                <div class="people-portrait people-portrait--litvin" style="--portrait-top: 145">
-                  <picture><source media="(max-width: 1023px)" srcset="./src/assets/community/litvin-compact.webp" /><img src="./src/assets/community/people/litvin.webp" alt="" loading="lazy" /></picture>
+                <div class="people-portrait people-portrait--framed people-portrait--litvin">
+                  <img src="./src/assets/community/litvin-compact.webp" alt="" loading="lazy" />
                 </div>
               </div>
             </div>
@@ -278,7 +284,7 @@
           <article class="people-slide" id="person-ravshan" data-person="ravshan" aria-labelledby="name-ravshan" hidden>
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
-                <div class="people-portrait people-portrait--ravshan" style="--portrait-top: 100">
+                <div class="people-portrait people-portrait--framed">
                   <img src="./src/assets/community/people/ravshan.webp" alt="" loading="lazy" />
                 </div>
               </div>
@@ -370,7 +376,7 @@
           <article class="people-slide" id="person-ziyaev" data-person="ziyaev" aria-labelledby="name-ziyaev" hidden>
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
-                <div class="people-portrait" style="--portrait-top: -30">
+                <div class="people-portrait people-portrait--framed">
                   <img src="./src/assets/community/people/ziyaev.webp" alt="" loading="lazy" />
                 </div>
               </div>
@@ -386,7 +392,7 @@
           <article class="people-slide" id="person-nabiev" data-person="nabiev" aria-labelledby="name-nabiev" hidden>
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
-                <div class="people-portrait" style="--portrait-top: -78">
+                <div class="people-portrait people-portrait--framed">
                   <img src="./src/assets/community/people/nabiev.webp" alt="" loading="lazy" />
                 </div>
               </div>
@@ -418,7 +424,7 @@
           <article class="people-slide" id="person-giryaev" data-person="giryaev" aria-labelledby="name-giryaev" hidden>
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
-                <div class="people-portrait" style="--portrait-top: -78">
+                <div class="people-portrait people-portrait--framed">
                   <img src="./src/assets/community/people/giryaev.webp" alt="" loading="lazy" />
                 </div>
               </div>
@@ -450,7 +456,7 @@
           <article class="people-slide" id="person-amagaev" data-person="amagaev" aria-labelledby="name-amagaev" hidden>
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
-                <div class="people-portrait people-portrait--amagaev" style="--portrait-top: -78">
+                <div class="people-portrait people-portrait--framed">
                   <img src="./src/assets/community/people/amagaev.webp" alt="" loading="lazy" />
                 </div>
               </div>
@@ -463,20 +469,51 @@
               </div>
             </div>
           </article>
+          <article class="people-slide" id="person-arutyunyan" data-person="arutyunyan" aria-labelledby="name-arutyunyan" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait-motion">
+                <div class="people-portrait people-portrait--framed">
+                  <img src="./src/assets/community/people/arutyunyan.webp" alt="" loading="lazy" />
+                </div>
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-arutyunyan">Сережа Арутюнян</h3>
+              <p class="people-description">Профессиональный боец ММА.</p>
+            </div>
+          </article>
+          <article class="people-slide" id="person-warrior-path" data-person="warrior-path" aria-labelledby="name-warrior-path" hidden>
+            <div class="people-portrait-frame">
+              <div class="people-portrait-motion">
+                <div class="people-portrait people-portrait--framed">
+                  <picture>
+                    <source media="(max-width: 1023px)" srcset="./src/assets/community/people/warrior-path-compact.webp" />
+                    <img src="./src/assets/community/people/warrior-path.webp" alt="" loading="lazy" />
+                  </picture>
+                </div>
+              </div>
+            </div>
+            <div class="people-profile">
+              <h3 id="name-warrior-path">Богдан Васаламов и Артур Ханшоян</h3>
+              <p class="people-description">«Путь Воина» — медийный подкаст о единоборствах, спорте и личных историях известных бойцов.</p>
+            </div>
+          </article>
         </div>
         <div class="people-choices" role="group" aria-label="Выбрать героя">
-          <button type="button" data-person-choice="litvin" aria-label="Миша Литвин" aria-controls="person-litvin" aria-pressed="true"><img src="./src/assets/community/thumbs/litvin.webp" alt="" loading="lazy" style="--thumb-left: -.35%; --thumb-top: 10.11%; --thumb-width: 100.71%; --thumb-height: 134.28%" /></button>
-          <button type="button" data-person-choice="ravshan" aria-label="Равшан Джулпаев" aria-controls="person-ravshan" aria-pressed="false"><img src="./src/assets/community/thumbs/ravshan.webp" alt="" loading="lazy" style="--thumb-left: -64%; --thumb-top: -11.63%; --thumb-width: 228%; --thumb-height: 228%" /></button>
-          <button type="button" data-person-choice="bulkin" aria-label="Александр «BULKIN» Шабанов" aria-controls="person-bulkin" aria-pressed="false"><img src="./src/assets/community/thumbs/bulkin.webp" alt="" loading="lazy" style="--thumb-left: 0%; --thumb-top: -68.01%; --thumb-width: 168%; --thumb-height: 251.84%" /></button>
-          <button type="button" data-person-choice="steel" aria-label="Самвел «Steel» Оганжонян" aria-controls="person-steel" aria-pressed="false"><img src="./src/assets/community/thumbs/steel.webp" alt="" loading="lazy" style="--thumb-left: -76%; --thumb-top: -13.96%; --thumb-width: 252%; --thumb-height: 252%" /></button>
-          <button type="button" data-person-choice="svanidze" aria-label="Торнике Сванидзе" aria-controls="person-svanidze" aria-pressed="false"><img src="./src/assets/community/thumbs/svanidze.webp" alt="" loading="lazy" style="--thumb-left: -68%; --thumb-top: -6.56%; --thumb-width: 236%; --thumb-height: 236%" /></button>
-          <button type="button" data-person-choice="oev" aria-label="Амирхан Оев" aria-controls="person-oev" aria-pressed="false"><img src="./src/assets/community/thumbs/oev.webp" alt="" loading="lazy" style="--thumb-left: -60.5%; --thumb-top: -4.11%; --thumb-width: 221%; --thumb-height: 221%" /></button>
-          <button type="button" data-person-choice="ziyaev" aria-label="Искандер Зияев" aria-controls="person-ziyaev" aria-pressed="false"><img src="./src/assets/community/thumbs/ziyaev.webp" alt="" loading="lazy" style="--thumb-left: -76.71%; --thumb-top: -10.22%; --thumb-width: 253.42%; --thumb-height: 253.42%" /></button>
-          <button type="button" data-person-choice="nabiev" aria-label="Наби Набиев" aria-controls="person-nabiev" aria-pressed="false"><img src="./src/assets/community/thumbs/nabiev.webp" alt="" loading="lazy" style="--thumb-left: -70.26%; --thumb-top: -10.08%; --thumb-width: 240.52%; --thumb-height: 240.52%" /></button>
-          <button type="button" data-person-choice="badaev" aria-label="Асланбек Бадаев" aria-controls="person-badaev" aria-pressed="false"><img src="./src/assets/community/thumbs/badaev.webp" alt="" loading="lazy" style="--thumb-left: -65%; --thumb-top: -3.33%; --thumb-width: 230%; --thumb-height: 230%" /></button>
-          <button type="button" data-person-choice="giryaev" aria-label="Рашид Гиряев" aria-controls="person-giryaev" aria-pressed="false"><img src="./src/assets/community/thumbs/giryaev.webp" alt="" loading="lazy" style="--thumb-left: -67.43%; --thumb-top: -7.76%; --thumb-width: 234.86%; --thumb-height: 234.86%" /></button>
-          <button type="button" data-person-choice="mokaev" aria-label="Мухаммад Мокаев" aria-controls="person-mokaev" aria-pressed="false"><img src="./src/assets/community/thumbs/mokaev.webp" alt="" loading="lazy" style="--thumb-left: -78.31%; --thumb-top: -8.22%; --thumb-width: 256.61%; --thumb-height: 256.61%" /></button>
-          <button type="button" data-person-choice="amagaev" aria-label="Магомед Амагаев" aria-controls="person-amagaev" aria-pressed="false"><img src="./src/assets/community/thumbs/amagaev.webp" alt="" loading="lazy" style="--thumb-left: -90.33%; --thumb-top: -10.61%; --thumb-width: 272%; --thumb-height: 272%" /></button>
+          <button type="button" data-person-choice="litvin" aria-label="Миша Литвин" aria-controls="person-litvin" aria-pressed="true"><img src="./src/assets/community/thumbs/litvin.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="ravshan" aria-label="Равшан Джулпаев" aria-controls="person-ravshan" aria-pressed="false"><img src="./src/assets/community/thumbs/ravshan.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="bulkin" aria-label="Александр «BULKIN» Шабанов" aria-controls="person-bulkin" aria-pressed="false"><img src="./src/assets/community/thumbs/bulkin.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="steel" aria-label="Самвел «Steel» Оганжонян" aria-controls="person-steel" aria-pressed="false"><img src="./src/assets/community/thumbs/steel.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="svanidze" aria-label="Торнике Сванидзе" aria-controls="person-svanidze" aria-pressed="false"><img src="./src/assets/community/thumbs/svanidze.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="oev" aria-label="Амирхан Оев" aria-controls="person-oev" aria-pressed="false"><img src="./src/assets/community/thumbs/oev.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="ziyaev" aria-label="Искандер Зияев" aria-controls="person-ziyaev" aria-pressed="false"><img src="./src/assets/community/thumbs/ziyaev.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="nabiev" aria-label="Наби Набиев" aria-controls="person-nabiev" aria-pressed="false"><img src="./src/assets/community/thumbs/nabiev.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="badaev" aria-label="Асланбек Бадаев" aria-controls="person-badaev" aria-pressed="false"><img src="./src/assets/community/thumbs/badaev.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="giryaev" aria-label="Рашид Гиряев" aria-controls="person-giryaev" aria-pressed="false"><img src="./src/assets/community/thumbs/giryaev.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="mokaev" aria-label="Мухаммад Мокаев" aria-controls="person-mokaev" aria-pressed="false"><img src="./src/assets/community/thumbs/mokaev.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="amagaev" aria-label="Магомед Амагаев" aria-controls="person-amagaev" aria-pressed="false"><img src="./src/assets/community/thumbs/amagaev.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="arutyunyan" aria-label="Сережа Арутюнян" aria-controls="person-arutyunyan" aria-pressed="false"><img src="./src/assets/community/thumbs/arutyunyan.webp" alt="" loading="lazy" /></button>
+          <button type="button" data-person-choice="warrior-path" aria-label="Богдан Васаламов и Артур Ханшоян" aria-controls="person-warrior-path" aria-pressed="false"><img src="./src/assets/community/thumbs/warrior-path.webp" alt="" loading="lazy" /></button>
         </div>
         <div class="section-slider-controls people-controls">
           <button type="button" aria-label="Предыдущий герой" aria-controls="people-stage" data-section-previous><img src="./src/assets/community/previous.svg" alt="" width="60" height="60" /></button>
@@ -509,7 +546,10 @@
       <!-- site-team -->
       <section class="retail-map" id="retail-map" aria-labelledby="retail-title">
         <div class="retail-backdrop" aria-hidden="true"><img src="./src/assets/retail/background.png" alt="" loading="lazy" /></div>
-        <picture><source media="(max-width: 1023px)" srcset="./src/assets/retail/globe-compact.webp" /><img class="retail-globe" src="./src/assets/retail/globe.png" alt="Глобус с бирюзовыми отметками точек продаж" width="2560" height="1440" loading="lazy" /></picture>
+        <picture>
+          <source media="(max-width: 1023px)" srcset="./src/assets/retail/globe-compact.webp" />
+          <img class="retail-globe" src="./src/assets/retail/globe-lit.webp" alt="Карта точек продаж с бирюзовыми метками Lit Energy" width="3178" height="1979" loading="lazy" />
+        </picture>
         <div class="retail-copy">
           <h2 class="section-title" id="retail-title">
             <span class="retail-count-title">55 000+ точек<br /><span class="section-accent">и это не предел</span></span>

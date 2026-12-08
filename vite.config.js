@@ -1,5 +1,7 @@
 import { defineConfig } from 'vite';
 import { readFileSync } from 'node:fs';
+import { basename } from 'node:path';
+import { renderCatalog } from './src/catalog-template.js';
 
 const partials = new Map(['header', 'team', 'game', 'retail-networks'].map(name => [
   name, new URL(`./src/partials/${name}.html`, import.meta.url),
@@ -12,6 +14,7 @@ export default defineConfig({
     transformIndexHtml: {
       order: 'pre',
       handler(html, { filename }) {
+        html = html.replace('<!-- site-catalog -->', () => renderCatalog(basename(filename)));
         return html.replace(/<!-- site-(header|team|game|retail-networks) -->/g, (_, name) => {
           const section = readFileSync(partials.get(name), 'utf8');
           if (!filename.endsWith('/index.html')) return section;
@@ -27,6 +30,6 @@ export default defineConfig({
   }],
   build: {
     manifest: true,
-    rolldownOptions: { input: ['index.html', 'catalog.html', 'records.html'] },
+    rolldownOptions: { input: ['index.html', 'catalog.html', 'chips.html', 'lemonades.html', 'records.html'] },
   },
 });

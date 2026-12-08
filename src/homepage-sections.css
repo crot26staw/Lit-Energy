@@ -124,19 +124,22 @@
   object-fit: cover;
 }
 
-.people-portrait--litvin {
-  --portrait-center: 960.5;
-  --portrait-width: 1029;
-  --portrait-height: 1509;
-  --photo-left: -5%;
-  --photo-width: 109.99%;
+.people-portrait--framed {
+  left: 50%;
+  top: 0;
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1920 / 1072;
 }
 
-.people-portrait--ravshan,
-.people-portrait--bulkin { --portrait-center: 859.5; --portrait-width: 1177; --portrait-height: 2184; }
-.people-portrait--ravshan { --photo-left: -72.52%; --photo-top: -9.56%; --photo-width: 258.68%; --photo-height: 139.41%; }
-.people-portrait--bulkin { --photo-top: -40.57%; --photo-width: 174%; --photo-height: 140.57%; }
-.people-portrait--amagaev { --portrait-center: 905.5; }
+.people-portrait--bulkin {
+  --portrait-center: 859.5;
+  --portrait-width: 1177;
+  --portrait-height: 2184;
+  --photo-top: -40.57%;
+  --photo-width: 174%;
+  --photo-height: 140.57%;
+}
 
 .people-profile {
   position: absolute;
@@ -211,9 +214,9 @@
   left: calc(40 * var(--u));
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
   width: calc(310 * var(--u));
-  height: calc(520 * var(--u));
+  height: calc(625 * var(--u));
   gap: calc(5 * var(--u));
 }
 
@@ -227,11 +230,9 @@
 
 .people-choices button:first-child { grid-area: 1 / 1 / span 2 / span 2; }
 .people-choices img {
-  position: absolute;
-  top: var(--thumb-top);
-  left: var(--thumb-left);
-  width: var(--thumb-width);
-  height: var(--thumb-height);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .people-choices button::after {
   position: absolute;
@@ -397,10 +398,10 @@
 
 .retail-globe {
   position: absolute;
-  right: calc(-77 * var(--u));
+  right: 0;
   top: calc(-2 * var(--u));
-  width: 100%;
-  height: calc(1196 * var(--u));
+  width: calc(1734 * var(--u));
+  height: calc(1080 * var(--u));
   object-fit: cover;
   z-index: -1;
 }

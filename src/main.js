@@ -273,7 +273,7 @@ function updateHeaderTheme() {
 
   const globe = retailGlobe.getBoundingClientRect();
   // The globe reaches the centered logo at different points in the two crops.
-  const globeEdge = globe.top + globe.height * (compactLayout.matches ? .34 : .199);
+  const globeEdge = globe.top + globe.height * (compactLayout.matches ? .34 : .065);
   const overDarkMap = retailMap.getBoundingClientRect().top <= headerMidpoint && headerMidpoint < globeEdge;
   header.classList.toggle('is-on-light', heroBottom <= headerMidpoint && !overHistory && !overDarkMap);
 }
