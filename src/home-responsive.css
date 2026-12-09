@@ -238,16 +238,21 @@
   .brand-history-ruler li:nth-child(2) { top: 48.2%; }
   .brand-history-ruler li:nth-child(3) { top: 73.4%; }
 
-  .is-scroll-story .brand-history { --history-photo-height: max(100dvh, 200vw); height: auto; overflow: clip; }
-  .is-scroll-story .brand-history-instruments {
-    position: sticky; top: 0; z-index: 2; height: 100dvh; pointer-events: none;
+  #brand-history.is-scroll-story {
+    --history-video-travel: 250svh;
+    --history-photo-height: max(100dvh, 200vw);
+    height: calc(var(--history-video-travel) + var(--history-strip-height, 100dvh));
   }
-  .is-scroll-story .brand-history-intro { height: calc(100dvh + 250svh); margin-top: -100dvh; }
+  .is-scroll-story .brand-history { position: sticky; top: 0; height: 100dvh; overflow: hidden; }
+  .is-scroll-story .brand-history-instruments { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .is-scroll-story .brand-history-strip {
+    position: absolute; inset: auto 0 0; display: flex; flex-direction: column-reverse;
+  }
   .is-scroll-story .brand-history-opening {
-    position: sticky; top: 0; height: 100dvh; overflow: hidden; isolation: isolate;
+    position: relative; height: 100dvh; overflow: hidden; isolation: isolate;
   }
   @media (prefers-reduced-motion: reduce) {
-    .is-scroll-story .brand-history-intro { height: 100dvh; }
+    #brand-history.is-scroll-story { --history-video-travel: 0px; }
   }
   .is-scroll-story .brand-history-media video,
   .brand-history-slide img {
@@ -255,10 +260,6 @@
   }
   .is-scroll-story .brand-history-slide { display: block; position: relative; height: var(--history-photo-height); }
   .brand-history-slide[data-meters="8848"] { height: calc(var(--history-photo-height) * 800 / 720); }
-  .brand-history-slide[data-meters="2000"]::before {
-    content: ""; position: absolute; inset: auto 0 0; height: 29.167%; z-index: 1;
-    background: linear-gradient(transparent, rgb(0 0 0 / 60%) 79.759%);
-  }
   .is-scroll-story .brand-history-copy { right: calc(52 * var(--h)); }
   .is-scroll-story .brand-history-ruler::after {
     content: ""; position: absolute; inset: 0 calc(8 * var(--h)) 0 auto; width: calc(2 * var(--h));

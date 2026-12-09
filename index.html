@@ -238,6 +238,7 @@
           <div class="brand-history-instruments">
             <div class="brand-history-copy">
               <h2 id="brand-history-title" class="brand-history-title"><span>Все началось</span> <span class="section-accent">на земле</span></h2>
+              <h2 class="brand-history-title" data-field-title hidden><span>Мировые</span><span class="section-accent">проекты</span></h2>
               <p>55 000 магазинов. 17 000 000 банок в месяц.</p>
             </div>
             <p class="brand-history-counter">
@@ -253,10 +254,11 @@
             </ol>
           </div>
 
-          <div class="brand-history-intro">
+          <div class="brand-history-strip">
             <div class="brand-history-opening">
               <div class="brand-history-media">
                 <picture>
+                  <source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./src/assets/history/ascent-last-frame.webp" width="720" height="1280" />
                   <source media="(max-width: 600px)" srcset="./src/assets/history/ascent-first-frame.webp" width="720" height="1280" />
                   <img src="./src/assets/history/ground.png" alt="Миша Литвин с банкой Lit Energy на фоне автомобилей" width="2752" height="1536" loading="lazy" />
                 </picture>
@@ -265,16 +267,12 @@
             </div>
           </div>
           <template id="brand-history-photos">
-            <div class="brand-history-slide" data-meters="400000" data-hide-ruler>
-              <img src="./src/assets/history/space.webp" alt="Ракета Lit Energy над Землёй" width="720" height="1440" loading="lazy" />
-            </div>
             <div class="brand-history-slide" data-meters="8848">
               <img src="./src/assets/history/summit.webp" alt="Альпинист с флагом Lit Energy на вершине горы" width="720" height="1600" loading="lazy" />
               <h2 class="brand-history-title"><span>На вершине</span></h2>
             </div>
-            <div class="brand-history-slide" data-meters="2000">
-              <img src="./src/assets/history/football.webp" alt="Футбольное поле с игроками в небе" width="720" height="1440" loading="lazy" />
-              <h2 class="brand-history-title"><span>Мировые</span><span class="section-accent">проекты</span></h2>
+            <div class="brand-history-slide" data-meters="400000" data-hide-ruler>
+              <img src="./src/assets/history/space.webp" alt="Ракета Lit Energy над Землёй" width="720" height="1440" loading="lazy" />
             </div>
           </template>
         </div>
