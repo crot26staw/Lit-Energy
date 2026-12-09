@@ -238,22 +238,28 @@
   .brand-history-ruler li:nth-child(2) { top: 48.2%; }
   .brand-history-ruler li:nth-child(3) { top: 73.4%; }
 
-  #brand-history.is-scroll-story { height: calc(100dvh + var(--history-steps) * 100svh); }
-  .is-scroll-story .brand-history { position: sticky; top: 0; height: 100dvh; }
+  .is-scroll-story .brand-history { --history-photo-height: max(100dvh, 200vw); height: auto; overflow: clip; }
+  .is-scroll-story .brand-history-instruments {
+    position: sticky; top: 0; z-index: 2; height: 100dvh; pointer-events: none;
+  }
+  .is-scroll-story .brand-history-intro { height: calc(100dvh + 250svh); margin-top: -100dvh; }
+  .is-scroll-story .brand-history-opening {
+    position: sticky; top: 0; height: 100dvh; overflow: hidden; isolation: isolate;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .is-scroll-story .brand-history-intro { height: 100dvh; }
+  }
   .is-scroll-story .brand-history-media video,
-  .is-scroll-story .brand-history-slide,
   .brand-history-slide img {
     display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   }
-  .brand-history-slide { z-index: 1; opacity: 0; pointer-events: none; }
-  .brand-history-slide[data-meters="0"] { --shade: 50%; }
-  .brand-history-slide[data-meters="2000"] { --shade: 30%; }
-  .brand-history-slide::before {
-    content: ""; position: absolute; inset: auto 0 0; height: 35%; z-index: 1;
-    background: linear-gradient(transparent, rgb(0 0 0 / var(--shade, 0%)) 80%);
+  .is-scroll-story .brand-history-slide { display: block; position: relative; height: var(--history-photo-height); }
+  .brand-history-slide[data-meters="8848"] { height: calc(var(--history-photo-height) * 800 / 720); }
+  .brand-history-slide[data-meters="2000"]::before {
+    content: ""; position: absolute; inset: auto 0 0; height: 29.167%; z-index: 1;
+    background: linear-gradient(transparent, rgb(0 0 0 / 60%) 79.759%);
   }
-  .brand-history-slide .brand-history-copy { z-index: 1; right: calc(52 * var(--h)); }
-  .is-scroll-story :is(.brand-history-ruler, .brand-history-counter) { z-index: 2; }
+  .is-scroll-story .brand-history-copy { right: calc(52 * var(--h)); }
   .is-scroll-story .brand-history-ruler::after {
     content: ""; position: absolute; inset: 0 calc(8 * var(--h)) 0 auto; width: calc(2 * var(--h));
     background: var(--turquoise); transform: scaleY(var(--climb, 0)); transform-origin: bottom;

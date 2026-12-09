@@ -5,8 +5,11 @@ const clamp = value => Math.max(0, Math.min(1, value));
 export function initBrandHistory(track) {
   const scene = track.querySelector('.brand-history');
   const video = scene.querySelector('video');
-  const introTitle = scene.querySelector('#brand-history-title');
+  const intro = scene.querySelector('.brand-history-intro');
+  const opening = intro.querySelector('.brand-history-opening');
   const template = scene.querySelector('template');
+  const copy = scene.querySelector('.brand-history-copy');
+  const introTitle = copy.querySelector('h2');
   const ruler = scene.querySelector('.brand-history-ruler');
   const marks = [...ruler.children].reverse();
   const digits = [...scene.querySelectorAll('.brand-history-reading span')].slice(0, -1);
@@ -17,15 +20,23 @@ export function initBrandHistory(track) {
 
   function mount() {
     const reduced = reducedMotion.matches;
-    const videoSteps = reduced ? 0.6 : 2.5;
-    // One step is one viewport of scrolling. Each photo fades in, then holds.
-    const steps = videoSteps + template.content.childElementCount;
     const controller = new AbortController();
     const events = { signal: controller.signal };
-    let slides = [];
+    const content = template.content.cloneNode(true);
+    const slides = [...content.children].map(layer => {
+      const altitude = Number(layer.dataset.meters);
+      const mark = marks.findLast(mark => Number(mark.dataset.meters) <= altitude);
+      const title = layer.querySelector('h2');
+      if (title) {
+        title.hidden = true;
+        copy.append(title);
+      }
+      return { layer, altitude, mark, title };
+    });
     let frame = 0;
     let lastAltitude = -1;
-    track.style.setProperty('--history-steps', steps);
+    let activeTitle = introTitle;
+    scene.append(content);
     track.classList.add('is-scroll-story');
 
     function showAltitude(meters) {
@@ -42,51 +53,49 @@ export function initBrandHistory(track) {
 
     function paint() {
       frame = 0;
-      const rect = track.getBoundingClientRect();
-      const position = steps * clamp(-rect.top / (rect.height - scene.offsetHeight));
       if (!video.hidden) {
-        const time = clamp(position / videoSteps) * (video.duration - 1 / 48);
+        const bounds = intro.getBoundingClientRect();
+        const travel = bounds.height - opening.offsetHeight;
+        const time = clamp(-bounds.top / Math.max(1, travel)) * (video.duration - 1 / 48);
         if (!video.seeking && Math.abs(time - video.currentTime) > 1 / 48) video.currentTime = time;
       }
 
       let meters = 0;
       let climb = 0;
-      let previousTitle = introTitle;
-      introTitle.style.opacity = 1;
-      slides.forEach(({ layer, image, title, mark }, i) => {
-        const progress = clamp((position - videoSteps - i) / 0.55);
-        const opacity = reduced ? Number(progress >= 0.5) : progress * progress * (3 - 2 * progress);
-        if (!opacity || !image.complete || !image.naturalWidth) {
-          layer.style.opacity = 0;
-          return;
-        }
-        layer.style.opacity = opacity;
-        previousTitle.style.opacity = clamp(1 - 2 * opacity);
-        title.style.opacity = clamp(2 * opacity - 1);
-        previousTitle = title;
-        meters += (Number(mark.dataset.meters) - meters) * opacity;
-        const tick = i === 0 ? 0 : 1 - mark.offsetTop / ruler.clientHeight;
-        climb += (tick - climb) * opacity;
+      let rulerOpacity = 1;
+      let nextTitle = introTitle;
+      let titleOpacity = 1;
+      const viewportHeight = opening.getBoundingClientRect().height;
+      // Hold the exact reading while a photo fills the screen.
+      const hold = viewportHeight * 0.1;
+      slides.forEach(({ layer, altitude, mark, title }) => {
+        const bounds = layer.getBoundingClientRect();
+        const distanceToCenter = bounds.top - viewportHeight / 2;
+        if (distanceToCenter <= 0) nextTitle = title;
+        if (!reduced) titleOpacity = Math.min(titleOpacity, Math.abs(distanceToCenter) / (viewportHeight * 0.12));
+        const progress = clamp((viewportHeight - bounds.top - hold) / (bounds.height - 2 * hold));
+        meters += (altitude - meters) * progress;
+        const tick = 1 - mark.offsetTop / ruler.clientHeight;
+        climb += (tick - climb) * progress;
+        const targetOpacity = layer.hasAttribute('data-hide-ruler') ? 0 : 1;
+        rulerOpacity += (targetOpacity - rulerOpacity) * progress;
       });
+      if (activeTitle !== nextTitle) {
+        if (activeTitle) activeTitle.hidden = true;
+        if (nextTitle) nextTitle.hidden = false;
+        activeTitle = nextTitle;
+      }
+      copy.style.opacity = titleOpacity;
       showAltitude(Math.round(meters));
       ruler.style.setProperty('--climb', climb);
+      ruler.style.opacity = rulerOpacity;
     }
 
     function schedulePaint() {
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
-    function loadMedia() {
-      const content = template.content.cloneNode(true);
-      slides = [...content.children].map(layer => {
-        const image = layer.querySelector('img');
-        image.addEventListener('load', schedulePaint, events);
-        const title = layer.querySelector('.brand-history-title');
-        const mark = marks.find(mark => mark.dataset.meters === layer.dataset.meters);
-        return { layer, image, title, mark };
-      });
-      scene.append(content);
-      if (reduced) return;
+    function loadVideo() {
       video.addEventListener('loadeddata', () => {
         video.hidden = false;
         schedulePaint();
@@ -99,7 +108,7 @@ export function initBrandHistory(track) {
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        if (!slides.length) loadMedia();
+        if (!reduced && !video.hasAttribute('src')) loadVideo();
         window.addEventListener('scroll', schedulePaint, { ...events, passive: true });
       } else {
         window.removeEventListener('scroll', schedulePaint);
@@ -113,16 +122,20 @@ export function initBrandHistory(track) {
       observer.disconnect();
       controller.abort();
       cancelAnimationFrame(frame);
-      slides.forEach(({ layer }) => layer.remove());
+      slides.forEach(({ layer, title }) => {
+        layer.remove();
+        title?.remove();
+      });
+      introTitle.hidden = false;
+      copy.style.removeProperty('opacity');
       if (video.hasAttribute('src')) {
         video.removeAttribute('src');
         video.load();
       }
       video.hidden = true;
-      introTitle.style.removeProperty('opacity');
       showAltitude(0);
       ruler.style.removeProperty('--climb');
-      track.style.removeProperty('--history-steps');
+      ruler.style.removeProperty('opacity');
       track.classList.remove('is-scroll-story');
     };
   }
