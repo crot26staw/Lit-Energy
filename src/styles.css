@@ -985,6 +985,8 @@ section[id] { scroll-margin-top: calc(100 * var(--u)); }
   z-index: -1;
 }
 
+.brand-history-media video, .brand-history-slide { display: none; }
+
 .brand-history-media img {
   position: absolute;
   top: -.23%;
