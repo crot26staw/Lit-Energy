@@ -7,6 +7,7 @@ const stage = footer.querySelector('.flight-stage');
 const canvas = stage.querySelector('canvas');
 const ctx = canvas.getContext('2d');
 const startButton = footer.querySelector('.flight-start');
+const countdownText = footer.querySelector('.flight-countdown');
 const flyButton = stage.querySelector('.flight-input');
 const resetButton = stage.querySelector('.flight-reset');
 const scoreText = footer.querySelector('[data-flight-score]');
@@ -24,6 +25,7 @@ const lift = -0.43;
 const desktopScrollSpeed = 0.167;
 const secondsBetweenPortraitPipes = 1.6;
 const countdownSeconds = 3;
+const startLabelSeconds = 0.5;
 
 let phase = 'idle';
 let round = 0;
@@ -64,11 +66,11 @@ function loadArtwork() {
 function changePhase(next) {
   phase = next;
   footer.dataset.phase = next;
-  startButton.hidden = next !== 'idle' && next !== 'countdown';
-  startButton.disabled = next !== 'idle';
-  startButton.style.removeProperty('--progress');
+  startButton.hidden = next !== 'idle';
+  countdownText.hidden = next !== 'countdown';
+  countdownText.style.removeProperty('--progress');
   flyButton.hidden = next !== 'playing';
-  resetButton.disabled = next !== 'playing';
+  resetButton.disabled = next !== 'playing' && !(next === 'idle' && visible);
   if (next !== 'result' && result.open) result.close();
 }
 
@@ -148,14 +150,13 @@ async function begin() {
   y = 0.5;
   velocity = -0.20;
   countdown = 0;
+  countdownText.textContent = String(countdownSeconds);
   pipes = [];
   scoreText.textContent = '0';
   footer.dataset.scene = !portraitLayout.matches && round % 2 ? 'interior' : 'sky';
   changePhase('countdown');
   paint();
-  // Keep keyboard input in the footer during the countdown.
-  footer.focus({ preventScroll: true });
-  status.textContent = 'Приготовьтесь к полёту.';
+  status.textContent = 'Полёт начнётся через три секунды.';
   try {
     await loadArtwork();
   } catch {
@@ -173,10 +174,11 @@ function idle() {
   changePhase('idle');
   scoreText.textContent = '0';
   paint();
-  startButton.focus({ preventScroll: true });
+  status.textContent = '';
 }
 
 function finish() {
+  const focusGame = document.activeElement === flyButton || document.activeElement === footer;
   stopClock();
   changePhase('result');
   try {
@@ -190,7 +192,7 @@ function finish() {
   lastScore.hidden = score === best;
   status.textContent = 'Полёт окончен. Счёт ' + score + '. Ваш рекорд ' + best + '.';
   result.show();
-  replayButton.focus({ preventScroll: true });
+  if (focusGame) replayButton.focus({ preventScroll: true });
 }
 
 function addPipe() {
@@ -208,8 +210,10 @@ function launch() {
   ];
   while (pipes[pipes.length - 1].x < 1) addPipe();
   changePhase('playing');
-  flyButton.focus({ preventScroll: true });
-  status.textContent = 'Старт!';
+  if (document.activeElement === document.body || document.activeElement === footer) {
+    flyButton.focus({ preventScroll: true });
+  }
+  status.textContent = 'Начало!';
 }
 
 // Two small circles follow the head and body. The transparent sprite corners and jet flame are clear.
@@ -254,11 +258,13 @@ function tick(time) {
   const dt = Math.min((time - (lastTime ?? time)) / 1000, 0.25);
   lastTime = time;
   if (phase === 'countdown') {
-    if (countdown >= countdownSeconds) {
+    countdown += dt;
+    if (countdown >= countdownSeconds + startLabelSeconds) {
       launch();
     } else {
-      countdown = Math.min(countdown + dt, countdownSeconds);
-      startButton.style.setProperty('--progress', countdown / countdownSeconds * 100 + '%');
+      const label = countdown < countdownSeconds ? String(countdownSeconds - Math.floor(countdown)) : 'Начало';
+      if (countdownText.textContent !== label) countdownText.textContent = label;
+      countdownText.style.setProperty('--progress', Math.min(1, countdown / countdownSeconds) * 100 + '%');
     }
   } else if (phase === 'playing') {
     // Limit each simulation step so a slow frame cannot skip a collision.
@@ -273,11 +279,27 @@ function flap() {
   if (phase === 'playing') velocity = lift;
 }
 
-startButton.addEventListener('click', begin);
+function restart() {
+  footer.focus({ preventScroll: true });
+  if (visible) {
+    begin();
+  } else {
+    idle();
+    footer.scrollIntoView({ block: 'start', behavior: 'instant' });
+    syncPinnedState();
+  }
+}
+
+function dismiss() {
+  idle();
+  if (visible) startButton.focus({ preventScroll: true });
+}
+
 footer.addEventListener('pointerdown', () => footer.classList.add('using-pointer'), { capture: true });
-resetButton.addEventListener('click', begin);
-replayButton.addEventListener('click', begin);
-result.querySelector('.flight-close').addEventListener('click', idle);
+startButton.addEventListener('click', restart);
+resetButton.addEventListener('click', restart);
+replayButton.addEventListener('click', restart);
+result.querySelector('.flight-close').addEventListener('click', dismiss);
 flyButton.addEventListener('pointerdown', event => {
   if (event.isPrimary && event.button === 0) flap();
 });
@@ -294,18 +316,35 @@ footer.addEventListener('keydown', event => {
   footer.classList.remove('using-pointer');
   if (event.key === 'Escape' && phase !== 'idle') {
     event.preventDefault();
-    idle();
+    dismiss();
   }
 });
-new ResizeObserver(resize).observe(stage);
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
+function syncPinnedState() {
+  // The screen is 100dvh tall. Its top reaches zero when the sticky hold begins.
+  const inFullView = Math.abs(footer.getBoundingClientRect().top) < 1;
+  if (visible === inFullView) return;
+  visible = inFullView;
   if (visible) {
-    loadArtwork().catch(() => {});
-    schedule();
+    if (phase === 'idle') begin();
+    else schedule();
   } else {
     stopClock();
+    if (phase === 'countdown') idle();
   }
+}
+
+new ResizeObserver(() => {
+  resize();
+  syncPinnedState();
+}).observe(stage);
+new IntersectionObserver(entries => {
+  if (entries[entries.length - 1].isIntersecting) {
+    loadArtwork().catch(() => {});
+    window.addEventListener('scroll', syncPinnedState, { passive: true });
+  } else {
+    window.removeEventListener('scroll', syncPinnedState);
+  }
+  syncPinnedState();
 }).observe(stage);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) stopClock();

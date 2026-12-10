@@ -2,6 +2,7 @@ import './styles.css';
 import './inner-page.css';
 import './homepage-sections.css';
 import './home-responsive.css';
+import './hero-mobile.css';
 import { initBrandHistory } from './brand-history.js';
 import './section-carousels.js';
 import './footer-game.js';
@@ -18,7 +19,10 @@ initBrandHistory(brandHistory);
 const retailMap = document.getElementById('retail-map');
 const retailGlobe = retailMap.querySelector('.retail-globe');
 const gameFooter = document.getElementById('footer-game');
-const slides = [...carousel.querySelectorAll('[data-slide]')];
+const allSlides = [...carousel.querySelectorAll('[data-slide]')];
+const mobileBanners = window.matchMedia('(max-width: 600px)');
+const availableSlides = () => allSlides.filter(slide => mobileBanners.matches || !slide.hasAttribute('data-mobile-only'));
+let slides = availableSlides();
 const indicators = [...carousel.querySelectorAll('[data-slide-index]')];
 const status = carousel.querySelector('[data-carousel-status]');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -31,7 +35,7 @@ const autoplayProgress = new Animation(new KeyframeEffect(progressFill, [
   { transform: 'scaleX(1)' },
 ], autoplayDelay), document.timeline);
 const compactLayout = window.matchMedia('(max-width: 1023px)');
-let currentSlide = compactLayout.matches ? slides.findIndex(slide => slide.classList.contains('pickles')) : 0;
+let currentSlide = 0;
 slides.forEach((slide, index) => {
   slide.hidden = index !== currentSlide;
   if (slide.hidden) indicators[index].removeAttribute('aria-current');
@@ -72,6 +76,22 @@ function scheduleAutoplay() {
   autoplayProgress.cancel();
   if (canAutoplay()) autoplayProgress.play();
 }
+
+mobileBanners.addEventListener('change', () => {
+  finishTransition?.();
+  slides = availableSlides();
+  if (currentSlide >= slides.length) {
+    allSlides[currentSlide].hidden = true;
+    indicators[currentSlide].removeAttribute('aria-current');
+    currentSlide = 0;
+    slides[0].hidden = false;
+    indicators[0].setAttribute('aria-current', 'true');
+    indicators[0].append(progressFill);
+    status.textContent = '';
+  }
+  if (carouselVisible) preloadNeighbors();
+  scheduleAutoplay();
+});
 
 function showSlide(index, automatic = false) {
   const nextSlide = (index + slides.length) % slides.length;

@@ -7,7 +7,7 @@ const categories = {
   },
   energy: {
     page: 'catalog.html', name: 'Энергетики', size: '450 мл', benefit: 'Тонизирующий напиток для активного дня',
-    photo: 'products/energy-berries.webp', compactPhoto: 'products/energy-compact.webp',
+    photo: 'products/energy-berries.webp',
   },
   lemonades: {
     page: 'lemonades.html', name: 'Лимонады', size: '330 мл', benefit: 'Газированный лимонад',

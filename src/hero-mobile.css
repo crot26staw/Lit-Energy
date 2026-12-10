@@ -1,0 +1,169 @@
+.hero-mobile-break, .loyalty-steps li > span { display: none; }
+@media (width > 600px) {
+  .hero [data-mobile-only] { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero { height: clamp(165vw, 100svh, 200vw); container-type: size; }
+  .hero-pagination { bottom: 0; gap: calc(4 * var(--h)); }
+  .hero-pagination button { height: calc(26 * var(--h)); }
+  .hero-pagination button::after { height: calc(2 * var(--h)); }
+  .pickles::before { position: absolute; inset: 0 0 auto; height: 22.22%; content: ""; z-index: 1; pointer-events: none; background: linear-gradient(rgb(0 0 0 / 25%), transparent); }
+  .pickles-copy { bottom: calc(38 * var(--h)); }
+  .pickles .flavor-label { width: calc(179 * var(--h)); height: calc(52 * var(--h)); padding-left: var(--gutter); font-size: calc(42 * var(--h)); background-image: url("./assets/hero/pickles-label-mobile.svg"); }
+  .pickles-copy h2 { font-size: calc(60 * var(--h)); line-height: calc(52 * var(--h)); letter-spacing: 0; }
+  .pickles-copy h2 a > span + span { font-size: calc(82 * var(--h)); line-height: calc(68 * var(--h)); }
+  .pickles .retailer-badge { --u: calc(.5565 * var(--h)); --badge-art: url("./assets/hero/retailer-mobile.svg"); top: calc(102 * var(--h)); }
+  .pickles .retailer-badge span {
+    backdrop-filter: blur(calc(10.37 * var(--h)));
+    clip-path: polygon(9.3% 0, 100% 0, 100% 76.7%, 90.5% 100%, 0 100%, 0 23.3%);
+  }
+  .hero-slides {
+    /* Keep the artwork and type proportional on shorter phone screens. */
+    --m: min(var(--h), calc(100cqh / 720));
+    touch-action: pan-y pinch-zoom;
+  }
+  .hero-mobile-break { display: initial; }
+  .hero-wide-break { display: none; }
+  .hero .hero-button {
+    --cut: calc(10 * var(--m));
+    --button-width: calc(131 * var(--m));
+    height: calc(48 * var(--m));
+    background: white;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+    font-size: calc(18 * var(--m));
+    letter-spacing: .04em;
+    padding-bottom: calc(2 * var(--m));
+  }
+  .hero-slide:not(.loyalty) .hero-background {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-position: center;
+    object-fit: cover;
+  }
+  .hero-slide:not(.loyalty) .hero-shade, .loyalty .hero-shade {
+    height: 29.167%;
+    background: linear-gradient(transparent, rgb(0 0 0 / 60%) 79.759%);
+  }
+
+  .loyalty-light {
+    inset: 0 0 auto;
+    width: 100%;
+    height: 50%;
+    background: url('./assets/hero/mobile/loyalty-light.svg') calc(-268 * var(--h)) calc(-298 * var(--h)) / calc(1026 * var(--h)) auto no-repeat;
+  }
+  .loyalty-light::after, .ggsel::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(160 * var(--m));
+    background: linear-gradient(to top, transparent, rgb(0 0 0 / 25%) 80%);
+  }
+  .loyalty-light img, .loyalty-side-light { display: none; }
+  .loyalty-portrait {
+    inset: auto calc(-51 * var(--m)) 36.25% auto;
+    width: calc(283 * var(--m));
+    height: calc(263 * var(--m));
+    transform: none;
+  }
+  .loyalty-title {
+    inset: calc(70 * var(--h)) auto auto var(--gutter);
+    font-size: calc(52 * var(--m));
+    line-height: calc(48 * var(--m));
+  }
+  .loyalty-title span + span { font-size: calc(62 * var(--m)); line-height: calc(52 * var(--m)); letter-spacing: normal; }
+  .loyalty-button { inset: calc(70 * var(--h) + 120 * var(--m)) auto auto var(--gutter); }
+  .loyalty-sticker {
+    inset: auto auto calc(257 * var(--m)) var(--gutter);
+    width: calc(119.43 * var(--m));
+    transform: none;
+  }
+  .loyalty-steps {
+    inset: auto var(--gutter) calc(42 * var(--m));
+    grid-template-columns: 1fr;
+    gap: calc(4 * var(--m));
+  }
+  .loyalty-steps li { position: relative; }
+  .loyalty-steps img { width: 100%; height: calc(64 * var(--m)); aspect-ratio: auto; object-fit: cover; object-position: right; border-radius: calc(8 * var(--m)); }
+  .loyalty-steps li > span {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: calc(16 * var(--m));
+    transform: translateY(-50%);
+    font: italic 700 calc(20 * var(--m))/1 var(--display);
+    text-transform: uppercase;
+  }
+  .loyalty-steps li:last-child { color: var(--ink); }
+
+  .gta { background: linear-gradient(90deg, #2d2d72, #56266c); }
+  .hero-slide.gta .gta-background {
+    top: 29.58%;
+    height: 55.42%;
+    clip-path: polygon(0 11.53%, 100% 3.04%, 100% 95.69%, 0 91.48%);
+  }
+  .gta-panel, .gta-exclusive, .gta-steps, .gta-ggsel, .gta-pina, .gta-colada { display: none; }
+  .gta-title {
+    inset: calc(70 * var(--h) - 2 * var(--m)) auto auto calc(var(--gutter) - 3.5 * var(--m));
+    width: calc(324 * var(--m));
+    height: calc(186 * var(--m));
+    background: url('./assets/hero/mobile/gta-lockup.webp') left top / contain no-repeat;
+  }
+  .gta-title > span { position: absolute; clip-path: inset(50%); }
+  .gta-actions { inset: auto var(--gutter) calc(42 * var(--m)); gap: calc(8 * var(--m)); }
+  .gta-actions .hero-button { width: auto; flex: 1; background: #ff80b4; }
+
+  .hero-slide.jeland .jeland-background { height: 88%; object-fit: cover; object-position: center bottom; }
+  .jeland-partners, .garlic .retailer-badge { display: none; }
+  .jeland .hero-shade-top { height: 29.167%; background: linear-gradient(to top, transparent, rgb(0 0 0 / 44%) 79.759%); }
+  .jeland-copy, .ggsel-copy, .tycoon-title { inset-inline: var(--gutter); text-align: center; }
+  .jeland-copy { top: auto; bottom: calc(62 * var(--m)); }
+  .jeland-exclusive {
+    margin-inline: auto;
+    width: calc(235 * var(--m));
+    height: calc(30 * var(--m));
+    gap: calc(6 * var(--m));
+    font-size: calc(19.72 * var(--m));
+  }
+  .jeland-exclusive img { width: calc(121.5 * var(--m)); }
+  .jeland-copy h2, .tycoon-title { font-size: calc(52 * var(--m)); line-height: .84; }
+  .jeland-copy h2 { margin-top: calc(20 * var(--m)); }
+
+  .ggsel::before { z-index: 1; height: 42.5%; background: linear-gradient(to top, transparent, rgb(0 0 0 / 60%) 79.759%); pointer-events: none; }
+  .ggsel-copy { top: calc(70 * var(--h) + 13 * var(--m)); bottom: auto; z-index: 1; }
+  .ggsel-partners { --u: calc(.457 * var(--m)); height: calc(32 * var(--m)); gap: calc(27 * var(--u)); justify-content: center; }
+  .ggsel-partners img:nth-child(4) { margin-left: calc(-21 * var(--u)); }
+  .ggsel-copy h2 { margin-top: calc(12 * var(--m)); font-size: calc(72 * var(--m)); line-height: .84; }
+  .hero-slide.tycoon .hero-shade { height: 37.64%; background: linear-gradient(transparent, rgb(0 0 0 / 66%) 79.759%); }
+  .tycoon-shade { display: block; inset: 0 0 auto; width: 100%; height: 24%; transform: none; background: linear-gradient(to top, transparent, rgb(0 0 0 / 33%) 79.759%); }
+  .tycoon-title { top: auto; bottom: calc(53 * var(--m)); }
+
+  .garlic { background: #eba8dc; }
+  .hero-slide.garlic .garlic-background { inset: auto 0 0; height: 62.22%; }
+  .garlic::before { inset: 37.78% 0 auto; height: 20.7%; background: linear-gradient(#eba8dc, transparent); }
+  .garlic::after { content: ""; position: absolute; inset: auto 0 0; height: 29.167%; pointer-events: none; background: linear-gradient(transparent, rgb(0 0 0 / 60%) 79.759%); }
+  .garlic-copy { inset: calc(70 * var(--h) + 8 * var(--m)) var(--gutter) calc(42 * var(--m)); pointer-events: none; }
+  .garlic .flavor-label {
+    width: calc(190.5 * var(--m)); height: calc(51 * var(--m));
+    padding-left: calc(17.4 * var(--m)); margin-bottom: calc(3.35 * var(--m));
+    background: #ffbff6;
+    clip-path: polygon(5% 0, 100% 0, 94.8% 100%, 0 100%);
+    font-size: calc(44.54 * var(--m));
+  }
+  .garlic .hero-title { font-size: calc(61.38 * var(--m)); line-height: .89; }
+  .garlic-subtitle { margin-top: calc(13.3 * var(--m)); font-size: calc(29.21 * var(--m)); }
+  .garlic-button { position: absolute; bottom: 0; left: 0; margin: 0; pointer-events: auto; }
+
+  .raffle { background: #010202; }
+  .raffle > * { position: absolute; }
+  .raffle-scene { inset: 10.4% 0 auto; }
+  .raffle-scene > :not(.raffle-road) { position: absolute; }
+  .raffle-road { width: 100%; aspect-ratio: 360 / 350; }
+  .raffle-title { top: 16.85%; left: 3.2%; width: 91.17%; }
+  .raffle-title img { width: 100%; }
+  .raffle-car { top: 33.44%; left: 0; width: 69.58%; }
+  .raffle-sticker { top: 37.2%; left: 67.92%; width: 22.7%; }
+  .raffle-prizes { top: 54.44%; left: 50%; width: min(91.67%, calc(330 * var(--m))); transform: translateX(-50%); }
+  .raffle-button { bottom: calc(58 * var(--m)); left: 50%; transform: translateX(-50%); }
+}

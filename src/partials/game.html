@@ -1,53 +1,56 @@
-<footer class="flight-footer" id="footer-game" data-phase="idle" aria-labelledby="flight-title" tabindex="-1">
-  <h2 class="visually-hidden" id="flight-title">Игра «Полёт Литвина»</h2>
-  <p class="visually-hidden" id="flight-rules">Пролетай между трубами. За каждую пройденную пару даётся очко. Клик, касание, пробел или стрелка вверх поднимают Литвина. Escape завершает попытку.</p>
-  <div class="flight-background" aria-hidden="true">
-    <img src="./src/assets/game/interior.png" alt="" loading="lazy" />
-    <img class="flight-sky" src="./src/assets/game/sky.png" alt="" loading="lazy" />
-  </div>
-  <div class="flight-stage">
-    <canvas aria-hidden="true"></canvas>
-    <button class="flight-input" type="button" aria-label="Взлететь" aria-describedby="flight-rules" hidden></button>
-    <div class="flight-hud">
-      <div class="flight-tools">
-        <span class="flight-hint"><span class="flight-click-hint">Кликай, чтобы лететь</span><span class="flight-touch-hint">Тапай, чтобы лететь</span></span>
-        <button class="flight-reset" type="button" aria-label="Начать полёт заново" disabled></button>
+<div class="flight-track">
+  <footer class="flight-footer" id="footer-game" data-phase="idle" aria-labelledby="flight-title" tabindex="-1">
+    <h2 class="visually-hidden" id="flight-title">Игра «Полёт Литвина»</h2>
+    <p class="visually-hidden" id="flight-rules">Пролетай между трубами. За каждую пройденную пару даётся очко. Клик, касание, пробел или стрелка вверх поднимают Литвина. Escape завершает попытку.</p>
+    <div class="flight-background" aria-hidden="true">
+      <img src="./src/assets/game/interior.png" alt="" loading="lazy" />
+      <img class="flight-sky" src="./src/assets/game/sky.png" alt="" loading="lazy" />
+    </div>
+    <div class="flight-stage">
+      <canvas aria-hidden="true"></canvas>
+      <button class="flight-input" type="button" aria-label="Взлететь" aria-describedby="flight-rules" hidden></button>
+      <div class="flight-hud">
+        <div class="flight-tools">
+          <span class="flight-hint"><span class="flight-click-hint">Кликай, чтобы лететь</span><span class="flight-touch-hint">Тапай, чтобы лететь</span></span>
+          <button class="flight-reset" type="button" aria-label="Начать полёт заново" disabled></button>
+        </div>
+        <div class="flight-score"><span>Счёт</span><strong data-flight-score>0</strong></div>
       </div>
-      <div class="flight-score"><span>Счёт</span><strong data-flight-score>0</strong></div>
     </div>
-  </div>
-  <div class="flight-veil" aria-hidden="true"></div>
-  <div class="flight-signature">
-    <div class="flight-brand">
-      <div class="flight-legal">
-        <a href="https://disk.yandex.ru/d/U2XdpcVuZuB-3g" data-roll>Публичная оферта</a>
-        <a href="https://litenergy.ru/privacypolicy" data-roll>Политика конфиденциальности</a>
+    <div class="flight-veil" aria-hidden="true"></div>
+    <div class="flight-signature">
+      <div class="flight-brand">
+        <div class="flight-legal">
+          <a href="https://disk.yandex.ru/d/U2XdpcVuZuB-3g" data-roll>Публичная оферта</a>
+          <a href="https://litenergy.ru/privacypolicy" data-roll>Политика конфиденциальности</a>
+        </div>
+        <img src="./src/assets/game/wordmark.svg" alt="Lit Energy" width="496" height="163" />
       </div>
-      <img src="./src/assets/game/wordmark.svg" alt="Lit Energy" width="496" height="163" />
+      <div class="flight-contacts">
+        <address>
+          <a href="tel:+79362683326" data-roll>+7 (936) 268 33 26</a>
+          <a href="mailto:help@litenergy.ru" data-roll>help@litenergy.ru</a>
+          <a href="https://litenergy.ru/partners" data-roll>Стать партнёром</a>
+        </address>
+        <span>От Литвина</span>
+      </div>
     </div>
-    <div class="flight-contacts">
-      <address>
-        <a href="tel:+79362683326" data-roll>+7 (936) 268 33 26</a>
-        <a href="mailto:help@litenergy.ru" data-roll>help@litenergy.ru</a>
-        <a href="https://litenergy.ru/partners" data-roll>Стать партнёром</a>
-      </address>
-      <span>От Литвина</span>
+    <div class="flight-launch">
+      <button class="flight-ring flight-start" type="button" aria-describedby="flight-rules">Начать игру</button>
+      <span class="flight-ring flight-countdown" aria-hidden="true" hidden>3</span>
     </div>
-  </div>
-  <div class="flight-launch">
-    <button class="flight-start" type="button" aria-describedby="flight-rules" data-roll>Начать игру</button>
-  </div>
-  <dialog class="flight-result" aria-labelledby="flight-result-title">
-    <button class="flight-close" type="button" aria-label="Закрыть результат"></button>
-    <h3 id="flight-result-title">Ваш рекорд:<strong data-flight-best>0</strong></h3>
-    <button class="flight-replay" type="button"><img src="./src/assets/game/replay.svg" alt="" width="28" height="28" /><span data-roll>Начать заново</span></button>
-    <p class="flight-last" hidden></p>
-    <p class="flight-invite">Продолжите играть<br />в приложении</p>
-    <picture class="flight-phone">
-      <source media="(max-width: 1023px) and (orientation: portrait)" srcset="./src/assets/game/phone-compact.webp" />
-      <img src="./src/assets/game/phone.png" alt="" width="346" height="317" loading="lazy" />
-    </picture>
-    <a class="flight-app" href="https://t.me/litpromo_bot?start=start" data-roll>Перейти в приложение</a>
-  </dialog>
-  <p class="visually-hidden" role="status" data-flight-status></p>
-</footer>
+    <dialog class="flight-result" aria-labelledby="flight-result-title">
+      <button class="flight-close" type="button" aria-label="Закрыть результат"></button>
+      <h3 id="flight-result-title">Ваш рекорд:<strong data-flight-best>0</strong></h3>
+      <button class="flight-replay" type="button"><img src="./src/assets/game/replay.svg" alt="" width="28" height="28" /><span data-roll>Начать заново</span></button>
+      <p class="flight-last" hidden></p>
+      <p class="flight-invite">Продолжите играть<br />в приложении</p>
+      <picture class="flight-phone">
+        <source media="(max-width: 1023px) and (orientation: portrait)" srcset="./src/assets/game/phone-compact.webp" />
+        <img src="./src/assets/game/phone.png" alt="" width="346" height="317" loading="lazy" />
+      </picture>
+      <a class="flight-app" href="https://t.me/litpromo_bot?start=start" data-roll>Перейти в приложение</a>
+    </dialog>
+    <p class="visually-hidden" role="status" data-flight-status></p>
+  </footer>
+</div>

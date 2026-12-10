@@ -16,20 +16,46 @@
           <article class="hero-slide loyalty" aria-label="Новый формат лояльности" data-slide>
             <div class="loyalty-light" aria-hidden="true"><img src="./src/assets/hero/loyalty-upper-light.svg" alt="" /></div>
             <img class="loyalty-side-light" src="./src/assets/hero/loyalty-side-light.svg" alt="" />
-            <div class="loyalty-portrait"><img src="./src/assets/hero/loyalty-portrait.webp" alt="" fetchpriority="high" /></div>
+            <div class="loyalty-portrait">
+              <picture>
+                <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/loyalty-portrait.webp" />
+                <img src="./src/assets/hero/loyalty-portrait.webp" alt="" fetchpriority="high" />
+              </picture>
+            </div>
             <div class="hero-shade" aria-hidden="true"></div>
             <h2 class="hero-title loyalty-title"><span>Новый формат</span><span>лояльности</span></h2>
             <img class="loyalty-sticker" src="./src/assets/hero/mobile-app-sticker.svg" alt="Мобильное приложение" width="328" height="88" />
             <a class="hero-button loyalty-button" href="https://t.me/litpromo_bot?start=start" data-roll>Забрать призы</a>
             <ol class="loyalty-steps">
-              <li><img src="./src/assets/hero/loyalty-buy.png" alt="Покупай продукцию Lit Energy" width="1512" height="418" /></li>
-              <li><img src="./src/assets/hero/loyalty-tasks.png" alt="Выполняй задания" width="1512" height="418" /></li>
-              <li><img src="./src/assets/hero/loyalty-prizes.png" alt="Обменяй баллы на ценные призы" width="1512" height="418" /></li>
+              <li>
+                <picture>
+                  <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/buy.webp" />
+                  <img src="./src/assets/hero/loyalty-buy.png" alt="Покупай продукцию Lit Energy" width="1512" height="418" />
+                </picture>
+                <span aria-hidden="true">Покупай продукцию<br />Lit Energy</span>
+              </li>
+              <li>
+                <picture>
+                  <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/tasks.webp" />
+                  <img src="./src/assets/hero/loyalty-tasks.png" alt="Выполняй задания" width="1512" height="418" />
+                </picture>
+                <span aria-hidden="true">Выполняй задания</span>
+              </li>
+              <li>
+                <picture>
+                  <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/prizes.webp" />
+                  <img src="./src/assets/hero/loyalty-prizes.png" alt="Обменяй баллы на ценные призы" width="1512" height="418" />
+                </picture>
+                <span aria-hidden="true">Обменяй<br />на ценные призы</span>
+              </li>
             </ol>
           </article>
 
           <article class="hero-slide gta" aria-label="Дарим GTA VI за покупку Пина Колады" data-slide hidden>
-            <img class="hero-background gta-background" src="./src/assets/hero/gta-background.webp" alt="" loading="lazy" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/gta.webp" />
+              <img class="hero-background gta-background" src="./src/assets/hero/gta-background.webp" alt="" loading="lazy" />
+            </picture>
             <div class="hero-shade" aria-hidden="true"></div>
             <img class="gta-panel" src="./src/assets/hero/gta-panel.svg" alt="" width="1426" height="1426" />
             <img class="gta-exclusive" src="./src/assets/hero/gta-samokat-sticker.svg" alt="Эксклюзивно в Самокате" width="350" height="45" />
@@ -52,7 +78,10 @@
           </article>
 
           <article class="hero-slide jeland" aria-label="Розыгрыш Jeland J6 и тренировки за лимонад" data-slide hidden>
-            <img class="hero-background jeland-background" src="./src/assets/hero/jeland-background.webp" alt="" loading="lazy" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/jeland.webp" />
+              <img class="hero-background jeland-background" src="./src/assets/hero/jeland-background.webp" alt="" loading="lazy" />
+            </picture>
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="hero-shade-top" aria-hidden="true"></div>
             <div class="jeland-partners" role="img" aria-label="Lit Energy и Шанхай Дрэгонс">
@@ -64,12 +93,15 @@
             </div>
             <div class="jeland-copy">
               <div class="jeland-exclusive">Эксклюзивно в <img src="./src/assets/hero/samokat.svg" alt="Самокате" width="256" height="41" /></div>
-              <h2 class="hero-title"><a href="https://litenergy.ru/lit_shadragons" data-roll>Розыгрыш&nbsp; Jeland J6&nbsp; и<br />тренировки за лимонад</a></h2>
+              <h2 class="hero-title"><a href="https://litenergy.ru/lit_shadragons" data-roll>Розыгрыш&nbsp; Jeland J6<br class="hero-mobile-break" /> и<br class="hero-wide-break" /> тренировки<br class="hero-mobile-break" /> за лимонад</a></h2>
             </div>
           </article>
 
           <article class="hero-slide ggsel" aria-label="Залетай за призами" data-slide hidden>
-            <img class="hero-background ggsel-background" src="./src/assets/hero/ggsel-background.webp" alt="" loading="lazy" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/ggsel.webp" />
+              <img class="hero-background ggsel-background" src="./src/assets/hero/ggsel-background.webp" alt="" loading="lazy" />
+            </picture>
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="ggsel-copy">
               <div class="ggsel-partners">
@@ -78,12 +110,15 @@
                 <img src="./src/assets/hero/ggsel-collab.svg" alt="" width="38" height="51" />
                 <img src="./src/assets/hero/play-lit.svg" alt="Play Lit" width="177" height="50" />
               </div>
-              <h2 class="hero-title"><a href="#app" data-roll>Залетай за призами</a></h2>
+              <h2 class="hero-title"><a href="#app" data-roll>Залетай<br class="hero-mobile-break" /> за призами</a></h2>
             </div>
           </article>
 
           <article class="hero-slide tycoon" aria-label="Lit Energy Lemonade Tycoon" data-slide hidden>
-            <img class="hero-background tycoon-background" src="./src/assets/hero/tycoon-background.webp" alt="" loading="lazy" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/tycoon.webp" />
+              <img class="hero-background tycoon-background" src="./src/assets/hero/tycoon-background.webp" alt="" loading="lazy" />
+            </picture>
             <div class="hero-shade" aria-hidden="true"></div>
             <div class="tycoon-shade" aria-hidden="true"></div>
             <h2 class="hero-title tycoon-title"><a href="https://www.roblox.com/games/134664097643026" data-roll>Залетай&nbsp; в Lit Energy<br />Lemonade Tycoon</a></h2>
@@ -103,7 +138,10 @@
           </article>
 
           <article class="hero-slide garlic" aria-label="Новый вкус — молодой чеснок с укропом" data-slide hidden>
-            <img class="hero-background garlic-background" src="./src/assets/hero/garlic-background.webp" alt="" loading="lazy" />
+            <picture>
+              <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/garlic.webp" />
+              <img class="hero-background garlic-background" src="./src/assets/hero/garlic-background.webp" alt="" loading="lazy" />
+            </picture>
             <div class="garlic-copy">
               <p class="flavor-label">Новый вкус</p>
               <h2 class="hero-title">Молодой чеснок<br />с укропом</h2>
@@ -114,6 +152,17 @@
               <span>Эксклюзивно<br />в Пятерочке</span>
               <img src="./src/assets/hero/pyaterochka.png" alt="" width="399" height="400" loading="lazy" />
             </div>
+          </article>
+
+          <article class="hero-slide raffle" aria-label="Розыгрыш 100 призов" data-slide data-mobile-only hidden>
+            <div class="raffle-scene">
+              <img class="raffle-road" src="./src/assets/hero/mobile/raffle-road.webp" alt="" loading="lazy" />
+              <h2 class="hero-title raffle-title"><img src="./src/assets/hero/mobile/raffle-title.svg" alt="100 призов" loading="lazy" /></h2>
+              <img class="raffle-car" src="./src/assets/hero/mobile/raffle-car.webp" alt="" loading="lazy" />
+              <img class="raffle-sticker" src="./src/assets/hero/mobile/raffle-sticker.svg" alt="Розыгрыш" loading="lazy" />
+            </div>
+            <img class="raffle-prizes" src="./src/assets/hero/mobile/raffle-prizes.webp" alt="Среди призов — смартфоны, ноутбуки, наушники, планшеты, игровые приставки и умные очки" loading="lazy" />
+            <a class="hero-button raffle-button" href="https://litenergy.ru/app" data-roll>Подробнее</a>
           </article>
         </div>
 
@@ -138,6 +187,7 @@
           <button type="button" aria-label="Lit Energy Lemonade Tycoon" aria-controls="hero-slides" data-slide-index="4"></button>
           <button type="button" aria-label="Малосольные огурчики" aria-controls="hero-slides" data-slide-index="5"></button>
           <button type="button" aria-label="Молодой чеснок с укропом" aria-controls="hero-slides" data-slide-index="6"></button>
+          <button type="button" aria-label="Розыгрыш 100 призов" aria-controls="hero-slides" data-slide-index="7" data-mobile-only></button>
         </div>
         <p class="visually-hidden" aria-live="polite" aria-atomic="true" data-carousel-status></p>
       </section>
@@ -158,10 +208,7 @@
           </li>
           <li>
             <a class="product-card" href="./catalog.html">
-              <picture>
-                <source media="(max-width: 1023px)" srcset="./src/assets/products/energy-compact.webp" />
-                <img src="./src/assets/products/energy-berries.webp" alt="" width="1024" height="1024" loading="lazy" />
-              </picture>
+              <img src="./src/assets/products/energy-berries.webp" alt="" width="1254" height="1254" loading="lazy" />
               <span class="product-card-label">
                 <span class="product-name"><span>Энергетики</span></span>
                 <span class="product-count">11 вкусов</span>
@@ -307,7 +354,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait people-portrait--framed">
-                  <img src="./src/assets/community/people/ravshan.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/ravshan.webp" />
+                    <img src="./src/assets/community/people/ravshan.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -326,7 +376,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait people-portrait--bulkin" style="--portrait-top: 100">
-                  <img src="./src/assets/community/people/bulkin.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/bulkin.webp" />
+                    <img src="./src/assets/community/people/bulkin.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -346,7 +399,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait" style="--portrait-top: -142">
-                  <img src="./src/assets/community/people/steel.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/steel.webp" />
+                    <img src="./src/assets/community/people/steel.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -367,7 +423,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait" style="--portrait-top: -78">
-                  <img src="./src/assets/community/people/svanidze.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/svanidze.webp" />
+                    <img src="./src/assets/community/people/svanidze.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -383,7 +442,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait" style="--portrait-top: -78">
-                  <img src="./src/assets/community/people/oev.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/oev.webp" />
+                    <img src="./src/assets/community/people/oev.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -399,7 +461,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait people-portrait--framed">
-                  <img src="./src/assets/community/people/ziyaev.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/ziyaev.webp" />
+                    <img src="./src/assets/community/people/ziyaev.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -415,7 +480,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait people-portrait--framed">
-                  <img src="./src/assets/community/people/nabiev.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/nabiev.webp" />
+                    <img src="./src/assets/community/people/nabiev.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -431,7 +499,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait" style="--portrait-top: -30">
-                  <img src="./src/assets/community/people/badaev.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/badaev.webp" />
+                    <img src="./src/assets/community/people/badaev.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -447,7 +518,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait people-portrait--framed">
-                  <img src="./src/assets/community/people/giryaev.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/giryaev.webp" />
+                    <img src="./src/assets/community/people/giryaev.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -463,7 +537,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait" style="--portrait-top: 11">
-                  <img src="./src/assets/community/people/mokaev.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/mokaev.webp" />
+                    <img src="./src/assets/community/people/mokaev.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -479,7 +556,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait people-portrait--framed">
-                  <img src="./src/assets/community/people/amagaev.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/amagaev.webp" />
+                    <img src="./src/assets/community/people/amagaev.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -495,7 +575,10 @@
             <div class="people-portrait-frame">
               <div class="people-portrait-motion">
                 <div class="people-portrait people-portrait--framed">
-                  <img src="./src/assets/community/people/arutyunyan.webp" alt="" loading="lazy" />
+                  <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/arutyunyan.webp" />
+                    <img src="./src/assets/community/people/arutyunyan.webp" alt="" loading="lazy" />
+                  </picture>
                 </div>
               </div>
             </div>
@@ -509,6 +592,7 @@
               <div class="people-portrait-motion">
                 <div class="people-portrait people-portrait--framed">
                   <picture>
+                    <source media="(max-width: 600px)" srcset="./src/assets/community/people/mobile/warrior-path.webp" />
                     <source media="(max-width: 1023px)" srcset="./src/assets/community/people/warrior-path-compact.webp" />
                     <img src="./src/assets/community/people/warrior-path.webp" alt="" loading="lazy" />
                   </picture>
@@ -597,10 +681,9 @@
                 <img src="./src/assets/records/football.png" alt="Футбольное поле на платформе в небе" loading="lazy" />
               </div>
             </figure>
-            <figure class="record-photo record-photo--mountains" style="--slot: 1">
+            <figure class="record-photo" style="--slot: 1">
               <div class="record-photo-frame">
-                <img src="./src/assets/records/mountains.png" alt="" loading="lazy" />
-                <img src="./src/assets/records/climber.png" alt="Альпинист с флагом Lit Energy на вершине" loading="lazy" />
+                <img src="./src/assets/records/summit-flag.webp" alt="Альпинист с флагом Lit Energy на вершине" width="2048" height="1152" loading="lazy" />
               </div>
             </figure>
           </div>

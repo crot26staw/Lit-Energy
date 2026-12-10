@@ -4,6 +4,7 @@ const clamp = value => Math.max(0, Math.min(1, value));
 
 export function initBrandHistory(track) {
   const scene = track.querySelector('.brand-history');
+  const instruments = scene.querySelector('.brand-history-instruments');
   const video = scene.querySelector('video');
   const strip = scene.querySelector('.brand-history-strip');
   const opening = strip.querySelector('.brand-history-opening');
@@ -39,6 +40,7 @@ export function initBrandHistory(track) {
       return { layer, altitude, mark, title };
     });
     let frame = 0;
+    let fieldProgress = reduced ? 1 : 0;
     let lastAltitude = -1;
     let activeTitle = introTitle;
     strip.append(content);
@@ -58,26 +60,32 @@ export function initBrandHistory(track) {
 
     function paint() {
       frame = 0;
-      const viewportHeight = scene.getBoundingClientRect().height;
+      const viewportHeight = instruments.clientHeight;
+      const sceneHeight = scene.getBoundingClientRect().height;
       const stripHeight = strip.getBoundingClientRect().height;
       const stripSize = `${stripHeight}px`;
       if (track.style.getPropertyValue('--history-strip-height') !== stripSize) {
         track.style.setProperty('--history-strip-height', stripSize);
       }
       const bounds = track.getBoundingClientRect();
-      const videoTravel = Math.max(0, bounds.height - stripHeight);
+      const sceneTravel = bounds.height - viewportHeight;
+      const photoDistance = stripHeight - sceneHeight;
+      const videoTravel = Math.max(0, sceneTravel - photoDistance);
       const scrolled = Math.max(0, -bounds.top);
+      // Keep the frame in place without a viewport-attached layer that Safari tints.
+      scene.style.transform = `translateY(${Math.min(scrolled, sceneTravel)}px)`;
       // Photos sit above the video. Move the strip down as the page scrolls down.
-      const photoTravel = Math.min(stripHeight - viewportHeight, Math.max(0, scrolled - videoTravel));
+      const photoTravel = Math.min(photoDistance, Math.max(0, scrolled - videoTravel));
       strip.style.transform = `translateY(${photoTravel}px)`;
 
-      let fieldProgress = reduced ? 1 : 0;
-      if (!video.hidden) {
-        const time = clamp(scrolled / Math.max(1, videoTravel)) * (video.duration - 1 / 48);
-        if (!video.seeking && Math.abs(time - video.currentTime) > 1 / 48) video.currentTime = time;
+      if (!video.hidden && !video.seeking) {
+        // Sync the clouds and instruments to the settled frame before the next seek.
         // The edit dissolves into the football field between 6.75 and 7.25 seconds.
-        fieldProgress = clamp((time - 6.75) / 0.5);
+        fieldProgress = clamp((video.currentTime - 6.75) / 0.5);
+        const time = clamp(scrolled / Math.max(1, videoTravel)) * (video.duration - 1 / 48);
+        if (Math.abs(time - video.currentTime) > 1 / 48) video.currentTime = time;
       }
+      opening.style.setProperty('--field-progress', fieldProgress);
 
       let meters = Number(fieldMark.dataset.meters) * fieldProgress;
       let climb = (1 - fieldMark.offsetTop / ruler.clientHeight) * fieldProgress;
@@ -86,7 +94,7 @@ export function initBrandHistory(track) {
       let titleOpacity = Math.abs(1 - 2 * fieldProgress);
       // Hold the exact reading while a photo fills the screen.
       const hold = viewportHeight * 0.1;
-      let entered = photoTravel;
+      let entered = photoTravel - instruments.offsetTop;
       slides.forEach(({ layer, altitude, mark, title }) => {
         const distanceToCenter = viewportHeight / 2 - entered;
         if (distanceToCenter <= 0) nextTitle = title;
@@ -128,6 +136,7 @@ export function initBrandHistory(track) {
     const layout = new ResizeObserver(schedulePaint);
     paint();
     layout.observe(strip);
+    layout.observe(instruments);
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         if (!reduced && !video.hasAttribute('src')) loadVideo();
@@ -162,6 +171,8 @@ export function initBrandHistory(track) {
       ruler.style.removeProperty('--climb');
       ruler.style.removeProperty('opacity');
       strip.style.removeProperty('transform');
+      scene.style.removeProperty('transform');
+      opening.style.removeProperty('--field-progress');
       track.style.removeProperty('--history-strip-height');
       track.classList.remove('is-scroll-story');
     };
