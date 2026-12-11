@@ -29,7 +29,9 @@ export function initBrandHistory(track) {
   const reading = scene.querySelector('.brand-history-counter .visually-hidden');
   const mobile = matchMedia('(max-width: 600px)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const nativeTimeline = CSS.supports('view-timeline', '--history block')
+  const nativePin = CSS.supports('position-anchor', '--history-pin') && CSS.supports('top', 'anchor(top)');
+  const nativePhotos = CSS.supports('view-timeline', '--history block')
+    && CSS.supports('view-timeline-inset', '0px')
     && CSS.supports('animation-timeline', '--history')
     && CSS.supports('animation-range', 'contain 0px contain 1px');
   let unmount;
@@ -66,7 +68,8 @@ export function initBrandHistory(track) {
     strip.append(content);
     track.classList.add('is-scroll-story');
     track.classList.toggle('has-still-opening', reduced);
-    track.classList.toggle('has-scroll-timeline', nativeTimeline);
+    track.classList.toggle('has-native-pin', nativePin);
+    track.classList.toggle('has-scroll-timeline', nativePhotos);
 
     function showAltitude(meters) {
       if (meters === lastAltitude) return;
@@ -103,7 +106,8 @@ export function initBrandHistory(track) {
       }
     }
 
-    function paint(now = performance.now()) {
+    function paint() {
+      const now = performance.now();
       frame = 0;
       if (needsMeasure) {
         measure();
@@ -112,11 +116,7 @@ export function initBrandHistory(track) {
       const trackTop = track.getBoundingClientRect().top;
       const scrolled = Math.max(0, -trackTop);
       const photoTravel = Math.min(photoDistance, Math.max(0, scrolled - videoTravel));
-      if (!nativeTimeline) {
-        const anchorTravel = Math.min(scrolled, videoTravel + photoDistance);
-        anchor.style.transform = `translateY(${anchorTravel}px)`;
-        strip.style.transform = `translateY(${photoTravel}px)`;
-      }
+      if (!nativePhotos) strip.style.transform = `translateY(${photoTravel}px)`;
 
       if (film && nearby) {
         const target = clamp(scrolled / Math.max(1, videoTravel)) * lastAscentFrame;
@@ -175,6 +175,12 @@ export function initBrandHistory(track) {
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
+    function onScroll() {
+      if (nativePhotos) return schedulePaint();
+      cancelAnimationFrame(frame);
+      paint();
+    }
+
     const layout = new ResizeObserver(() => {
       needsMeasure = true;
       schedulePaint();
@@ -182,19 +188,19 @@ export function initBrandHistory(track) {
     paint();
     layout.observe(strip);
     layout.observe(instruments);
-    const observer = new IntersectionObserver(([entry]) => {
-      nearby = entry.isIntersecting;
+    const observer = new IntersectionObserver(entries => {
+      nearby = entries[entries.length - 1].isIntersecting;
       if (nearby) {
         for (const { image } of slides) {
           if (image.loading === 'eager') continue;
           image.loading = 'eager';
           image.decode().catch(() => {});
         }
-        window.addEventListener('scroll', schedulePaint, { ...events, passive: true });
+        window.addEventListener('scroll', onScroll, { ...events, passive: true });
       } else {
         film?.suspend();
         position = null;
-        window.removeEventListener('scroll', schedulePaint);
+        window.removeEventListener('scroll', onScroll);
       }
       schedulePaint();
     }, { rootMargin: '1600px 0px' });
@@ -220,12 +226,11 @@ export function initBrandHistory(track) {
       copy.style.removeProperty('opacity');
       showAltitude(0);
       ruler.style.removeProperty('--climb');
-      anchor.style.removeProperty('transform');
       strip.style.removeProperty('transform');
       opening.style.removeProperty('--field-progress');
       track.style.removeProperty('--history-strip-height');
       track.style.removeProperty('--history-screen-height');
-      track.classList.remove('is-scroll-story', 'has-scroll-timeline', 'has-still-opening');
+      track.classList.remove('is-scroll-story', 'has-native-pin', 'has-scroll-timeline', 'has-still-opening');
     };
   }
 

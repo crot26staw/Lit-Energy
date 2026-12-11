@@ -247,9 +247,15 @@
     height: calc(100lvh + var(--history-pin-travel));
   }
   .is-scroll-story .brand-history-anchor {
-    /* Keep the artwork in the scrolling page so Safari can draw it behind its bars. */
-    position: relative; height: 100lvh;
-    pointer-events: none;
+    position: sticky; top: 0; height: 100lvh; pointer-events: none;
+  }
+  /* Keep the artwork in the page behind Safari's bars while the empty marker sticks. */
+  .has-native-pin .brand-history-pin {
+    position: sticky; top: 0; width: 1px; height: 100lvh;
+    anchor-name: --history-pin; pointer-events: none;
+  }
+  .has-native-pin .brand-history-anchor {
+    position: absolute; position-anchor: --history-pin; inset: anchor(top) 0 auto;
   }
   .is-scroll-story .brand-history {
     position: absolute; inset: calc(0px - var(--history-bleed-top)) 0 auto;
@@ -265,20 +271,18 @@
   .is-scroll-story .brand-history-strip {
     position: absolute; inset: auto 0 0; display: flex; flex-direction: column-reverse;
   }
-  .is-scroll-story.has-scroll-timeline { view-timeline: --history block; }
-  .has-scroll-timeline .brand-history-anchor, .has-scroll-timeline .brand-history-strip {
-    animation: history-scroll-shift auto linear both;
-    animation-timeline: --history;
-    animation-range: contain 0px contain var(--history-pin-travel);
+  .is-scroll-story.has-scroll-timeline {
+    view-timeline: --history block;
+    view-timeline-inset: 0;
   }
-  .has-scroll-timeline .brand-history-anchor { --history-shift: var(--history-pin-travel); }
   .has-scroll-timeline .brand-history-strip {
-    --history-shift: var(--history-photo-travel);
-    animation-range-start: contain var(--history-video-travel);
+    animation: history-photo-scroll auto linear both;
+    animation-timeline: --history;
+    animation-range: contain var(--history-video-travel) contain var(--history-pin-travel);
   }
-  @keyframes history-scroll-shift {
+  @keyframes history-photo-scroll {
     from { transform: translateY(0); }
-    to { transform: translateY(var(--history-shift)); }
+    to { transform: translateY(var(--history-photo-travel)); }
   }
   .is-scroll-story .brand-history-opening {
     position: relative; height: var(--history-scene-height); overflow: hidden; isolation: isolate;
