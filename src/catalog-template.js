@@ -3,7 +3,7 @@ import products from './catalog-products.json' with { type: 'json' };
 const categories = {
   chips: {
     page: 'chips.html', name: 'Чипсы', size: '120 г', benefit: 'Рифлёные картофельные чипсы',
-    photo: 'products/chips-pickles.webp', compactPhoto: 'catalog/chips.webp',
+    photo: 'products/chips-pickles.webp',
   },
   energy: {
     page: 'catalog.html', name: 'Энергетики', size: '450 мл', benefit: 'Тонизирующий напиток для активного дня',
@@ -58,10 +58,9 @@ function flavorButton({ id, name }, index) {
 }
 
 function categoryLink(key) {
-  const { page, name, photo, compactPhoto } = categories[key];
+  const { page, name, photo } = categories[key];
   return `<a class="catalog-category catalog-category--${key}" href="./${page}">
     <picture class="catalog-category-photo">
-      ${compactPhoto ? `<source media="(max-width: 1023px)" srcset="${asset}/${compactPhoto}" />` : ''}
       <img class="catalog-category-layer" src="${asset}/${photo}" alt="" loading="lazy" />
     </picture>
     <span class="catalog-category-label"><span class="product-name"><span>${name}</span></span> <small>${products[key].length} вкусов</small></span>

@@ -489,6 +489,16 @@
     margin-block: calc(-64 * var(--catalog-unit)) calc(-48 * var(--catalog-unit));
   }
 
+  /* Match the visible packaging and account for each category's transparent padding. */
+  #lemonades .catalog-can {
+    width: calc(392 * var(--catalog-unit));
+    margin-block: calc(3 * var(--catalog-unit)) calc(-17 * var(--catalog-unit));
+  }
+  #chips .catalog-can {
+    width: calc(378 * var(--catalog-unit));
+    margin-block: calc(6 * var(--catalog-unit)) calc(-4 * var(--catalog-unit));
+  }
+
   .catalog-info {
     --closed-panel-height: calc(234 * var(--catalog-unit));
     --panel-height: var(--closed-panel-height);
