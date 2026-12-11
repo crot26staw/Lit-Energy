@@ -1,15 +1,10 @@
-const sheets = import.meta.glob('./assets/history/ascent/*.webp', {
+const sheets = import.meta.glob('./assets/history/{ascent,ascent-wide}/*.webp', {
   eager: true,
   import: 'default',
   query: '?url',
 });
-const urls = Object.keys(sheets).sort().map(path => sheets[path]);
-// Four 720 × 1280 frames take about 14 MiB of decoded pixels per full sheet.
 const columns = 2;
-const framesPerSheet = 4;
 const maxDownloads = 4;
-// The last sheet contains just the final frame of the 24 fps edit.
-export const lastAscentFrame = (urls.length - 1) * framesPerSheet;
 
 async function decodeSheet(blob) {
   if (typeof createImageBitmap === 'function') {
@@ -36,9 +31,15 @@ function releaseImage(image) {
   else image.removeAttribute('src');
 }
 
-export function createAscentFrames(canvas, onReady, signal) {
+export function createAscentFrames(canvas, mobile, onReady, signal) {
+  canvas.width = mobile ? 720 : 1920;
+  canvas.height = mobile ? 1280 : 1080;
   const context = canvas.getContext('2d', { alpha: false });
   if (!context) return null;
+  const folder = mobile ? './assets/history/ascent/' : './assets/history/ascent-wide/';
+  const urls = Object.keys(sheets).filter(path => path.startsWith(folder)).sort().map(path => sheets[path]);
+  // Two landscape frames or four portrait frames keep each decoded sheet around 14–16 MiB.
+  const framesPerSheet = mobile ? 4 : 2;
   const cache = urls.map((url, index) => ({ url, index, failures: 0 }));
   const end = cache.length - 1;
   let center = -1;
@@ -138,5 +139,6 @@ export function createAscentFrames(canvas, onReady, signal) {
     canvas.hidden = true;
   }, { once: true });
 
-  return { draw, suspend };
+  // Both edits end with a single frame on the last sheet.
+  return { draw, suspend, lastFrame: end * framesPerSheet };
 }

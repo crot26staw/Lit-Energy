@@ -76,21 +76,6 @@
   .app-qr { width: calc(168 * var(--h)); height: calc(164 * var(--h)); }
   .app-download-button { width: calc(220 * var(--h)); height: calc(60 * var(--h)); font-size: calc(24 * var(--h)); }
 
-  .brand-history { height: calc(1320 * var(--h)); min-height: 0; aspect-ratio: auto; }
-  .brand-history-media img { inset: 0; height: 100%; object-fit: cover; }
-  .brand-history-media::before {
-    content: ""; position: absolute; inset: 0; z-index: 1;
-    background: radial-gradient(ellipse 50% 160% at center, transparent, rgb(23 23 23 / 25%));
-  }
-  .brand-history-media::after { height: 35%; }
-  .brand-history-copy { bottom: var(--gutter); left: var(--gutter); right: auto; }
-  .brand-history-title { font-size: var(--title-size); line-height: .9; gap: calc(16 * var(--h)); }
-  .brand-history-copy p, .brand-history-counter { display: none; }
-  .brand-history-ruler { inset: calc(157 * var(--h)) var(--gutter) calc(40 * var(--h)) auto; width: calc(100 * var(--h)); font-size: calc(20 * var(--h)); }
-  .brand-history-ruler li { grid-template-columns: 1fr calc(18 * var(--h)); gap: calc(12 * var(--h)); }
-  .brand-history-ruler::before { right: calc(8 * var(--h)); width: calc(2 * var(--h)); }
-  .brand-history-ruler li:nth-child(n) span { transform: none; }
-
   .people { height: calc(1669 * var(--h)); padding: 0; }
   .people-background { inset: 0; height: 100%; }
   .people-title { position: absolute; top: var(--section-gap); left: var(--gutter); right: var(--gutter); text-align: center; }
@@ -185,6 +170,53 @@
   .people-choices button:nth-child(14) { grid-area: 2 / 7; }
 }
 
+@media (min-width: 1024px) and (max-width: 1366px) and (orientation: portrait) {
+  #brand-history {
+    --h: calc(100vw / 768);
+    --gutter: calc(32 * var(--h));
+    --title-size: calc(104 * var(--h));
+  }
+}
+@media (max-width: 1023px), (max-width: 1366px) and (orientation: portrait) {
+  .brand-history { height: calc(1320 * var(--h)); min-height: 0; aspect-ratio: auto; }
+  .brand-history-media img { inset: 0; height: 100%; object-fit: cover; }
+  .brand-history-media::before {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse 50% 160% at center, transparent, rgb(23 23 23 / 25%));
+  }
+  .brand-history-media::after { height: 35%; }
+  .brand-history-copy { bottom: var(--gutter); left: var(--gutter); right: auto; }
+  .brand-history-title { font-size: var(--title-size); line-height: .9; gap: calc(16 * var(--h)); }
+  .brand-history-copy p, .brand-history-counter { display: none; }
+  .brand-history-ruler {
+    --ruler-line-inset: calc(8 * var(--h));
+    --ruler-line-width: calc(2 * var(--h));
+    inset: calc(157 * var(--h)) var(--gutter) calc(40 * var(--h)) auto; width: calc(100 * var(--h)); font-size: calc(20 * var(--h));
+  }
+  .brand-history-ruler li { grid-template-columns: 1fr calc(18 * var(--h)); gap: calc(12 * var(--h)); }
+  .brand-history-ruler li:nth-child(n) span { transform: none; }
+}
+@media (min-width: 1024px) {
+  .is-scroll-story .brand-history-counter { top: calc(130 * var(--u)); }
+}
+@media (width > 600px) and (orientation: landscape) {
+  .is-scroll-story .brand-history-media::after {
+    height: calc(53.17% - 15.3% * var(--field-progress, 0));
+    opacity: calc(1 - .78 * var(--field-progress, 0));
+  }
+}
+@media (width > 600px) and (orientation: portrait) {
+  #brand-history.is-scroll-story {
+    --history-photo-aspect: calc(768 / 1320);
+    --history-clouds: url("./assets/history/field-clouds-tablet.webp");
+    --history-cloud-ratio: 768 / 186;
+  }
+  .is-scroll-story .brand-history-media::after {
+    height: 35%;
+    opacity: calc(1 - .5 * var(--field-progress, 0));
+  }
+}
+
 @media (max-width: 600px) {
   /* Keep the hidden header out of Safari's status-bar backdrop. */
   .home-page .site-header.is-scrolled-down:not(:has(:focus-visible)) { transform: none; opacity: 0; }
@@ -234,70 +266,13 @@
   .brand-history-ruler li:nth-child(3) { top: 73.4%; }
 
   #brand-history.is-scroll-story {
-    /* Extend the artwork under Safari's bars while the instruments stay in the viewport. */
-    --history-bleed-top: max(env(safe-area-inset-top, 0px), calc(100lvh - 100svh));
-    --history-scene-height: calc(var(--history-bleed-top) + 100lvh);
-    --history-video-travel: 250svh;
-    --history-photo-height: max(var(--history-scene-height), 200vw);
-    --history-photo-travel: calc(var(--history-strip-height, var(--history-scene-height)) - var(--history-scene-height));
-    --history-pin-travel: calc(var(--history-video-travel) + var(--history-photo-travel));
-    position: relative; overflow: clip; scroll-margin-top: 0;
-    height: calc(100lvh + var(--history-pin-travel));
+    --history-photo-aspect: .5;
+    --history-cloud-width: 100%;
+    --history-clouds: url("./assets/history/football-clouds.webp");
+    --history-cloud-ratio: 360 / 191;
   }
-  .is-scroll-story .brand-history-anchor {
-    position: sticky; top: 0; height: 100lvh;
-    pointer-events: none;
-  }
-  .is-scroll-story .brand-history {
-    position: absolute; inset: calc(0px - var(--history-bleed-top)) 0 auto;
-    height: var(--history-scene-height); overflow: clip;
-    background: transparent;
-  }
-  .is-scroll-story .brand-history-instruments {
-    position: absolute; inset: var(--history-bleed-top) env(safe-area-inset-right, 0px) auto env(safe-area-inset-left, 0px);
-    height: 100dvh;
-    z-index: 2; pointer-events: none;
-  }
-  .is-scroll-story .brand-history-instruments > * { margin-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
-  .is-scroll-story .brand-history-strip {
-    position: absolute; inset: auto 0 0; display: flex; flex-direction: column-reverse;
-  }
-  .is-scroll-story.has-scroll-timeline { view-timeline: --history block; }
-  .has-scroll-timeline .brand-history-strip {
-    animation: history-scroll-shift auto linear both;
-    animation-timeline: --history;
-    animation-range: contain var(--history-video-travel) contain var(--history-pin-travel);
-  }
-  @keyframes history-scroll-shift {
-    from { transform: translateY(0); }
-    to { transform: translateY(var(--history-photo-travel)); }
-  }
-  .is-scroll-story .brand-history-opening {
-    position: relative; height: var(--history-scene-height); overflow: hidden; isolation: isolate;
-  }
-  .is-scroll-story .brand-history-opening::after {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto;
-    aspect-ratio: 360 / 191;
-    background: url("./assets/history/football-clouds.webp") center / 100% 100% no-repeat;
-    opacity: var(--field-progress, 0);
-    pointer-events: none;
-  }
-  #brand-history.has-still-opening { --history-video-travel: 0px; }
-  .is-scroll-story .brand-history-media canvas,
-  .brand-history-slide img {
-    display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  }
-  .is-scroll-story .brand-history-slide { display: block; position: relative; height: var(--history-photo-height); }
-  .brand-history-slide[data-meters="8848"] { height: calc(var(--history-photo-height) * 800 / 720); }
+  .is-scroll-story .brand-history-slide[data-meters="8848"] { height: calc(var(--history-photo-height) * 800 / 720); }
   .is-scroll-story .brand-history-copy { right: calc(52 * var(--h)); }
-  .is-scroll-story .brand-history-ruler::after {
-    content: ""; position: absolute; inset: 0 calc(8 * var(--h)) 0 auto; width: calc(2 * var(--h));
-    background: var(--turquoise); transform: scaleY(var(--climb, 0)); transform-origin: bottom;
-  }
-  .brand-history-ruler .is-reached::after { background: var(--turquoise); }
-  .is-scroll-story .brand-history-reading .is-significant { color: var(--ink); }
 
   .people { height: auto; }
   .people-background { height: calc(999 * var(--h)); }

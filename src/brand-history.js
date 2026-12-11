@@ -1,9 +1,6 @@
-import { createAscentFrames, lastAscentFrame } from './ascent-frames.js';
+import { createAscentFrames } from './ascent-frames.js';
 
 const clamp = value => Math.max(0, Math.min(1, value));
-// The can reveals the football field between frames 169 and 177 of the mobile edit.
-const fieldRevealStart = 169;
-const fieldRevealEnd = 177;
 const catchUpTimeMs = 80;
 const maxFramesPerMs = 4 * 24 / 1000;
 
@@ -16,8 +13,6 @@ export function initBrandHistory(track) {
   const opening = strip.querySelector('.brand-history-opening');
   const poster = opening.querySelector('img');
   const openingAlt = poster.alt;
-  const fieldPoster = opening.querySelector('[data-field-poster]');
-  const fieldPosterMedia = fieldPoster.media;
   const template = scene.querySelector('template');
   const copy = scene.querySelector('.brand-history-copy');
   const introTitle = copy.querySelector('#brand-history-title');
@@ -28,6 +23,7 @@ export function initBrandHistory(track) {
   const digits = [...scene.querySelectorAll('.brand-history-reading span')].slice(0, -1);
   const reading = scene.querySelector('.brand-history-counter .visually-hidden');
   const mobile = matchMedia('(max-width: 600px)');
+  const portrait = matchMedia('(orientation: portrait)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const nativeTimeline = CSS.supports('view-timeline', '--history block')
     && CSS.supports('animation-timeline', '--history')
@@ -35,13 +31,19 @@ export function initBrandHistory(track) {
   let unmount;
 
   function mount() {
+    const narrow = mobile.matches;
+    const fieldPoster = opening.querySelector(narrow ? '[data-field-poster="mobile"]' : '[data-field-poster="wide"]');
+    const fieldPosterMedia = fieldPoster.media;
+    // The camera clears the can later in the landscape edit.
+    const fieldRevealStart = narrow ? 169 : 172;
+    const fieldRevealEnd = narrow ? 177 : 184;
     const controller = new AbortController();
     const events = { signal: controller.signal };
     let frame = 0;
-    const film = reducedMotion.matches ? null : createAscentFrames(canvas, schedulePaint, controller.signal);
+    const film = reducedMotion.matches ? null : createAscentFrames(canvas, narrow, schedulePaint, controller.signal);
     const reduced = !film;
     if (reduced) {
-      fieldPoster.media = mobile.media;
+      fieldPoster.media = 'all';
       poster.alt = 'Футбольное поле с игроками в небе';
     }
     const content = template.content.cloneNode(true);
@@ -58,6 +60,9 @@ export function initBrandHistory(track) {
     let nearby = false;
     let position = null;
     let lastPaint = 0;
+    let wasPortrait = portrait.matches;
+    let pinnedVideoProgress = null;
+    let pinnedPhotoProgress = 0;
     let fieldProgress = reduced ? 1 : 0;
     let lastAltitude = -1;
     let activeTitle = introTitle;
@@ -101,17 +106,30 @@ export function initBrandHistory(track) {
 
     function paint(now = performance.now()) {
       frame = 0;
-      if (needsMeasure) {
+      const rotated = !narrow && wasPortrait !== portrait.matches;
+      wasPortrait = portrait.matches;
+      if (needsMeasure || rotated) {
         measure();
         needsMeasure = false;
       }
-      const trackTop = track.getBoundingClientRect().top;
+      let trackTop = track.getBoundingClientRect().top;
+      // Rotating a tablet also reflows every section above this one.
+      if (rotated && pinnedVideoProgress !== null) {
+        const distance = pinnedVideoProgress * videoTravel + pinnedPhotoProgress * photoDistance;
+        window.scrollBy({ top: trackTop + distance, behavior: 'instant' });
+        trackTop = track.getBoundingClientRect().top;
+      }
       const scrolled = Math.max(0, -trackTop);
       const photoTravel = Math.min(photoDistance, Math.max(0, scrolled - videoTravel));
+      if (!narrow) {
+        const pinned = trackTop <= 1 && scrolled <= videoTravel + photoDistance + 1;
+        pinnedVideoProgress = pinned ? clamp(scrolled / Math.max(1, videoTravel)) : null;
+        pinnedPhotoProgress = photoTravel / Math.max(1, photoDistance);
+      }
       if (!nativeTimeline) strip.style.transform = `translateY(${photoTravel}px)`;
 
       if (film && nearby) {
-        const target = clamp(scrolled / Math.max(1, videoTravel)) * lastAscentFrame;
+        const target = clamp(scrolled / Math.max(1, videoTravel)) * film.lastFrame;
         let nextPosition = target;
         if (position !== null && trackTop < viewportHeight && photoTravel < viewportHeight + topInset) {
           // A swipe sets a destination. Finish the movement between scroll events
@@ -125,7 +143,7 @@ export function initBrandHistory(track) {
         const requested = Math.round(nextPosition);
         const { shown, waiting } = film.draw(requested);
         const useFieldPoster = requested >= fieldRevealEnd && shown < fieldRevealStart;
-        const media = useFieldPoster ? mobile.media : fieldPosterMedia;
+        const media = useFieldPoster ? 'all' : fieldPosterMedia;
         if (fieldPoster.media !== media) fieldPoster.media = media;
         const usePoster = shown === 0 || useFieldPoster;
         if (canvas.hidden !== usePoster) canvas.hidden = usePoster;
@@ -174,8 +192,8 @@ export function initBrandHistory(track) {
     paint();
     layout.observe(strip);
     layout.observe(instruments);
-    const observer = new IntersectionObserver(([entry]) => {
-      nearby = entry.isIntersecting;
+    const observer = new IntersectionObserver(entries => {
+      nearby = entries[entries.length - 1].isIntersecting;
       if (nearby) {
         for (const { image } of slides) {
           if (image.loading === 'eager') continue;
@@ -221,7 +239,7 @@ export function initBrandHistory(track) {
 
   function updateLayout() {
     unmount?.();
-    unmount = mobile.matches ? mount() : undefined;
+    unmount = mount();
   }
   mobile.addEventListener('change', updateLayout);
   reducedMotion.addEventListener('change', updateLayout);

@@ -303,9 +303,10 @@
               <div class="brand-history-opening">
                 <div class="brand-history-media">
                   <picture>
-                    <source data-field-poster media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./src/assets/history/ascent-last-frame.webp" width="720" height="1280" />
+                    <source data-field-poster="mobile" media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="./src/assets/history/ascent-last-frame.webp" width="720" height="1280" />
+                    <source data-field-poster="wide" media="(prefers-reduced-motion: reduce)" srcset="./src/assets/history/ascent-wide/96.webp" width="1920" height="1080" />
                     <source media="(max-width: 600px)" srcset="./src/assets/history/ascent-first-frame.webp" width="720" height="1280" />
-                    <img src="./src/assets/history/ground.png" alt="Миша Литвин с банкой Lit Energy на фоне автомобилей" width="2752" height="1536" loading="lazy" />
+                    <img src="./src/assets/history/wide-first.webp" alt="Миша Литвин с банкой Lit Energy на фоне автомобилей" width="1920" height="1080" loading="lazy" />
                   </picture>
                   <canvas width="720" height="1280" hidden aria-hidden="true"></canvas>
                 </div>
@@ -313,11 +314,19 @@
             </div>
             <template id="brand-history-photos">
               <div class="brand-history-slide" data-meters="8848">
-                <img src="./src/assets/history/summit.webp" alt="Альпинист с флагом Lit Energy на вершине горы" width="720" height="1600" loading="lazy" />
+                <picture>
+                  <source media="(max-width: 600px)" srcset="./src/assets/history/summit.webp" width="720" height="1600" />
+                  <source media="(orientation: portrait)" srcset="./src/assets/history/summit-tablet.webp" width="1536" height="2640" />
+                  <img src="./src/assets/history/summit-wide.webp" alt="Альпинист с флагом Lit Energy на вершине горы" width="1920" height="1072" loading="lazy" />
+                </picture>
                 <h2 class="brand-history-title"><span>На вершине</span></h2>
               </div>
               <div class="brand-history-slide" data-meters="400000">
-                <img src="./src/assets/history/space.webp" alt="Ракета Lit Energy над Землёй" width="720" height="1440" loading="lazy" />
+                <picture>
+                  <source media="(max-width: 600px)" srcset="./src/assets/history/space.webp" width="720" height="1440" />
+                  <source media="(orientation: portrait)" srcset="./src/assets/history/space-tablet.webp" width="1536" height="2640" />
+                  <img src="./src/assets/history/space-wide.webp" alt="Ракета Lit Energy над Землёй" width="1920" height="1072" loading="lazy" />
+                </picture>
                 <h2 class="brand-history-title"><span>Первые</span><span class="section-accent">в космосе</span></h2>
               </div>
             </template>
