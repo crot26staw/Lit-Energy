@@ -234,23 +234,22 @@
   .brand-history-ruler li:nth-child(3) { top: 73.4%; }
 
   #brand-history.is-scroll-story {
-    /* Keep real image pixels beyond both edges, even with Safari's bars collapsed. */
-    --history-display-height: max(100lvh, var(--history-screen-height, 100lvh));
-    --history-bleed-top: max(env(safe-area-inset-top, 0px), calc(var(--history-display-height) - 100svh));
-    --history-scene-height: calc(var(--history-bleed-top) + var(--history-display-height));
+    /* Extend the artwork under Safari's bars while the instruments stay in the viewport. */
+    --history-bleed-top: max(env(safe-area-inset-top, 0px), calc(100lvh - 100svh));
+    --history-scene-height: calc(var(--history-bleed-top) + 100lvh);
     --history-video-travel: 250svh;
     --history-photo-height: max(var(--history-scene-height), 200vw);
     --history-photo-travel: calc(var(--history-strip-height, var(--history-scene-height)) - var(--history-scene-height));
     --history-pin-travel: calc(var(--history-video-travel) + var(--history-photo-travel));
-    position: relative; overflow: clip;
-    height: calc(var(--history-scene-height) + var(--history-pin-travel));
+    position: relative; overflow: clip; scroll-margin-top: 0;
+    height: calc(100lvh + var(--history-pin-travel));
   }
   .is-scroll-story .brand-history-anchor {
-    position: sticky; top: calc(0px - var(--history-bleed-top)); height: var(--history-scene-height);
+    position: sticky; top: 0; height: 100lvh;
     pointer-events: none;
   }
   .is-scroll-story .brand-history {
-    position: absolute; inset: 0 0 auto;
+    position: absolute; inset: calc(0px - var(--history-bleed-top)) 0 auto;
     height: var(--history-scene-height); overflow: clip;
     background: transparent;
   }
@@ -263,25 +262,15 @@
   .is-scroll-story .brand-history-strip {
     position: absolute; inset: auto 0 0; display: flex; flex-direction: column-reverse;
   }
-  /* Pin once the top of the artwork has scrolled under the system UI. */
-  .is-scroll-story.has-scroll-timeline {
-    view-timeline: --history block;
-    view-timeline-inset: calc(0px - var(--history-bleed-top)) 0;
-  }
-  .has-scroll-timeline .brand-history-anchor { display: contents; }
-  .has-scroll-timeline .brand-history, .has-scroll-timeline .brand-history-strip {
+  .is-scroll-story.has-scroll-timeline { view-timeline: --history block; }
+  .has-scroll-timeline .brand-history-strip {
     animation: history-scroll-shift auto linear both;
     animation-timeline: --history;
-    animation-range: contain 0px contain var(--history-pin-travel);
-  }
-  .has-scroll-timeline .brand-history { --history-shift: var(--history-pin-travel); }
-  .has-scroll-timeline .brand-history-strip {
-    --history-shift: var(--history-photo-travel);
-    animation-range-start: contain var(--history-video-travel);
+    animation-range: contain var(--history-video-travel) contain var(--history-pin-travel);
   }
   @keyframes history-scroll-shift {
     from { transform: translateY(0); }
-    to { transform: translateY(var(--history-shift)); }
+    to { transform: translateY(var(--history-photo-travel)); }
   }
   .is-scroll-story .brand-history-opening {
     position: relative; height: var(--history-scene-height); overflow: hidden; isolation: isolate;
@@ -295,10 +284,8 @@
     opacity: var(--field-progress, 0);
     pointer-events: none;
   }
-  @media (prefers-reduced-motion: reduce) {
-    #brand-history.is-scroll-story { --history-video-travel: 0px; }
-  }
-  .is-scroll-story .brand-history-media video,
+  #brand-history.has-still-opening { --history-video-travel: 0px; }
+  .is-scroll-story .brand-history-media canvas,
   .brand-history-slide img {
     display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   }

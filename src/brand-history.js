@@ -1,19 +1,23 @@
-import videoUrl from './assets/history/ascent-mobile.mp4?url';
+import { createAscentFrames, lastAscentFrame } from './ascent-frames.js';
 
 const clamp = value => Math.max(0, Math.min(1, value));
-const frameDuration = 1 / 24;
 // The can reveals the football field between frames 169 and 177 of the mobile edit.
-const fieldRevealStart = 169 * frameDuration;
-const fieldRevealEnd = 177 * frameDuration;
+const fieldRevealStart = 169;
+const fieldRevealEnd = 177;
+const catchUpTimeMs = 80;
+const maxFramesPerMs = 4 * 24 / 1000;
 
 export function initBrandHistory(track) {
   const scene = track.querySelector('.brand-history');
+  const anchor = scene.parentElement;
   const instruments = scene.querySelector('.brand-history-instruments');
-  const video = scene.querySelector('video');
+  const canvas = scene.querySelector('canvas');
   const strip = scene.querySelector('.brand-history-strip');
   const opening = strip.querySelector('.brand-history-opening');
   const poster = opening.querySelector('img');
   const openingAlt = poster.alt;
+  const fieldPoster = opening.querySelector('[data-field-poster]');
+  const fieldPosterMedia = fieldPoster.media;
   const template = scene.querySelector('template');
   const copy = scene.querySelector('.brand-history-copy');
   const introTitle = copy.querySelector('#brand-history-title');
@@ -31,10 +35,15 @@ export function initBrandHistory(track) {
   let unmount;
 
   function mount() {
-    const reduced = reducedMotion.matches;
-    if (reduced) poster.alt = 'Футбольное поле с игроками в небе';
     const controller = new AbortController();
     const events = { signal: controller.signal };
+    let frame = 0;
+    const film = reducedMotion.matches ? null : createAscentFrames(canvas, schedulePaint, controller.signal);
+    const reduced = !film;
+    if (reduced) {
+      fieldPoster.media = mobile.media;
+      poster.alt = 'Футбольное поле с игроками в небе';
+    }
     const content = template.content.cloneNode(true);
     const slides = [...content.children].map(layer => {
       const altitude = Number(layer.dataset.meters);
@@ -44,9 +53,11 @@ export function initBrandHistory(track) {
         title.hidden = true;
         copy.append(title);
       }
-      return { layer, altitude, mark, title };
+      return { layer, altitude, mark, title, image: layer.querySelector('img') };
     });
-    let frame = 0;
+    let nearby = false;
+    let position = null;
+    let lastPaint = 0;
     let fieldProgress = reduced ? 1 : 0;
     let lastAltitude = -1;
     let activeTitle = introTitle;
@@ -54,6 +65,7 @@ export function initBrandHistory(track) {
     let viewportHeight, topInset, photoDistance, videoTravel, fieldTick;
     strip.append(content);
     track.classList.add('is-scroll-story');
+    track.classList.toggle('has-still-opening', reduced);
     track.classList.toggle('has-scroll-timeline', nativeTimeline);
 
     function showAltitude(meters) {
@@ -69,13 +81,6 @@ export function initBrandHistory(track) {
     }
 
     function measure() {
-      // Safari's layout viewport can exclude both system bars, even at 100lvh.
-      // Use the screen bounds only for a full-width phone window.
-      if (screen.width === document.documentElement.clientWidth) {
-        track.style.setProperty('--history-screen-height', `${screen.height}px`);
-      } else {
-        track.style.removeProperty('--history-screen-height');
-      }
       viewportHeight = instruments.getBoundingClientRect().height;
       topInset = instruments.offsetTop;
       const stripHeight = strip.getBoundingClientRect().height;
@@ -85,7 +90,7 @@ export function initBrandHistory(track) {
       }
       const sceneHeight = scene.getBoundingClientRect().height;
       photoDistance = stripHeight - sceneHeight;
-      videoTravel = Math.max(0, track.getBoundingClientRect().height - sceneHeight - photoDistance);
+      videoTravel = Math.max(0, track.getBoundingClientRect().height - anchor.getBoundingClientRect().height - photoDistance);
       const rulerHeight = ruler.clientHeight;
       fieldTick = 1 - fieldMark.offsetTop / rulerHeight;
       for (const slide of slides) {
@@ -94,21 +99,41 @@ export function initBrandHistory(track) {
       }
     }
 
-    function paint() {
+    function paint(now = performance.now()) {
       frame = 0;
       if (needsMeasure) {
         measure();
         needsMeasure = false;
       }
-      const scrolled = Math.max(0, -track.getBoundingClientRect().top - topInset);
+      const trackTop = track.getBoundingClientRect().top;
+      const scrolled = Math.max(0, -trackTop);
       const photoTravel = Math.min(photoDistance, Math.max(0, scrolled - videoTravel));
       if (!nativeTimeline) strip.style.transform = `translateY(${photoTravel}px)`;
 
-      if (!video.hidden && !video.seeking) {
-        // Sync the clouds and instruments to the settled frame before the next seek.
-        fieldProgress = clamp((video.currentTime - fieldRevealStart) / (fieldRevealEnd - fieldRevealStart));
-        const time = clamp(scrolled / Math.max(1, videoTravel)) * (video.duration - frameDuration / 2);
-        if (Math.abs(time - video.currentTime) > frameDuration / 2) video.currentTime = time;
+      if (film && nearby) {
+        const target = clamp(scrolled / Math.max(1, videoTravel)) * lastAscentFrame;
+        let nextPosition = target;
+        if (position !== null && trackTop < viewportHeight && photoTravel < viewportHeight + topInset) {
+          // A swipe sets a destination. Finish the movement between scroll events
+          // using elapsed time so a 120 Hz screen moves at the same speed as 60 Hz.
+          const elapsed = Math.min(32, now - lastPaint);
+          const gap = target - position;
+          const step = Math.min(Math.abs(gap) * (1 - Math.exp(-elapsed / catchUpTimeMs)), elapsed * maxFramesPerMs);
+          if (Math.abs(gap) >= 0.5) nextPosition = position + Math.sign(gap) * step;
+        }
+        lastPaint = now;
+        const requested = Math.round(nextPosition);
+        const { shown, waiting } = film.draw(requested);
+        const useFieldPoster = requested >= fieldRevealEnd && shown < fieldRevealStart;
+        const media = useFieldPoster ? mobile.media : fieldPosterMedia;
+        if (fieldPoster.media !== media) fieldPoster.media = media;
+        const usePoster = shown === 0 || useFieldPoster;
+        if (canvas.hidden !== usePoster) canvas.hidden = usePoster;
+        fieldProgress = useFieldPoster ? 1 : clamp((shown - fieldRevealStart) / (fieldRevealEnd - fieldRevealStart));
+        if (!waiting) {
+          position = nextPosition;
+          if (position !== target) schedulePaint();
+        }
       }
       opening.style.setProperty('--field-progress', fieldProgress);
 
@@ -142,17 +167,6 @@ export function initBrandHistory(track) {
       if (!frame) frame = requestAnimationFrame(paint);
     }
 
-    function loadVideo() {
-      video.addEventListener('loadeddata', () => {
-        video.hidden = false;
-        schedulePaint();
-      }, events);
-      video.addEventListener('seeked', schedulePaint, events);
-      video.preload = 'auto';
-      video.src = videoUrl;
-      video.load();
-    }
-
     const layout = new ResizeObserver(() => {
       needsMeasure = true;
       schedulePaint();
@@ -161,14 +175,21 @@ export function initBrandHistory(track) {
     layout.observe(strip);
     layout.observe(instruments);
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        if (!reduced && !video.hasAttribute('src')) loadVideo();
+      nearby = entry.isIntersecting;
+      if (nearby) {
+        for (const { image } of slides) {
+          if (image.loading === 'eager') continue;
+          image.loading = 'eager';
+          image.decode().catch(() => {});
+        }
         window.addEventListener('scroll', schedulePaint, { ...events, passive: true });
       } else {
+        film?.suspend();
+        position = null;
         window.removeEventListener('scroll', schedulePaint);
       }
       schedulePaint();
-    }, { rootMargin: '100% 0px' });
+    }, { rootMargin: '1600px 0px' });
     observer.observe(track);
     window.addEventListener('resize', () => {
       needsMeasure = true;
@@ -186,20 +207,15 @@ export function initBrandHistory(track) {
       });
       introTitle.hidden = false;
       fieldTitle.hidden = true;
+      fieldPoster.media = fieldPosterMedia;
       poster.alt = openingAlt;
       copy.style.removeProperty('opacity');
-      if (video.hasAttribute('src')) {
-        video.removeAttribute('src');
-        video.load();
-      }
-      video.hidden = true;
       showAltitude(0);
       ruler.style.removeProperty('--climb');
       strip.style.removeProperty('transform');
       opening.style.removeProperty('--field-progress');
       track.style.removeProperty('--history-strip-height');
-      track.style.removeProperty('--history-screen-height');
-      track.classList.remove('is-scroll-story', 'has-scroll-timeline');
+      track.classList.remove('is-scroll-story', 'has-scroll-timeline', 'has-still-opening');
     };
   }
 
