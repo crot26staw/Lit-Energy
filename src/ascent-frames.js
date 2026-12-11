@@ -4,12 +4,21 @@ const sheets = import.meta.glob('./assets/history/ascent/*.webp', {
   query: '?url',
 });
 const urls = Object.keys(sheets).sort().map(path => sheets[path]);
-const columns = 4;
-const framesPerSheet = 8;
+// Four 720 × 1280 frames take about 14 MiB of decoded pixels per full sheet.
+const columns = 2;
+const framesPerSheet = 4;
+const maxDownloads = 4;
 // The last sheet contains just the final frame of the 24 fps edit.
 export const lastAscentFrame = (urls.length - 1) * framesPerSheet;
 
 async function decodeSheet(blob) {
+  if (typeof createImageBitmap === 'function') {
+    try {
+      return await createImageBitmap(blob);
+    } catch {
+      // Some browsers can decode WebP images only through an image element.
+    }
+  }
   const image = new Image();
   image.decoding = 'async';
   const url = URL.createObjectURL(blob);
@@ -20,6 +29,11 @@ async function decodeSheet(blob) {
   } finally {
     URL.revokeObjectURL(url);
   }
+}
+
+function releaseImage(image) {
+  if (image.close) image.close();
+  else image.removeAttribute('src');
 }
 
 export function createAscentFrames(canvas, onReady, signal) {
@@ -54,7 +68,7 @@ export function createAscentFrames(canvas, onReady, signal) {
           sheet.image = image;
           onReady();
         } else {
-          image.removeAttribute('src');
+          releaseImage(image);
         }
       }
     } catch {
@@ -74,7 +88,7 @@ export function createAscentFrames(canvas, onReady, signal) {
       if (sheet.loading || sheet.failures >= 2) continue;
       if (sheet.blob) {
         if (needsPixels(sheet.index) && !sheet.image) load(sheet);
-      } else if (downloads < 2) {
+      } else if (downloads < maxDownloads) {
         load(sheet);
       }
     }
@@ -87,7 +101,7 @@ export function createAscentFrames(canvas, onReady, signal) {
     center = index;
     for (const sheet of cache) {
       if (sheet.image && !needsPixels(sheet.index)) {
-        sheet.image.removeAttribute('src');
+        releaseImage(sheet.image);
         sheet.image = null;
       }
     }
