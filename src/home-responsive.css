@@ -234,9 +234,11 @@
   .brand-history-ruler li:nth-child(3) { top: 73.4%; }
 
   #brand-history.is-scroll-story {
-    /* Extend the artwork under Safari's bars while the instruments stay in the viewport. */
-    --history-bleed-top: max(env(safe-area-inset-top, 0px), calc(100lvh - 100svh));
-    --history-scene-height: calc(var(--history-bleed-top) + 100lvh);
+    /* Safari can exclude its controls even from lvh. Extend only the artwork. */
+    --history-toolbar-space: max(calc(100lvh - 100svh), calc(var(--history-screen-height, 100lvh) - 100lvh));
+    --history-bleed-top: max(env(safe-area-inset-top, 0px), var(--history-toolbar-space));
+    --history-bleed-bottom: max(env(safe-area-inset-bottom, 0px), var(--history-toolbar-space));
+    --history-scene-height: calc(var(--history-bleed-top) + 100lvh + var(--history-bleed-bottom));
     --history-video-travel: 250svh;
     --history-photo-height: max(var(--history-scene-height), 200vw);
     --history-photo-travel: calc(var(--history-strip-height, var(--history-scene-height)) - var(--history-scene-height));
@@ -245,7 +247,8 @@
     height: calc(100lvh + var(--history-pin-travel));
   }
   .is-scroll-story .brand-history-anchor {
-    position: sticky; top: 0; height: 100lvh;
+    /* Keep the artwork in the scrolling page so Safari can draw it behind its bars. */
+    position: relative; height: 100lvh;
     pointer-events: none;
   }
   .is-scroll-story .brand-history {
@@ -263,14 +266,19 @@
     position: absolute; inset: auto 0 0; display: flex; flex-direction: column-reverse;
   }
   .is-scroll-story.has-scroll-timeline { view-timeline: --history block; }
-  .has-scroll-timeline .brand-history-strip {
+  .has-scroll-timeline .brand-history-anchor, .has-scroll-timeline .brand-history-strip {
     animation: history-scroll-shift auto linear both;
     animation-timeline: --history;
-    animation-range: contain var(--history-video-travel) contain var(--history-pin-travel);
+    animation-range: contain 0px contain var(--history-pin-travel);
+  }
+  .has-scroll-timeline .brand-history-anchor { --history-shift: var(--history-pin-travel); }
+  .has-scroll-timeline .brand-history-strip {
+    --history-shift: var(--history-photo-travel);
+    animation-range-start: contain var(--history-video-travel);
   }
   @keyframes history-scroll-shift {
     from { transform: translateY(0); }
-    to { transform: translateY(var(--history-photo-travel)); }
+    to { transform: translateY(var(--history-shift)); }
   }
   .is-scroll-story .brand-history-opening {
     position: relative; height: var(--history-scene-height); overflow: hidden; isolation: isolate;

@@ -81,6 +81,10 @@ export function initBrandHistory(track) {
     }
 
     function measure() {
+      const screenHeight = screen.width === document.documentElement.clientWidth ? `${screen.height}px` : '';
+      if (track.style.getPropertyValue('--history-screen-height') !== screenHeight) {
+        track.style.setProperty('--history-screen-height', screenHeight);
+      }
       viewportHeight = instruments.getBoundingClientRect().height;
       topInset = instruments.offsetTop;
       const stripHeight = strip.getBoundingClientRect().height;
@@ -108,7 +112,11 @@ export function initBrandHistory(track) {
       const trackTop = track.getBoundingClientRect().top;
       const scrolled = Math.max(0, -trackTop);
       const photoTravel = Math.min(photoDistance, Math.max(0, scrolled - videoTravel));
-      if (!nativeTimeline) strip.style.transform = `translateY(${photoTravel}px)`;
+      if (!nativeTimeline) {
+        const anchorTravel = Math.min(scrolled, videoTravel + photoDistance);
+        anchor.style.transform = `translateY(${anchorTravel}px)`;
+        strip.style.transform = `translateY(${photoTravel}px)`;
+      }
 
       if (film && nearby) {
         const target = clamp(scrolled / Math.max(1, videoTravel)) * lastAscentFrame;
@@ -212,9 +220,11 @@ export function initBrandHistory(track) {
       copy.style.removeProperty('opacity');
       showAltitude(0);
       ruler.style.removeProperty('--climb');
+      anchor.style.removeProperty('transform');
       strip.style.removeProperty('transform');
       opening.style.removeProperty('--field-progress');
       track.style.removeProperty('--history-strip-height');
+      track.style.removeProperty('--history-screen-height');
       track.classList.remove('is-scroll-story', 'has-scroll-timeline', 'has-still-opening');
     };
   }
