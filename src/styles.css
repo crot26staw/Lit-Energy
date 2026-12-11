@@ -191,8 +191,11 @@ section[id] { scroll-margin-top: calc(100 * var(--u)); }
   .hero-slides a { cursor: pointer; }
   .hero-slides:active, .hero-slides a:active { cursor: grabbing; }
 }
-.hero-slide { overflow: hidden; background-color: #151515; }
+.hero-slide { overflow: hidden; isolation: isolate; background-color: #151515; }
 .hero-slide.is-entering { z-index: 1; }
+/* Keep only the outgoing artwork visible beneath the incoming slide. */
+.hero-slide[inert] > * { visibility: hidden; }
+.hero-slide[inert] :is(.hero-background, .hero-shade, .hero-shade-top, [data-slide-backdrop]) { visibility: visible; }
 .hero-background, .hero-shade, .hero-shade-top { position: absolute; }
 .hero-background { max-width: none; }
 .hero-background.is-loading { background: var(--hero-preview) center / cover no-repeat; }

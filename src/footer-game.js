@@ -153,7 +153,6 @@ async function begin() {
   countdownText.textContent = String(countdownSeconds);
   pipes = [];
   scoreText.textContent = '0';
-  footer.dataset.scene = !portraitLayout.matches && round % 2 ? 'interior' : 'sky';
   changePhase('countdown');
   paint();
   status.textContent = 'Полёт начнётся через три секунды.';

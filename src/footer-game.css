@@ -33,8 +33,6 @@
   content: "";
   background: linear-gradient(to bottom, rgb(48 53 60 / 3%), transparent 43%, rgb(48 53 60 / 20%));
 }
-.flight-sky { visibility: hidden; }
-.flight-footer[data-scene="sky"] .flight-sky { visibility: visible; }
 .flight-input { width: 100%; height: 100%; touch-action: pan-y pinch-zoom; -webkit-tap-highlight-color: transparent; user-select: none; }
 .flight-footer .flight-input:focus-visible { outline: none; }
 .flight-footer:not(.using-pointer) .flight-input:focus-visible + .flight-hud .flight-hint { outline: 2px solid var(--ink); }
@@ -189,7 +187,6 @@
     --edge: calc(32 * var(--g));
     --panel-unit: min(var(--g), .082svh);
   }
-  .flight-footer[data-phase="idle"] .flight-sky { visibility: visible; }
   .flight-veil { background: rgb(111 119 143 / 52%); backdrop-filter: blur(18.25px); -webkit-backdrop-filter: blur(18.25px); }
   .flight-hud { z-index: 1; }
   .flight-footer[data-phase="result"] .flight-hud { z-index: auto; }

@@ -14,9 +14,9 @@
       <section class="hero" aria-label="Акции и новинки Lit Energy" aria-roledescription="карусель" data-carousel>
         <div class="hero-slides" id="hero-slides">
           <article class="hero-slide loyalty" aria-label="Новый формат лояльности" data-slide>
-            <div class="loyalty-light" aria-hidden="true"><img src="./src/assets/hero/loyalty-upper-light.svg" alt="" /></div>
-            <img class="loyalty-side-light" src="./src/assets/hero/loyalty-side-light.svg" alt="" />
-            <div class="loyalty-portrait">
+            <div class="loyalty-light" data-slide-backdrop aria-hidden="true"><img src="./src/assets/hero/loyalty-upper-light.svg" alt="" /></div>
+            <img class="loyalty-side-light" data-slide-backdrop src="./src/assets/hero/loyalty-side-light.svg" alt="" />
+            <div class="loyalty-portrait" data-slide-backdrop>
               <picture>
                 <source media="(max-width: 600px)" srcset="./src/assets/hero/mobile/loyalty-portrait.webp" />
                 <img src="./src/assets/hero/loyalty-portrait.webp" alt="" fetchpriority="high" />
@@ -57,7 +57,7 @@
               <img class="hero-background gta-background" src="./src/assets/hero/gta-background.webp" alt="" loading="lazy" />
             </picture>
             <div class="hero-shade" aria-hidden="true"></div>
-            <img class="gta-panel" src="./src/assets/hero/gta-panel.svg" alt="" width="1426" height="1426" />
+            <img class="gta-panel" data-slide-backdrop src="./src/assets/hero/gta-panel.svg" alt="" width="1426" height="1426" />
             <img class="gta-exclusive" src="./src/assets/hero/gta-samokat-sticker.svg" alt="Эксклюзивно в Самокате" width="350" height="45" />
             <h2 class="hero-title gta-title">
               <span class="gta-gift">Дарим</span><span class="gta-game">GTA VI x100</span>
@@ -120,7 +120,7 @@
               <img class="hero-background tycoon-background" src="./src/assets/hero/tycoon-background.webp" alt="" loading="lazy" />
             </picture>
             <div class="hero-shade" aria-hidden="true"></div>
-            <div class="tycoon-shade" aria-hidden="true"></div>
+            <div class="tycoon-shade" data-slide-backdrop aria-hidden="true"></div>
             <h2 class="hero-title tycoon-title"><a href="https://www.roblox.com/games/134664097643026" data-roll>Залетай&nbsp; в Lit Energy<br />Lemonade Tycoon</a></h2>
           </article>
 
@@ -156,12 +156,12 @@
 
           <article class="hero-slide raffle" aria-label="Розыгрыш 100 призов" data-slide data-mobile-only hidden>
             <div class="raffle-scene">
-              <img class="raffle-road" src="./src/assets/hero/mobile/raffle-road.webp" alt="" loading="lazy" />
+              <img class="raffle-road" data-slide-backdrop src="./src/assets/hero/mobile/raffle-road.webp" alt="" loading="lazy" />
               <h2 class="hero-title raffle-title"><img src="./src/assets/hero/mobile/raffle-title.svg" alt="100 призов" loading="lazy" /></h2>
-              <img class="raffle-car" src="./src/assets/hero/mobile/raffle-car.webp" alt="" loading="lazy" />
+              <img class="raffle-car" data-slide-backdrop src="./src/assets/hero/mobile/raffle-car.webp" alt="" loading="lazy" />
               <img class="raffle-sticker" src="./src/assets/hero/mobile/raffle-sticker.svg" alt="Розыгрыш" loading="lazy" />
             </div>
-            <img class="raffle-prizes" src="./src/assets/hero/mobile/raffle-prizes.webp" alt="Среди призов — смартфоны, ноутбуки, наушники, планшеты, игровые приставки и умные очки" loading="lazy" />
+            <img class="raffle-prizes" data-slide-backdrop src="./src/assets/hero/mobile/raffle-prizes.webp" alt="Среди призов — смартфоны, ноутбуки, наушники, планшеты, игровые приставки и умные очки" loading="lazy" />
             <a class="hero-button raffle-button" href="https://litenergy.ru/app" data-roll>Подробнее</a>
           </article>
         </div>
