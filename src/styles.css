@@ -889,15 +889,8 @@ section[id] { scroll-margin-top: calc(100 * var(--u)); }
     filter: brightness(.92);
   }
 
-  .category-links a, .site-menu a {
-    text-decoration: underline transparent;
-    text-underline-offset: .16em;
-    transition: text-decoration-color var(--hover-transition);
-  }
-
-  .category-links a:hover, .site-menu a:hover {
-    text-decoration-color: currentColor;
-  }
+  .category-links a, .site-menu a { transition: color var(--hover-transition); }
+  .category-links a:hover, .site-menu a:hover { color: var(--turquoise); }
 
   .site-logo { transition: opacity var(--hover-transition); }
   .site-logo:hover { opacity: .8; }
@@ -1143,16 +1136,6 @@ section[id] { scroll-margin-top: calc(100 * var(--u)); }
 .is-scroll-story .brand-history-strip {
   position: absolute; inset: auto 0 0; display: flex; flex-direction: column-reverse;
 }
-.is-scroll-story.has-scroll-timeline { view-timeline: --history block; }
-.has-scroll-timeline .brand-history-strip {
-  animation: history-scroll-shift auto linear both;
-  animation-timeline: --history;
-  animation-range: contain var(--history-video-travel) contain var(--history-pin-travel);
-}
-@keyframes history-scroll-shift {
-  from { transform: translateY(0); }
-  to { transform: translateY(var(--history-photo-travel)); }
-}
 .is-scroll-story .brand-history-opening {
   position: relative; height: var(--history-scene-height); overflow: hidden; isolation: isolate;
 }
@@ -1171,7 +1154,10 @@ section[id] { scroll-margin-top: calc(100 * var(--u)); }
 .brand-history-slide img {
   display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
-.is-scroll-story .brand-history-slide { display: block; position: relative; height: var(--history-photo-height); }
+.is-scroll-story .brand-history-slide {
+  display: block; position: relative; height: var(--history-photo-height);
+  background-position: center; background-size: cover;
+}
 .is-scroll-story .brand-history-copy p { display: none; }
 .is-scroll-story .brand-history-ruler::after {
   content: ""; position: absolute; inset: 0 var(--ruler-line-inset) 0 auto; width: var(--ruler-line-width);

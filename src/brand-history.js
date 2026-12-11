@@ -4,6 +4,18 @@ const clamp = value => Math.max(0, Math.min(1, value));
 const catchUpTimeMs = 80;
 const maxFramesPerMs = 4 * 24 / 1000;
 
+function advanceStory(position, target, elapsed, videoTravel, lastFrame) {
+  const gap = target - position;
+  const easedStep = Math.abs(gap) * (1 - Math.exp(-elapsed / catchUpTimeMs));
+  const inFilm = position < videoTravel || (position === videoTravel && gap < 0);
+  const filmSpeed = target > videoTravel ? maxFramesPerMs * 2 : maxFramesPerMs;
+  const limit = inFilm ? elapsed * filmSpeed * videoTravel / lastFrame : Infinity;
+  const next = Math.abs(gap) <= 1 ? target : position + Math.sign(gap) * Math.min(easedStep, limit);
+  // Present the full field when crossing the join in either direction.
+  if ((position < videoTravel && next > videoTravel) || (position > videoTravel && next < videoTravel)) return videoTravel;
+  return next;
+}
+
 export function initBrandHistory(track) {
   const scene = track.querySelector('.brand-history');
   const anchor = scene.parentElement;
@@ -25,15 +37,13 @@ export function initBrandHistory(track) {
   const mobile = matchMedia('(max-width: 600px)');
   const portrait = matchMedia('(orientation: portrait)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const nativeTimeline = CSS.supports('view-timeline', '--history block')
-    && CSS.supports('animation-timeline', '--history')
-    && CSS.supports('animation-range', 'contain 0px contain 1px');
   let unmount;
 
   function mount() {
     const narrow = mobile.matches;
     const fieldPoster = opening.querySelector(narrow ? '[data-field-poster="mobile"]' : '[data-field-poster="wide"]');
     const fieldPosterMedia = fieldPoster.media;
+    const fieldPosterUrl = new URL(fieldPoster.srcset, document.baseURI).href;
     // The camera clears the can later in the landscape edit.
     const fieldRevealStart = narrow ? 169 : 172;
     const fieldRevealEnd = narrow ? 177 : 184;
@@ -71,7 +81,6 @@ export function initBrandHistory(track) {
     strip.append(content);
     track.classList.add('is-scroll-story');
     track.classList.toggle('has-still-opening', reduced);
-    track.classList.toggle('has-scroll-timeline', nativeTimeline);
 
     function showAltitude(meters) {
       if (meters === lastAltitude) return;
@@ -104,6 +113,19 @@ export function initBrandHistory(track) {
       }
     }
 
+    function drawFilm(distance) {
+      const requested = Math.round(clamp(distance / Math.max(1, videoTravel)) * film.lastFrame);
+      const { shown, waiting } = film.draw(requested);
+      const useFieldPoster = requested === film.lastFrame && !waiting && shown !== requested;
+      const media = useFieldPoster ? 'all' : fieldPosterMedia;
+      if (fieldPoster.media !== media) fieldPoster.media = media;
+      const posterReady = useFieldPoster && poster.currentSrc === fieldPosterUrl && poster.naturalWidth > 0;
+      const usePoster = shown === 0 || posterReady;
+      if (canvas.hidden !== usePoster) canvas.hidden = usePoster;
+      fieldProgress = posterReady ? 1 : clamp((shown - fieldRevealStart) / (fieldRevealEnd - fieldRevealStart));
+      return { waiting, fieldReady: shown === film.lastFrame || posterReady };
+    }
+
     function paint(now = performance.now()) {
       frame = 0;
       const rotated = !narrow && wasPortrait !== portrait.matches;
@@ -120,39 +142,46 @@ export function initBrandHistory(track) {
         trackTop = track.getBoundingClientRect().top;
       }
       const scrolled = Math.max(0, -trackTop);
-      const photoTravel = Math.min(photoDistance, Math.max(0, scrolled - videoTravel));
+      const target = Math.min(scrolled, videoTravel + photoDistance);
       if (!narrow) {
         const pinned = trackTop <= 1 && scrolled <= videoTravel + photoDistance + 1;
         pinnedVideoProgress = pinned ? clamp(scrolled / Math.max(1, videoTravel)) : null;
-        pinnedPhotoProgress = photoTravel / Math.max(1, photoDistance);
+        pinnedPhotoProgress = Math.max(0, target - videoTravel) / Math.max(1, photoDistance);
       }
-      if (!nativeTimeline) strip.style.transform = `translateY(${photoTravel}px)`;
-
+      let next = target;
+      let waitingForMedia = false;
+      let fieldReady = reduced;
       if (film && nearby) {
-        const target = clamp(scrolled / Math.max(1, videoTravel)) * film.lastFrame;
-        let nextPosition = target;
-        if (position !== null && trackTop < viewportHeight && photoTravel < viewportHeight + topInset) {
-          // A swipe sets a destination. Finish the movement between scroll events
-          // using elapsed time so a 120 Hz screen moves at the same speed as 60 Hz.
-          const elapsed = Math.min(32, now - lastPaint);
-          const gap = target - position;
-          const step = Math.min(Math.abs(gap) * (1 - Math.exp(-elapsed / catchUpTimeMs)), elapsed * maxFramesPerMs);
-          if (Math.abs(gap) >= 0.5) nextPosition = position + Math.sign(gap) * step;
+        if (position !== null && !rotated && trackTop < viewportHeight && scrolled < videoTravel + photoDistance + viewportHeight) {
+          const elapsed = Math.max(0, Math.min(32, now - lastPaint));
+          next = advanceStory(position, target, elapsed, videoTravel, film.lastFrame);
         }
-        lastPaint = now;
-        const requested = Math.round(nextPosition);
-        const { shown, waiting } = film.draw(requested);
-        const useFieldPoster = requested >= fieldRevealEnd && shown < fieldRevealStart;
-        const media = useFieldPoster ? 'all' : fieldPosterMedia;
-        if (fieldPoster.media !== media) fieldPoster.media = media;
-        const usePoster = shown === 0 || useFieldPoster;
-        if (canvas.hidden !== usePoster) canvas.hidden = usePoster;
-        fieldProgress = useFieldPoster ? 1 : clamp((shown - fieldRevealStart) / (fieldRevealEnd - fieldRevealStart));
-        if (!waiting) {
-          position = nextPosition;
-          if (position !== target) schedulePaint();
+        const filmState = drawFilm(next);
+        fieldReady = filmState.fieldReady;
+        if (next < videoTravel && filmState.waiting && position !== null) {
+          next = position;
+          waitingForMedia = true;
         }
       }
+      if (next >= videoTravel && next < videoTravel + slides[0].height && !fieldReady) {
+        next = Math.min(position ?? videoTravel, videoTravel);
+        waitingForMedia = true;
+      }
+      let photoTravel = Math.max(0, next - videoTravel);
+      let slideStart = 0;
+      for (const { height, image, layer } of slides) {
+        if (photoTravel > slideStart && !image.complete && !layer.style.backgroundImage) {
+          photoTravel = slideStart;
+          next = videoTravel + photoTravel;
+          waitingForMedia = true;
+          break;
+        }
+        slideStart += height;
+      }
+      strip.style.transform = `translateY(${photoTravel}px)`;
+      position = nearby ? next : null;
+      if (!waitingForMedia) lastPaint = now;
+      if (nearby && next !== target && !waitingForMedia) schedulePaint();
       opening.style.setProperty('--field-progress', fieldProgress);
 
       let meters = Number(fieldMark.dataset.meters) * fieldProgress;
@@ -192,6 +221,15 @@ export function initBrandHistory(track) {
     paint();
     layout.observe(strip);
     layout.observe(instruments);
+    poster.addEventListener('load', schedulePaint, events);
+    for (const { image, layer } of slides) {
+      image.addEventListener('load', () => {
+        // Keep the previous composition visible while <picture> changes source on rotation.
+        layer.style.backgroundImage = `url("${image.currentSrc}")`;
+        schedulePaint();
+      }, events);
+      image.addEventListener('error', schedulePaint, events);
+    }
     const observer = new IntersectionObserver(entries => {
       nearby = entries[entries.length - 1].isIntersecting;
       if (nearby) {
@@ -233,7 +271,7 @@ export function initBrandHistory(track) {
       strip.style.removeProperty('transform');
       opening.style.removeProperty('--field-progress');
       track.style.removeProperty('--history-strip-height');
-      track.classList.remove('is-scroll-story', 'has-scroll-timeline', 'has-still-opening');
+      track.classList.remove('is-scroll-story', 'has-still-opening');
     };
   }
 
