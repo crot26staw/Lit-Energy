@@ -449,7 +449,7 @@
 
   .catalog-hero {
     --hero-top: calc(86 * var(--catalog-unit));
-    row-gap: calc(24 * var(--catalog-unit));
+    row-gap: calc(32 * var(--catalog-unit));
   }
   .catalog-intro h1 { font-size: calc(60 * var(--catalog-unit)); }
   .catalog-kicker { font-size: calc(24 * var(--catalog-unit)); line-height: .83; }
@@ -467,6 +467,7 @@
     --thumb-height: calc(110 * var(--catalog-unit));
     --thumb-gap: calc(4 * var(--catalog-unit));
     --picker-height: calc(260 * var(--catalog-unit));
+    grid-area: 4 / 1;
     width: auto;
     margin: 0;
   }
@@ -482,17 +483,23 @@
   }
 
   .catalog-can {
-    width: calc(430 * var(--catalog-unit));
+    grid-area: 2 / 1;
+    width: calc(544 * var(--catalog-unit));
+    /* The packshots include transparent space above and below the product. */
+    margin-block: calc(-64 * var(--catalog-unit)) calc(-48 * var(--catalog-unit));
   }
 
   .catalog-info {
-    --panel-height: calc(234 * var(--catalog-unit));
-    position: static;
-    grid-area: 4 / 1;
+    --closed-panel-height: calc(234 * var(--catalog-unit));
+    --panel-height: var(--closed-panel-height);
+    grid-area: 3 / 1;
     min-height: var(--panel-height);
     padding: calc(20 * var(--catalog-unit));
   }
-  .catalog-info:has(details[open]) { --panel-height: calc(412 * var(--catalog-unit)); }
+  .catalog-info:has(details[open]) {
+    --panel-height: calc(412 * var(--catalog-unit));
+    margin-top: calc(var(--closed-panel-height) - var(--panel-height));
+  }
   .catalog-info-labels span { height: calc(32 * var(--catalog-unit)); font-size: calc(18 * var(--catalog-unit)); }
   .catalog-info-labels .catalog-volume { width: calc(64 * var(--catalog-unit)); background-image: url("./assets/catalog/volume-mobile.svg"); }
   .catalog-info-labels .catalog-age { width: calc(43 * var(--catalog-unit)); background-image: url("./assets/catalog/age-mobile.svg"); }
@@ -513,7 +520,7 @@
   .catalog-retailers .retail-networks {
     --u: calc(.45 * var(--catalog-unit));
     --retail-gap: calc(4 * var(--catalog-unit));
-    margin: 0 0 0 var(--catalog-gutter);
+    margin: 0;
   }
   .catalog-retailers .retail-networks-second-row { margin-top: var(--retail-gap); }
   .catalog-retailers .retail-networks-row:first-child .retailer--lavka { order: 1; }

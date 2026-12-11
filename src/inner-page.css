@@ -133,11 +133,11 @@
   :is(.inner-page, .home-page) .header-actions { display: none; }
   :is(.inner-page, .home-page) .site-menu { left: auto; right: 0; font-size: 19px; }
   .inner-team-photo img { top: -23.96%; left: -9.35%; width: 117.98%; height: 128.68%; }
-  .inner-team { --team-gutter: calc(16 * var(--layout-unit)); height: calc(601 * var(--layout-unit)); }
+  .inner-team { --team-gutter: calc(16 * var(--layout-unit)); height: calc(645 * var(--layout-unit)); }
   .inner-team .section-title { font-size: calc(60 * var(--layout-unit)); }
   .inner-team-wordmark { width: 100%; top: calc(151 * var(--layout-unit)); }
   .inner-team-photo { width: 100%; height: calc(247 * var(--layout-unit)); top: calc(114 * var(--layout-unit)); }
-  .inner-team-links { height: calc(240 * var(--layout-unit)); padding: 0; }
+  .inner-team-links { height: calc(284 * var(--layout-unit)); padding: 0 0 calc(44 * var(--layout-unit)); }
   .inner-team-links li + li::before { background-image: url("./assets/inner/team-rule-mobile.svg"); }
   .inner-team-links h3 { display: none; }
   .inner-team-links .team-compact-label { transform: translateX(calc(-4 * var(--layout-unit))); }

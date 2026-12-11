@@ -65,6 +65,13 @@ export function initBrandHistory(track) {
     }
 
     function measure() {
+      // Safari's layout viewport can exclude both system bars, even at 100lvh.
+      // Use the screen bounds only for a full-width phone window.
+      if (screen.width === document.documentElement.clientWidth) {
+        track.style.setProperty('--history-screen-height', `${screen.height}px`);
+      } else {
+        track.style.removeProperty('--history-screen-height');
+      }
       viewportHeight = instruments.getBoundingClientRect().height;
       topInset = instruments.offsetTop;
       const stripHeight = strip.getBoundingClientRect().height;
@@ -72,8 +79,9 @@ export function initBrandHistory(track) {
       if (track.style.getPropertyValue('--history-strip-height') !== stripSize) {
         track.style.setProperty('--history-strip-height', stripSize);
       }
-      photoDistance = stripHeight - scene.getBoundingClientRect().height;
-      videoTravel = Math.max(0, track.getBoundingClientRect().height - viewportHeight - photoDistance);
+      const sceneHeight = scene.getBoundingClientRect().height;
+      photoDistance = stripHeight - sceneHeight;
+      videoTravel = Math.max(0, track.getBoundingClientRect().height - sceneHeight - photoDistance);
       const rulerHeight = ruler.clientHeight;
       fieldTick = 1 - fieldMark.offsetTop / rulerHeight;
       for (const slide of slides) {
@@ -88,7 +96,7 @@ export function initBrandHistory(track) {
         measure();
         needsMeasure = false;
       }
-      const scrolled = Math.max(0, -track.getBoundingClientRect().top);
+      const scrolled = Math.max(0, -track.getBoundingClientRect().top - topInset);
       const photoTravel = Math.min(photoDistance, Math.max(0, scrolled - videoTravel));
       if (!nativeTimeline) strip.style.transform = `translateY(${photoTravel}px)`;
 
@@ -103,21 +111,18 @@ export function initBrandHistory(track) {
 
       let meters = Number(fieldMark.dataset.meters) * fieldProgress;
       let climb = fieldTick * fieldProgress;
-      let rulerOpacity = 1;
       let nextTitle = fieldProgress >= 0.5 ? fieldTitle : introTitle;
       let titleOpacity = Math.abs(1 - 2 * fieldProgress);
       // Hold the exact reading while a photo fills the screen.
       const hold = viewportHeight * 0.1;
       let entered = photoTravel - topInset;
-      slides.forEach(({ layer, altitude, height, tick, title }) => {
+      slides.forEach(({ altitude, height, tick, title }) => {
         const distanceToCenter = viewportHeight / 2 - entered;
         if (distanceToCenter <= 0) nextTitle = title;
         if (!reduced) titleOpacity = Math.min(titleOpacity, Math.abs(distanceToCenter) / (viewportHeight * 0.12));
         const progress = clamp((entered - hold) / (viewportHeight - 2 * hold));
         meters += (altitude - meters) * progress;
         climb += (tick - climb) * progress;
-        const targetOpacity = layer.hasAttribute('data-hide-ruler') ? 0 : 1;
-        rulerOpacity += (targetOpacity - rulerOpacity) * progress;
         entered -= height;
       });
       if (activeTitle !== nextTitle) {
@@ -128,7 +133,6 @@ export function initBrandHistory(track) {
       copy.style.opacity = titleOpacity;
       showAltitude(Math.round(meters));
       ruler.style.setProperty('--climb', climb);
-      ruler.style.opacity = rulerOpacity;
     }
 
     function schedulePaint() {
@@ -163,7 +167,10 @@ export function initBrandHistory(track) {
       schedulePaint();
     }, { rootMargin: '100% 0px' });
     observer.observe(track);
-    window.addEventListener('resize', schedulePaint, events);
+    window.addEventListener('resize', () => {
+      needsMeasure = true;
+      schedulePaint();
+    }, events);
 
     return () => {
       observer.disconnect();
@@ -185,10 +192,10 @@ export function initBrandHistory(track) {
       video.hidden = true;
       showAltitude(0);
       ruler.style.removeProperty('--climb');
-      ruler.style.removeProperty('opacity');
       strip.style.removeProperty('transform');
       opening.style.removeProperty('--field-progress');
       track.style.removeProperty('--history-strip-height');
+      track.style.removeProperty('--history-screen-height');
       track.classList.remove('is-scroll-story', 'has-scroll-timeline');
     };
   }

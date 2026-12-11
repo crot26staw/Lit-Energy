@@ -4,7 +4,11 @@
 }
 
 @media (max-width: 600px) {
-  .hero { height: clamp(165vw, 100svh, 200vw); container-type: size; }
+  .hero {
+    --hero-safe-top: env(safe-area-inset-top, 0px);
+    height: clamp(calc(165vw + var(--hero-safe-top)), 100svh, calc(200vw + var(--hero-safe-top)));
+    container-type: size;
+  }
   .hero-pagination { bottom: 0; gap: calc(4 * var(--h)); }
   .hero-pagination button { height: calc(26 * var(--h)); }
   .hero-pagination button::after { height: calc(2 * var(--h)); }
@@ -20,11 +24,14 @@
   }
   .hero-slides {
     /* Keep the artwork and type proportional on shorter phone screens. */
-    --m: min(var(--h), calc(100cqh / 720));
+    --m: min(var(--h), calc((100cqh - var(--hero-safe-top)) / 720));
     touch-action: pan-y pinch-zoom;
   }
   .hero-mobile-break { display: initial; }
   .hero-wide-break { display: none; }
+  .hero-slide :is(.loyalty-title, .loyalty-button, .gta-title, .ggsel-copy, .garlic-copy, .retailer-badge) {
+    margin-top: var(--hero-safe-top);
+  }
   .hero .hero-button {
     --cut: calc(10 * var(--m));
     --button-width: calc(131 * var(--m));

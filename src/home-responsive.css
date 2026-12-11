@@ -5,6 +5,9 @@
     --title-size: calc(104 * var(--h));
   }
   .home-page .section-title { font-size: var(--title-size); line-height: .9; text-wrap: initial; }
+  .home-page .site-header {
+    inset: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) auto env(safe-area-inset-left, 0px);
+  }
   .home-page .site-logo img { height: auto; }
   .hero { height: max(74vw, min(100svh, calc(1024 * var(--h)))); }
   .hero-app, .hero-arrows { display: none; }
@@ -184,6 +187,12 @@
 }
 
 @media (max-width: 600px) {
+  /* Keep the hidden header out of Safari's status-bar backdrop. */
+  .home-page .site-header.is-scrolled-down:not(:has(:focus-visible)) { transform: none; opacity: 0; }
+  .home-page .site-header.is-scrolled-down:not(:has(:focus-visible)) .header-inner > * { pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .home-page .site-header:not(:has(:focus-visible)) { transition-property: opacity; }
+  }
   .home-page {
     --gutter: calc(16 * var(--h));
     --title-size: calc(60 * var(--h));
@@ -227,34 +236,40 @@
   .brand-history-ruler li:nth-child(3) { top: 73.4%; }
 
   #brand-history.is-scroll-story {
-    /* Paint beyond the visible viewport where mobile browser controls float. */
-    --history-toolbar-space: calc(100lvh - 100svh);
-    --history-bleed-top: max(env(safe-area-inset-top, 0px), var(--history-toolbar-space));
-    --history-bleed-bottom: max(env(safe-area-inset-bottom, 0px), var(--history-toolbar-space));
-    --history-bleed: calc(var(--history-bleed-top) + var(--history-bleed-bottom));
-    --history-scene-height: calc(100dvh + var(--history-bleed));
+    /* Keep real image pixels beyond both edges, even with Safari's bars collapsed. */
+    --history-display-height: max(100lvh, var(--history-screen-height, 100lvh));
+    --history-bleed-top: max(env(safe-area-inset-top, 0px), calc(var(--history-display-height) - 100svh));
+    --history-scene-height: calc(var(--history-bleed-top) + var(--history-display-height));
     --history-video-travel: 250svh;
     --history-photo-height: max(var(--history-scene-height), 200vw);
     --history-photo-travel: calc(var(--history-strip-height, var(--history-scene-height)) - var(--history-scene-height));
     --history-pin-travel: calc(var(--history-video-travel) + var(--history-photo-travel));
     position: relative; overflow: clip;
-    height: calc(100dvh + var(--history-pin-travel));
+    height: calc(var(--history-scene-height) + var(--history-pin-travel));
   }
-  .is-scroll-story .brand-history-anchor { position: sticky; top: 0; height: 100dvh; }
+  .is-scroll-story .brand-history-anchor {
+    position: sticky; top: calc(0px - var(--history-bleed-top)); height: var(--history-scene-height);
+    pointer-events: none;
+  }
   .is-scroll-story .brand-history {
-    position: absolute; inset: calc(0px - var(--history-bleed-top)) 0 auto;
-    height: var(--history-scene-height);
+    position: absolute; inset: 0 0 auto;
+    height: var(--history-scene-height); overflow: clip;
     background: transparent;
   }
   .is-scroll-story .brand-history-instruments {
-    position: absolute; inset: var(--history-bleed-top) 0 var(--history-bleed-bottom);
+    position: absolute; inset: var(--history-bleed-top) env(safe-area-inset-right, 0px) auto env(safe-area-inset-left, 0px);
+    height: 100dvh;
     z-index: 2; pointer-events: none;
   }
+  .is-scroll-story .brand-history-instruments > * { margin-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px); }
   .is-scroll-story .brand-history-strip {
     position: absolute; inset: auto 0 0; display: flex; flex-direction: column-reverse;
   }
-  /* The section's top reaching the viewport starts the pin. Photos follow the video. */
-  .is-scroll-story.has-scroll-timeline { view-timeline: --history block; }
+  /* Pin once the top of the artwork has scrolled under the system UI. */
+  .is-scroll-story.has-scroll-timeline {
+    view-timeline: --history block;
+    view-timeline-inset: calc(0px - var(--history-bleed-top)) 0;
+  }
   .has-scroll-timeline .brand-history-anchor { display: contents; }
   .has-scroll-timeline .brand-history, .has-scroll-timeline .brand-history-strip {
     animation: history-scroll-shift auto linear both;
