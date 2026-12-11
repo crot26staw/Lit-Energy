@@ -1,6 +1,10 @@
 import videoUrl from './assets/history/ascent-mobile.mp4?url';
 
 const clamp = value => Math.max(0, Math.min(1, value));
+const frameDuration = 1 / 24;
+// The can reveals the football field between frames 169 and 177 of the mobile edit.
+const fieldRevealStart = 169 * frameDuration;
+const fieldRevealEnd = 177 * frameDuration;
 
 export function initBrandHistory(track) {
   const scene = track.querySelector('.brand-history');
@@ -102,10 +106,9 @@ export function initBrandHistory(track) {
 
       if (!video.hidden && !video.seeking) {
         // Sync the clouds and instruments to the settled frame before the next seek.
-        // The edit dissolves into the football field between 6.75 and 7.25 seconds.
-        fieldProgress = clamp((video.currentTime - 6.75) / 0.5);
-        const time = clamp(scrolled / Math.max(1, videoTravel)) * (video.duration - 1 / 48);
-        if (Math.abs(time - video.currentTime) > 1 / 48) video.currentTime = time;
+        fieldProgress = clamp((video.currentTime - fieldRevealStart) / (fieldRevealEnd - fieldRevealStart));
+        const time = clamp(scrolled / Math.max(1, videoTravel)) * (video.duration - frameDuration / 2);
+        if (Math.abs(time - video.currentTime) > frameDuration / 2) video.currentTime = time;
       }
       opening.style.setProperty('--field-progress', fieldProgress);
 
